@@ -315,6 +315,18 @@ sudo axonwall-vault-provision --pool tank --port 8333 --object-lock COMPLIANCE
 # Inspect SeaweedFS S3 health, TLS certificate trust, ZFS dataset immutability, and bucket retention
 sudo axonwall-vault-status`}
         />
+
+        <div className="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs space-y-2">
+          <div className="font-bold text-emerald-300">Axonwall Vault Edition Operator Guide &amp; Immutability Reference</div>
+          <p className="text-slate-300 leading-relaxed">
+            For operational procedures, client configuration, and disaster recovery:
+          </p>
+          <ul className="space-y-1 text-slate-400 list-disc pl-4">
+            <li><strong className="text-slate-200">Single-Purpose Appliance:</strong> S3 gateway (<code className="font-mono">https://&lt;vault&gt;:8333</code>) with SeaweedFS Object-Lock in strict 30-day <code className="font-mono">COMPLIANCE</code> retention. Master, volume, and filer admin listeners bind strictly to loopback (<code className="font-mono">127.0.0.1</code>) and external firewall drops all input except SSH (22) and S3 (8333).</li>
+            <li><strong className="text-slate-200">Credential Separation:</strong> Dedicated put-only <code className="font-mono">backup-writer</code> credentials (<code className="font-mono">/etc/axonwall/vault-writer.env</code>) leave the box for Kopia, restic, and Velero; administrative keys remain strictly confined to the vault host.</li>
+            <li><strong className="text-slate-200">Alpine &amp; Debian Builds:</strong> Full support across Debian 13 (OpenZFS <code className="font-mono">vaultdata</code> pool) and Alpine 3.21.9 minimal ISOs (ext4/btrfs data device with OpenRC supervision). See the complete <code className="font-mono">docs/vault-operator-guide.md</code> for restore drills and air-gap practices.</li>
+          </ul>
+        </div>
       </section>
 
       {/* Deep OpenZFS ARC / L2ARC / ZIL Kstats & MCP Storage Operations */}
