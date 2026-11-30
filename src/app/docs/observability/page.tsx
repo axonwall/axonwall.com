@@ -590,6 +590,58 @@ axonwallctl netflow report --range 7d --group interface --format markdown`}
           </div>
         </div>
 
+        <div
+          id="ebpf-verifier-engineering"
+          className="p-4 rounded-xl bg-slate-900/90 border border-sky-500/30 space-y-2 text-xs"
+        >
+          <div className="font-bold text-sky-300">
+            Ring-0 eBPF Verifier Engineering &amp; Multi-Architecture Hardening
+          </div>
+          <p className="text-slate-300 leading-relaxed">
+            Informed by Tekromancy&apos;s research on{' '}
+            <a
+              href="https://tekromancy.com/blog/ebpf-verifier-engineering-llvm-barriers-lsm-xdp-tc-production-footguns/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              Fighting the Linux eBPF Verifier &amp; Production Ring-0 Footguns
+            </a>
+            , all Axonwall eBPF programs enforce strict load-time proof stability and multi-arch ABI safety:
+          </p>
+          <ul className="space-y-1 text-slate-400 list-disc pl-4">
+            <li>
+              <strong className="text-slate-200">
+                <code className="font-mono">-mcpu=v3</code>, <code className="font-mono">barrier_var()</code> &amp;
+                64-bit LSM Returns:
+              </strong>{' '}
+              All CO-RE objects compile with <code className="font-mono">-mcpu=v3</code>; BPF-LSM trampolines return{' '}
+              <code className="font-mono">long</code> with <code className="font-mono">clamp_lsm_ret()</code>{' '}
+              (<code className="font-mono">[-4095, 0]</code>) to prevent 32-bit <code className="font-mono">w0</code>{' '}
+              zero-extension or LLVM register-identity splitting.
+            </li>
+            <li>
+              <strong className="text-slate-200">Dual-Stack Fragment Gating:</strong> XDP and TC parsers gate L4 port
+              and TCP-flag inspection on initial fragments (<code className="font-mono">0x1FFF</code> for IPv4;{' '}
+              <code className="font-mono">0xFFF8</code> for RFC 8200 IPv6 <code className="font-mono">NH=44</code> and{' '}
+              <code className="font-mono">(hdrlen + 2) * 4</code> for <code className="font-mono">NEXTHDR_AUTH</code>) so
+              trailing fragments count L3 bytes without spoofing ports.
+            </li>
+            <li>
+              <strong className="text-slate-200">
+                Split <code className="font-mono">amd64,arm64</code> <code className="font-mono">bpf2go</code> &amp;{' '}
+                <code className="font-mono">objsMu</code> Teardown:
+              </strong>{' '}
+              <code className="font-mono">pt_regs</code> uprobes compile per-architecture via{' '}
+              <code className="font-mono">-target amd64,arm64</code>, userspace managers guard map FDs under{' '}
+              <code className="font-mono">objsMu sync.RWMutex</code> and drain ring-buffer readers before{' '}
+              <code className="font-mono">objs.Close()</code>, and CI runs bytecode audits,{' '}
+              <code className="font-mono">BPF_PROG_TEST_RUN</code> fixtures, <code className="font-mono">go test -race</code>,
+              and <code className="font-mono">GOARCH=arm64</code> cross-builds.
+            </li>
+          </ul>
+        </div>
+
         <CodeBlock
           title="axonwallctl ebpf — Ring-0 Dataplane, XDP Fast-Drop & BPF_TOKEN CLI"
           language="bash"

@@ -60,10 +60,11 @@ export default function ThreatHarvesterDocPage() {
               <code className="font-mono">tc_harvester_egress</code>)
             </div>
             <ul className="space-y-1 text-slate-300 list-disc pl-4">
-              <li>Attached via Linux 6.6+ TCX (<code className="font-mono">link.AttachTCX</code>).</li>
+              <li>Attached via Linux 6.6+ TCX (<code className="font-mono">link.AttachTCX</code>) and compiled with <code className="font-mono">-mcpu=v3</code>.</li>
               <li>Records the first 16 signed packet sizes and microsecond inter-arrival deltas (<code className="font-mono">iatUs</code>).</li>
-              <li>Extracts passive TCP <code className="font-mono">JA4T</code> options/MSS/scale fingerprints, TLS ClientHello SNI, and DNS label Shannon entropy.</li>
-              <li>Captures triggered Tier-1 scrubbed L7 payload slices up to <code className="font-mono">maxPayloadBytes</code> (<code className="font-mono">4096 B</code> default).</li>
+              <li>Enforces pre-reassembly IPv4 fragment gating (<code className="font-mono">iph.frag_off &amp; 0x1FFF == 0</code>) so non-initial fragments still count L3 bytes without spoofing L4 ports or dark-port hits.</li>
+              <li>Solves TC ingress <code className="font-mono">skb-&gt;sk == NULL</code> asymmetry via 4-tuple egress-to-ingress <code className="font-mono">harvester_sock_cgroup</code> correlation paired with <code className="font-mono">bpf_skb_cgroup_id(skb)</code>.</li>
+              <li>Extracts passive TCP <code className="font-mono">JA4T</code> options across <code className="font-mono">0..40B</code> using power-of-two decomposition + <code className="font-mono">barrier_var()</code> double-masks (preventing <code className="font-mono">32..39B</code> truncation), TLS ClientHello SNI, and DNS entropy, plus Tier-1 L7 payload slices up to <code className="font-mono">maxPayloadBytes</code> (<code className="font-mono">4096 B</code> default).</li>
             </ul>
           </div>
 
@@ -74,10 +75,27 @@ export default function ThreatHarvesterDocPage() {
             <ul className="space-y-1 text-slate-300 list-disc pl-4">
               <li><code className="font-mono text-slate-200">tp_harvester_exec</code> (<code className="font-mono">tracepoint/sched/sched_process_exec</code>): tracks spawning binary &amp; cgroup ownership.</li>
               <li><code className="font-mono text-slate-200">tp_harvester_memfd</code> (<code className="font-mono">tracepoint/syscalls/sys_enter_memfd_create</code>): flags fileless RAM ELF execution in real time.</li>
-              <li><code className="font-mono text-slate-200">uprobe_harvester_ssl_write</code> (<code className="font-mono">uprobe/SSL_write</code>): disabled by default; attaches only to allowed non-control-plane binaries or honeypot pods.</li>
+              <li><code className="font-mono text-slate-200">uprobe_harvester_ssl_write</code> (<code className="font-mono">uprobe/SSL_write</code>): compiled per-arch (<code className="font-mono">-target amd64,arm64</code>), disabled by default, and restricted by in-kernel <code className="font-mono">(s_dev, i_ino)</code> allowlist + <code className="font-mono">objsMu</code> lifecycle synchronization.</li>
             </ul>
           </div>
         </div>
+
+        <Callout type="info" title="Ring-0 Verifier &amp; Multi-Arch Engineering Invariants">
+          Built on the techniques documented in Tekromancy&apos;s{' '}
+          <a
+            href="https://tekromancy.com/blog/ebpf-verifier-engineering-llvm-barriers-lsm-xdp-tc-production-footguns/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sky-400 hover:underline"
+          >
+            eBPF Verifier Engineering &amp; Ring-0 Footguns
+          </a>{' '}
+          field guide: <code className="font-mono">parse_tcp_options()</code>, Tier-1 payload loads, and{' '}
+          <code className="font-mono">bpf_probe_read_user()</code> pair <code className="font-mono">barrier_var()</code>{' '}
+          with post-barrier masks verified in CI bytecode audits, while Go userspace teardown drains the ring-buffer consumer
+          goroutine under two-phase <code className="font-mono">objsMu</code> locking before calling{' '}
+          <code className="font-mono">objs.Close()</code>.
+        </Callout>
 
         <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60">
           <table className="w-full text-left text-xs text-slate-300">
