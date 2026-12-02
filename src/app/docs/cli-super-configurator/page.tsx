@@ -158,6 +158,8 @@ sudo axonwallctl apply --no-confirm        # Apply and commit immediately (autom
 sudo axonwallctl confirm                   # Confirm pending Commit-Confirm transaction before timeout
 sudo axonwallctl rollback [revision]       # Roll back to previous or specific GitOps SHA revision
 axonwallctl zbm <list|snapshot|clone|activate|delete|delete-snapshot>
+sudo axonwallctl reboot [--mode auto|kexec|cold] [--slot A|B]          # Fast signed kexec_file_load reboot (or cold BIOS reset)
+axonwallctl kexec-status                                               # Inspect kexec_file_load support, lockdown & loaded state
 sudo axonwall-btrfs-grub <sync|rollback N|create-snapshot>             # Btrfs + Snapper GRUB menu & atomic rollback
 axonwallctl kernel detect [--json]         # Inventory CPU flags, IOMMU, TPM2, NVMe, NICs & lsmod
 axonwallctl kernel audit [--json]          # Run 25-check KSPP + k3s + OpenZFS + nftables + eBPF audit

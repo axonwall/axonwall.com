@@ -101,8 +101,11 @@ export default function EdgeUkiNgfwDocPage() {
             <p className="text-[var(--theme-text-muted)] leading-relaxed">
               On boot, <code className="text-[var(--theme-text)] font-mono">engine/pid1.go</code> mounts{' '}
               <code className="text-[var(--theme-text)] font-mono">/proc</code>, <code className="text-[var(--theme-text)] font-mono">/sys</code>,
-              and <code className="text-[var(--theme-text)] font-mono">/dev</code>, applies hardened kernel sysctls, reaps zombie
-              processes, pets the hardware watchdog, and drives all networking via raw Linux netlink sockets.
+              and <code className="text-[var(--theme-text)] font-mono">/dev</code>, applies hardened kernel sysctls, pets{' '}
+              <code className="text-[var(--theme-text)] font-mono">/dev/watchdog</code>, drives networking via raw netlink sockets,
+              and performs sub-second signed <code className="text-[var(--theme-text)] font-mono">kexec_file_load(2)</code> UKI swaps
+              when triggered via Hub <code className="text-[var(--theme-text)] font-mono">KEXEC_UPDATE</code> (<code className="text-[var(--theme-text)] font-mono">CONFIG_KEXEC=n</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">CONFIG_KEXEC_SIG_FORCE=y</code>).
             </p>
           </div>
         </div>
@@ -364,7 +367,15 @@ qemu-system-x86_64 -enable-kvm -m 512M -smp 2 \\
   -kernel axonwall-edge-sku-vm-virtio.efi \\
   -device i6300esb -watchdog-action reset \\
   -netdev user,id=wan0 -device virtio-net-pci,netdev=wan0 \\
-  -nographic`}
+  -nographic
+
+# 3. Build & PE-sign an Edge UKI for zero-POST signed kexec_file_load swaps, then push via Hub:
+./packaging/edge-uki/build-edge-uki.sh --sku sku-vm-virtio --mode full-uki \\
+  --kexec-sign-cert /etc/axonwall/certs/uki-sign.pem \\
+  --kexec-sign-key /etc/axonwall/certs/uki-sign.key
+curl -X POST https://hub.local:2966/api/v1/fleet/kexec \\
+  -H "Content-Type: application/json" \\
+  -d '{"satelliteId":"edge-vm-01","imageUrl":"https://hub.local/uki/axonwall-edge-sku-vm-virtio.efi","sha256":"<sha256>"}'`}
         />
 
         <Callout type="tip" title="Manage from Fleet Console, Neovim TUI, or Canonical YAML">

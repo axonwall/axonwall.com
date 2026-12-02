@@ -185,6 +185,16 @@ export default function ApiReferenceDocPage() {
                 <td className="p-3 font-mono text-amber-300">/api/v1/system/service-tokens</td>
                 <td className="p-3">Mint, list, and revoke scrypt-hashed scoped automation Bearer tokens (<code className="font-mono">axw_svc_*</code>) for headless edge shippers.</td>
               </tr>
+              <tr>
+                <td className="p-3 font-mono text-emerald-400 font-bold">POST</td>
+                <td className="p-3 font-mono text-amber-300">/api/v1/fleet/kexec</td>
+                <td className="p-3">Dispatch a targeted signed <code className="font-mono">KEXEC_UPDATE</code> (<code className="font-mono">satelliteId</code>, <code className="font-mono">imageUrl</code>, <code className="font-mono">sha256</code>, optional <code className="font-mono">cmdline</code>/<code className="font-mono">signatureBase64</code>/<code className="font-mono">dryRun</code>) for sub-second Edge UKI kernel replacement without BIOS POST.</td>
+              </tr>
+              <tr>
+                <td className="p-3 font-mono text-emerald-400 font-bold">POST</td>
+                <td className="p-3 font-mono text-amber-300">/api/system/power</td>
+                <td className="p-3">Trigger appliance <code className="font-mono">reboot</code> or <code className="font-mono">poweroff</code> with optional A/B <code className="font-mono">slot</code> activation and <code className="font-mono">mode</code> (<code className="font-mono">auto</code> | <code className="font-mono">kexec</code> | <code className="font-mono">cold</code>) via signed <code className="font-mono">kexec_file_load(2)</code>.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -309,6 +319,8 @@ sudo curl -s --unix-socket /run/axonwall/agent-api.sock \\
 //    GET  /v1/system/kernel/studio       -> Live hardware inventory, lsmod, running kernel config & build jobs
 //    POST /v1/system/kernel/build        -> Start async Universal or localmodconfig stripped kernel build
 //    POST /v1/system/kernel/install      -> Safe stage/install via ZBM clone, Btrfs pre-snapshot + GRUB sync, or dpkg + update-grub
+//    GET  /v1/system/kexec/status        -> Running kernel kexec_file_load capability, lockdown posture, signed-only & staged state
+//    POST /v1/system/power               -> Safe kexec (mode: auto|kexec via kexec_file_load + systemctl kexec) or cold reboot/poweroff
 //    GET  /v1/security/threat-harvester/status   -> Blackbox TCX/tracepoint/uprobe status, redactions & ZFS spool quota
 //    POST /v1/security/threat-harvester/config   -> Apply live ThreatHarvesterConfig updates to Ring-0 collector
 //    GET  /v1/security/threat-harvester/episodes -> Filter captured Causal Threat Episodes by tier & reviewStatus

@@ -291,6 +291,10 @@ sudo axonwallctl zbm snapshot axonwall-${RELEASE_VERSION} pre-change
 sudo axonwallctl zbm clone axonwall-${RELEASE_VERSION}@pre-change axonwall-canary
 sudo axonwallctl zbm activate axonwall-canary
 
+# Fast signed kexec reboot into the newly activated BE (bypasses BIOS/UEFI POST while bumping org.axonwall:bootcount)
+axonwallctl kexec-status
+sudo axonwallctl reboot --mode kexec
+
 # Prune obsolete Boot Environments or snapshots
 sudo axonwallctl zbm delete axonwall-0.12.2
 sudo axonwallctl zbm delete-snapshot axonwall-${RELEASE_VERSION}@pre-change

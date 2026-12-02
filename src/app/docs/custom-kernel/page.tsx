@@ -97,8 +97,9 @@ export default function CustomKernelDocPage() {
           Axonwall enables <code className="font-mono">CONFIG_SECURITY_LOCKDOWN_LSM=y</code> with{' '}
           <code className="font-mono">CONFIG_LOCK_DOWN_KERNEL_FORCE_INTEGRITY=y</code> instead of{' '}
           <code className="font-mono">confidentiality</code>. Integrity mode protects <code className="font-mono">/dev/mem</code>,{' '}
-          <code className="font-mono">kexec</code>, and unsigned kernel module loads while preserving <code className="font-mono">DEBUG_INFO_BTF</code>,{' '}
-          <code className="font-mono">fprobe</code>, and eBPF CO-RE telemetry needed by Cilium/Tetragon/Axonwall eBPF agents.
+          unsigned <code className="font-mono">kexec</code>, and unsigned kernel module loads while preserving <code className="font-mono">DEBUG_INFO_BTF</code>,{' '}
+          <code className="font-mono">fprobe</code>, and eBPF CO-RE telemetry needed by Cilium/Tetragon/Axonwall eBPF agents—while allowing signed{' '}
+          <code className="font-mono">kexec_file_load</code> fast reboots across Edge UKIs and full appliances.
         </Callout>
       </section>
 
@@ -115,10 +116,11 @@ export default function CustomKernelDocPage() {
             </div>
             <ul className="space-y-1 text-[var(--theme-text)] list-disc pl-4">
               <li><code className="font-mono text-[var(--theme-text)]">CONFIG_SECURITY_LOCKDOWN_LSM=y</code> (<code className="font-mono">integrity</code>)</li>
-              <li><code className="font-mono text-[var(--theme-text)]">CONFIG_BPF_LSM=y</code> &amp; <code className="font-mono">CONFIG_SECURITY_SELINUX=y</code></li>
-              <li><code className="font-mono text-[var(--theme-text)]">INIT_ON_ALLOC_DEFAULT_ON</code>, <code className="font-mono">ZERO_CALL_USED_REGS</code>, <code className="font-mono">SLAB_FREELIST_HARDENED</code></li>
+              <li><code className="font-mono text-[var(--theme-text)]">CONFIG_BPF_LSM=y</code> &amp; <code className="font-mono text-[var(--theme-text)]">CONFIG_SECURITY_SELINUX=y</code></li>
+              <li><code className="font-mono text-[var(--theme-text)]">INIT_ON_ALLOC_DEFAULT_ON</code>, <code className="font-mono text-[var(--theme-text)]">ZERO_CALL_USED_REGS</code>, <code className="font-mono text-[var(--theme-text)]">SLAB_FREELIST_HARDENED</code></li>
               <li><code className="font-mono text-[var(--theme-text)]">CONFIG_MODULE_SIG=y</code> (<code className="font-mono">sha512</code>)</li>
-              <li>Disables <code className="font-mono">KEXEC</code>, <code className="font-mono">HIBERNATION</code>, <code className="font-mono">DEVMEM</code>, <code className="font-mono">DCCP</code>, <code className="font-mono">RDS</code>, <code className="font-mono">TIPC</code></li>
+              <li><code className="font-mono text-[var(--theme-text)]"># CONFIG_KEXEC is not set</code> + signed <code className="font-mono text-[var(--theme-text)]">CONFIG_KEXEC_FILE=y</code> &amp; <code className="font-mono text-[var(--theme-text)]">CONFIG_KEXEC_SIG_FORCE=y</code> for fast kernel-to-kernel reboots</li>
+              <li>Disables <code className="font-mono">HIBERNATION</code>, <code className="font-mono">DEVMEM</code>, <code className="font-mono">DCCP</code>, <code className="font-mono">RDS</code>, <code className="font-mono">TIPC</code></li>
             </ul>
           </div>
 
