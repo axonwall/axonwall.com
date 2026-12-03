@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface LogoProps {
   variant?: 'full' | 'icon' | 'badge';
@@ -13,6 +13,22 @@ export const Logo: React.FC<LogoProps> = ({
   className = '',
   showSubtext = true,
 }) => {
+  // Unique SVG id suffix so multiple <Logo> instances on one page never
+  // emit duplicate gradient/clipPath ids. React's useId output can contain
+  // colons (React 18) or guillemets (React 19) — both are legal in HTML ids
+  // but fragile inside SVG url(#...) references, so strip everything that
+  // is not alphanumeric.
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const svgIds = {
+    brickClip: `brickClipComp-${uid}`,
+    shieldGrad: `shieldGradComp-${uid}`,
+    shieldBorder: `shieldBorderComp-${uid}`,
+    axonLine: `axonLineComp-${uid}`,
+    axeHaft: `axeHaftComp-${uid}`,
+    axeBladeLeft: `axeBladeLeftComp-${uid}`,
+    axeBladeRight: `axeBladeRightComp-${uid}`,
+    centerGlow: `centerGlowComp-${uid}`,
+  };
   // Sizing map
   const iconSizes = {
     sm: 'w-7 h-7',
@@ -36,48 +52,48 @@ export const Logo: React.FC<LogoProps> = ({
   };
 
   const IconSVG = (
-    <svg viewBox="0 0 48 48" fill="none" className="w-full h-full drop-shadow-[0_0_12px_rgba(16,185,129,0.4)]">
+    <svg viewBox="0 0 48 48" fill="none" className="w-full h-full drop-shadow-[0_0_12px_var(--theme-accent)]">
       <defs>
-        <clipPath id="brickClipComp">
+        <clipPath id={svgIds.brickClip}>
           <rect x="2" y="2" width="44" height="44" rx="9" />
         </clipPath>
-        <linearGradient id="shieldGradComp" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+        <linearGradient id={svgIds.shieldGrad} x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#0f172a" />
           <stop offset="50%" stopColor="#061c18" />
           <stop offset="100%" stopColor="#022c22" />
         </linearGradient>
-        <linearGradient id="shieldBorderComp" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+        <linearGradient id={svgIds.shieldBorder} x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#34d399" />
           <stop offset="50%" stopColor="#10b981" />
           <stop offset="100%" stopColor="#06b6d4" />
         </linearGradient>
-        <linearGradient id="axonLineComp" x1="12" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+        <linearGradient id={svgIds.axonLine} x1="12" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#34d399" />
           <stop offset="100%" stopColor="#38bdf8" />
         </linearGradient>
-        <linearGradient id="axeHaftComp" x1="10" y1="12" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+        <linearGradient id={svgIds.axeHaft} x1="10" y1="12" x2="38" y2="42" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#cbd5e1" />
           <stop offset="50%" stopColor="#64748b" />
           <stop offset="100%" stopColor="#334155" />
         </linearGradient>
-        <linearGradient id="axeBladeLeftComp" x1="3" y1="10" x2="14" y2="22" gradientUnits="userSpaceOnUse">
+        <linearGradient id={svgIds.axeBladeLeft} x1="3" y1="10" x2="14" y2="22" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#34d399" />
           <stop offset="55%" stopColor="#94a3b8" />
           <stop offset="100%" stopColor="#1e293b" />
         </linearGradient>
-        <linearGradient id="axeBladeRightComp" x1="45" y1="10" x2="34" y2="22" gradientUnits="userSpaceOnUse">
+        <linearGradient id={svgIds.axeBladeRight} x1="45" y1="10" x2="34" y2="22" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#38bdf8" />
           <stop offset="55%" stopColor="#94a3b8" />
           <stop offset="100%" stopColor="#1e293b" />
         </linearGradient>
-        <radialGradient id="centerGlowComp" cx="24" cy="23" r="18" gradientUnits="userSpaceOnUse">
+        <radialGradient id={svgIds.centerGlow} cx="24" cy="23" r="18" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#10b981" stopOpacity="0.55" />
           <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
         </radialGradient>
       </defs>
 
       {/* Back Layer: Fortified Dark Brick Wall */}
-      <g clipPath="url(#brickClipComp)">
+      <g clipPath={`url(#${svgIds.brickClip})`}>
         <rect x="2" y="2" width="44" height="44" rx="9" fill="#070b12" />
         {/* Brick courses & mortar lines */}
         <g stroke="#10b981" strokeOpacity="0.22" strokeWidth="0.65">
@@ -112,13 +128,13 @@ export const Logo: React.FC<LogoProps> = ({
       </g>
 
       {/* Ambient Radial Backlight on Wall */}
-      <circle cx="24" cy="23" r="18" fill="url(#centerGlowComp)" />
+      <circle cx="24" cy="23" r="18" fill={`url(#${svgIds.centerGlow})`} />
 
       {/* Middle Layer: Axonwall Armor Shield */}
       <path
         d="M24 5.5 L38.5 10.2 C38.5 10.2 39 24 24 42.5 C9 24 9.5 10.2 9.5 10.2 L24 5.5 Z"
-        fill="url(#shieldGradComp)"
-        stroke="url(#shieldBorderComp)"
+        fill={`url(#${svgIds.shieldGrad})`}
+        stroke={`url(#${svgIds.shieldBorder})`}
         strokeWidth="1.8"
         strokeLinejoin="round"
       />
@@ -134,14 +150,14 @@ export const Logo: React.FC<LogoProps> = ({
 
       {/* Neural Axon Pathways */}
       <g>
-        <path d="M24 12.5 L24 21.5" stroke="url(#axonLineComp)" strokeWidth="1.4" strokeLinecap="round" />
-        <path d="M24 21.5 L16.5 17" stroke="url(#axonLineComp)" strokeWidth="1.4" strokeLinecap="round" />
-        <path d="M24 21.5 L31.5 17" stroke="url(#axonLineComp)" strokeWidth="1.4" strokeLinecap="round" />
-        <path d="M24 21.5 L17.5 28" stroke="url(#axonLineComp)" strokeWidth="1.4" strokeLinecap="round" />
-        <path d="M24 21.5 L30.5 28" stroke="url(#axonLineComp)" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M24 12.5 L24 21.5" stroke={`url(#${svgIds.axonLine})`} strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M24 21.5 L16.5 17" stroke={`url(#${svgIds.axonLine})`} strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M24 21.5 L31.5 17" stroke={`url(#${svgIds.axonLine})`} strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M24 21.5 L17.5 28" stroke={`url(#${svgIds.axonLine})`} strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M24 21.5 L30.5 28" stroke={`url(#${svgIds.axonLine})`} strokeWidth="1.4" strokeLinecap="round" />
 
-        <path d="M16.5 17 L13.5 19.5" stroke="url(#axonLineComp)" strokeWidth="1.1" strokeLinecap="round" />
-        <path d="M31.5 17 L34.5 19.5" stroke="url(#axonLineComp)" strokeWidth="1.1" strokeLinecap="round" />
+        <path d="M16.5 17 L13.5 19.5" stroke={`url(#${svgIds.axonLine})`} strokeWidth="1.1" strokeLinecap="round" />
+        <path d="M31.5 17 L34.5 19.5" stroke={`url(#${svgIds.axonLine})`} strokeWidth="1.1" strokeLinecap="round" />
 
         {/* Nodes */}
         <circle cx="24" cy="12.5" r="2" fill="#34d399" />
@@ -162,13 +178,13 @@ export const Logo: React.FC<LogoProps> = ({
         <path d="M37.5 13 L13 41" stroke="#020617" strokeOpacity="0.85" strokeWidth="3.8" strokeLinecap="round" />
 
         {/* Axe 1 (Top-Left to Bottom-Right) */}
-        <path d="M10.5 13 L35 41" stroke="url(#axeHaftComp)" strokeWidth="2.1" strokeLinecap="round" />
-        <path d="M11.4 11.4 L6.2 11.4 L2.6 10.2 C1.8 14 3.2 18.2 6.4 21.6 L9.8 17.6 L12.2 15.6 Z" fill="url(#axeBladeLeftComp)" stroke="#34d399" strokeWidth="1.1" strokeLinejoin="round" />
+        <path d="M10.5 13 L35 41" stroke={`url(#${svgIds.axeHaft})`} strokeWidth="2.1" strokeLinecap="round" />
+        <path d="M11.4 11.4 L6.2 11.4 L2.6 10.2 C1.8 14 3.2 18.2 6.4 21.6 L9.8 17.6 L12.2 15.6 Z" fill={`url(#${svgIds.axeBladeLeft})`} stroke="#34d399" strokeWidth="1.1" strokeLinejoin="round" />
         <path d="M11.8 11.8 L13.8 10.6 L13.1 13.8" stroke="#94a3b8" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
 
         {/* Axe 2 (Top-Right to Bottom-Left) */}
-        <path d="M37.5 13 L13 41" stroke="url(#axeHaftComp)" strokeWidth="2.1" strokeLinecap="round" />
-        <path d="M36.6 11.4 L41.8 11.4 L45.4 10.2 C46.2 14 44.8 18.2 41.6 21.6 L38.2 17.6 L35.8 15.6 Z" fill="url(#axeBladeRightComp)" stroke="#38bdf8" strokeWidth="1.1" strokeLinejoin="round" />
+        <path d="M37.5 13 L13 41" stroke={`url(#${svgIds.axeHaft})`} strokeWidth="2.1" strokeLinecap="round" />
+        <path d="M36.6 11.4 L41.8 11.4 L45.4 10.2 C46.2 14 44.8 18.2 41.6 21.6 L38.2 17.6 L35.8 15.6 Z" fill={`url(#${svgIds.axeBladeRight})`} stroke="#38bdf8" strokeWidth="1.1" strokeLinejoin="round" />
         <path d="M36.2 11.8 L34.2 10.6 L34.9 13.8" stroke="#94a3b8" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </svg>
@@ -189,17 +205,17 @@ export const Logo: React.FC<LogoProps> = ({
       </div>
       <div className="flex flex-col">
         <div className="flex items-baseline gap-1.5 leading-none">
-          <span className={`font-black tracking-tight text-white ${textSizes[size]}`}>
-            Axon<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">wall</span>
+          <span className={`font-black tracking-tight text-[var(--theme-text)] ${textSizes[size]}`}>
+            Axon<span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--theme-accent-hover)] to-cyan-400">wall</span>
           </span>
           {variant === 'badge' && (
-            <span className="text-[10px] text-emerald-400 font-mono uppercase px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 font-semibold">
+            <span className="text-[10px] text-[var(--theme-accent-hover)] font-mono uppercase px-1.5 py-0.5 rounded bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/25 font-semibold">
               OS
             </span>
           )}
         </div>
         {showSubtext && (
-          <span className={`font-mono font-bold tracking-wider text-emerald-400/90 uppercase mt-0.5 ${subtextSizes[size]}`}>
+          <span className={`font-mono font-bold tracking-wider text-[var(--theme-accent-hover)]/90 uppercase mt-0.5 ${subtextSizes[size]}`}>
             Linux + nftables
           </span>
         )}
