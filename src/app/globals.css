@@ -1,5 +1,25 @@
 @import "tailwindcss";
 
+/*
+ * Theme token utilities (Tailwind v4 `@theme inline`).
+ * These map the runtime `--theme-*` variables set by `applyTheme()` to
+ * Tailwind utilities, so components use `bg-theme-card`, `text-theme-text`,
+ * `border-theme-border`, `bg-theme-accent/10`, etc. and actually follow
+ * the active theme. Opacity modifiers work because the values stay as
+ * `var()` references resolved at runtime.
+ */
+@theme inline {
+  --color-theme-bg: var(--theme-bg);
+  --color-theme-text: var(--theme-text);
+  --color-theme-muted: var(--theme-text-muted);
+  --color-theme-card: var(--theme-card);
+  --color-theme-border: var(--theme-border);
+  --color-theme-accent: var(--theme-accent);
+  --color-theme-accent-hover: var(--theme-accent-hover);
+  --color-theme-ring: var(--theme-ring);
+  --color-theme-hover: color-mix(in srgb, var(--theme-accent) 12%, var(--theme-card));
+}
+
 @layer base {
   :root {
     --background: var(--theme-bg, #080c14);
@@ -11,6 +31,24 @@
   }
 }
 
+/* Anchor targets must clear the sticky 64px header (docs sidebar links). */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* Visible keyboard focus everywhere. Components must not remove the
+   outline without supplying an equivalent ring. */
+:focus-visible {
+  outline: 2px solid var(--theme-ring, #06b6d4);
+  outline-offset: 2px;
+}
+
+/* Selection follows the active theme instead of hard-coded colors. */
+::selection {
+  background: var(--theme-selection-bg, #064e3b);
+  color: var(--theme-selection-text, #a7f3d0);
+}
+
 body {
   background-color: var(--theme-bg, #080c14);
   color: var(--theme-text, #f1f5f9);
@@ -18,13 +56,12 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
   min-height: 100vh;
 }
 
 /* Custom background glow effects */
 .radial-glow {
-  background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.18) 0%, transparent 65%);
+  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--theme-accent, #10b981) 18%, transparent) 0%, transparent 65%);
 }
 
 .radial-subtle {
@@ -41,8 +78,8 @@ body {
 .cyber-grid-dense {
   background-size: 16px 16px;
   background-image: 
-    linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--theme-accent, #10b981) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--theme-accent, #10b981) 5%, transparent) 1px, transparent 1px);
 }
 
 @keyframes pulseGlow {
@@ -58,3 +95,15 @@ body {
   animation: pulseGlow 3s infinite ease-in-out;
 }
 
+/* Honor users who prefer reduced motion: kill continuous animation and
+   transitions rather than forcing vestibular-triggering motion on them. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
