@@ -44,7 +44,7 @@ export function Callout({ type = 'info', title, children }: CalloutProps) {
         <Icon className={`w-4 h-4 shrink-0 ${config.iconColor}`} />
         <span>{title || config.defaultTitle}</span>
       </div>
-      <div className="text-slate-300 space-y-2 pl-6">{children}</div>
+      <div className="text-[var(--theme-text)] space-y-2 pl-6">{children}</div>
     </div>
   );
 }

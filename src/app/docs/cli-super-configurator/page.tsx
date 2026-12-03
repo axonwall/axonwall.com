@@ -13,29 +13,29 @@ export default function CliSuperConfiguratorDocPage() {
   return (
     <div className="space-y-12">
       {/* Page Header */}
-      <div className="space-y-4 border-b border-slate-800/80 pb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+      <div className="space-y-4 border-b border-[var(--theme-border)]/80 pb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/30 text-[var(--theme-accent-hover)] text-xs font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent-hover)]" />
           Terminal UX • 14-Domain Neovim TUI, axonwall-tui &amp; ZSH Workstation • {RELEASE_TAG}
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--theme-text)] tracking-tight">
           Neovim Super Configurator, axonwall-tui &amp; CLI Reference
         </h1>
-        <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-3xl">
+        <p className="text-base sm:text-lg text-[var(--theme-text-muted)] leading-relaxed max-w-3xl">
           Axonwall treats the command line as a first-class cockpit. Connect over SSH or serial console to drive the 14-domain <strong>Neovim Super Configurator</strong> (
-          <code className="text-emerald-400 font-mono">axonwall-config</code>), the standalone 11-tab{' '}
-          <strong>Axonwall TUI &amp; NastyMap Simulator</strong> (<code className="text-emerald-400 font-mono">axonwall-tui</code>), the declarative{' '}
-          <code className="text-white font-mono">axonwallctl</code> CLI, and a pre-tuned <strong>Oh My Zsh + Starship</strong> workstation.
+          <code className="text-[var(--theme-accent-hover)] font-mono">axonwall-config</code>), the standalone 11-tab{' '}
+          <strong>Axonwall TUI &amp; NastyMap Simulator</strong> (<code className="text-[var(--theme-accent-hover)] font-mono">axonwall-tui</code>), the declarative{' '}
+          <code className="text-[var(--theme-text)] font-mono">axonwallctl</code> CLI, and a pre-tuned <strong>Oh My Zsh + Starship</strong> workstation.
         </p>
       </div>
 
       {/* Section 1: Neovim Super Configurator */}
       <section id="neovim-super-configurator" className="space-y-6">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Terminal className="w-6 h-6 text-emerald-400" /> 1. Neovim Super Configurator (<code className="font-mono text-emerald-400">axonwall-config</code>) — All 14 YAML Domains
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Terminal className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 1. Neovim Super Configurator (<code className="font-mono text-[var(--theme-accent-hover)]">axonwall-config</code>) — All 14 YAML Domains
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          <code className="text-emerald-400 font-mono">axonwall-config</code> (also accessible via <code className="text-emerald-400 font-mono">axonwallctl config [domain]</code>) launches an isolated Neovim Lua workspace mapping 1:1 to all <strong>14 canonical YAML domain files</strong> in <code className="text-slate-200 font-mono">/etc/axonwall/</code>, pairing structured multi-pane navigation with live diff and schema drawers:
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          <code className="text-[var(--theme-accent-hover)] font-mono">axonwall-config</code> (also accessible via <code className="text-[var(--theme-accent-hover)] font-mono">axonwallctl config [domain]</code>) launches an isolated Neovim Lua workspace mapping 1:1 to all <strong>14 canonical YAML domain files</strong> in <code className="text-[var(--theme-text)] font-mono">/etc/axonwall/</code>, pairing structured multi-pane navigation with live diff and schema drawers:
         </p>
 
         <CodeBlock
@@ -62,20 +62,20 @@ export default function CliSuperConfiguratorDocPage() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm">Keybindings, Drawers &amp; Ex Commands</h3>
-            <ul className="space-y-1.5 text-slate-300 list-disc list-inside">
-              <li><code className="font-mono text-emerald-400">&lt;Tab&gt;</code>: Switch focus between left 14-domain sidebar and active editor pane</li>
-              <li><code className="font-mono text-emerald-400">j</code> / <code className="font-mono text-emerald-400">k</code> (in sidebar): Navigate across the 14 canonical YAML domains</li>
-              <li><code className="font-mono text-emerald-400">&lt;C-d&gt;</code>: Toggle live structural unified diff drawer against committed state</li>
-              <li><code className="font-mono text-emerald-400">&lt;C-y&gt;</code>: Toggle compiled YAML / Zod schema reference drawer</li>
-              <li><code className="font-mono text-emerald-400">&lt;C-s&gt;</code> or <code className="font-mono text-emerald-400">:AxonSave</code>: Validate schema and write domain file to <code className="font-mono">/etc/axonwall/*.yaml</code></li>
-              <li><code className="font-mono text-emerald-400">:AxonApply</code>: Trigger <code className="font-mono">axonwallctl apply</code> with 120s Commit-Confirm safety</li>
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm">Keybindings, Drawers &amp; Ex Commands</h3>
+            <ul className="space-y-1.5 text-[var(--theme-text)] list-disc list-inside">
+              <li><code className="font-mono text-[var(--theme-accent-hover)]">&lt;Tab&gt;</code>: Switch focus between left 14-domain sidebar and active editor pane</li>
+              <li><code className="font-mono text-[var(--theme-accent-hover)]">j</code> / <code className="font-mono text-[var(--theme-accent-hover)]">k</code> (in sidebar): Navigate across the 14 canonical YAML domains</li>
+              <li><code className="font-mono text-[var(--theme-accent-hover)]">&lt;C-d&gt;</code>: Toggle live structural unified diff drawer against committed state</li>
+              <li><code className="font-mono text-[var(--theme-accent-hover)]">&lt;C-y&gt;</code>: Toggle compiled YAML / Zod schema reference drawer</li>
+              <li><code className="font-mono text-[var(--theme-accent-hover)]">&lt;C-s&gt;</code> or <code className="font-mono text-[var(--theme-accent-hover)]">:AxonSave</code>: Validate schema and write domain file to <code className="font-mono">/etc/axonwall/*.yaml</code></li>
+              <li><code className="font-mono text-[var(--theme-accent-hover)]">:AxonApply</code>: Trigger <code className="font-mono">axonwallctl apply</code> with 120s Commit-Confirm safety</li>
             </ul>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm">Direct Jump to Any of the 14 Domains</h3>
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm">Direct Jump to Any of the 14 Domains</h3>
             <CodeBlock
               title="Open Directly to Any Canonical YAML Domain"
               language="bash"
@@ -100,28 +100,28 @@ axonwall-config netflow      # NetFlow/IPFIX/sFlow collector, ClickHouse & basel
       </section>
 
       {/* Section 2: Standalone axonwall-tui & NastyMap */}
-      <section id="nastymap-tui" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Layers className="w-6 h-6 text-emerald-400" /> 2. Standalone 11-Tab TUI &amp; NastyMap Simulator (<code className="font-mono text-emerald-400">axonwall-tui</code>)
+      <section id="nastymap-tui" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Layers className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 2. Standalone 11-Tab TUI &amp; NastyMap Simulator (<code className="font-mono text-[var(--theme-accent-hover)]">axonwall-tui</code>)
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          Launch the standalone <code className="text-emerald-400 font-mono">axonwall-tui</code> binary to open Axonwall&apos;s real-time terminal cockpit across <strong>11 top-level tabs</strong>, including the interactive <strong>NastyMap</strong> topology &amp; dry-run packet path simulator:
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          Launch the standalone <code className="text-[var(--theme-accent-hover)] font-mono">axonwall-tui</code> binary to open Axonwall&apos;s real-time terminal cockpit across <strong>11 top-level tabs</strong>, including the interactive <strong>NastyMap</strong> topology &amp; dry-run packet path simulator:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5 font-mono text-slate-300">
-            <div className="font-sans font-bold text-white text-sm mb-2">11 Top-Level Tabs in axonwall-tui</div>
-            <p><span className="text-emerald-400">[1]</span> Dashboard &amp; Live Throughput</p>
-            <p><span className="text-emerald-400">[2]</span> Interfaces, VLANs &amp; Optical DOM</p>
-            <p><span className="text-emerald-400">[3]</span> Firewall Rules &amp; Live Drops</p>
-            <p><span className="text-emerald-400">[4]</span> Routing, Gateways &amp; BGP/OSPF</p>
-            <p><span className="text-emerald-400">[5]</span> Services &amp; Post-Quantum Rosenpass (<code className="text-amber-300">[g]</code> keygen)</p>
-            <p><span className="text-emerald-400">[6]</span> High Availability &amp; Sync Trust</p>
-            <p><span className="text-emerald-400">[7]</span> OpenZFS NAS Pools &amp; Snapshots</p>
-            <p><span className="text-emerald-400">[8]</span> K3s Pods &amp; KVM/LXC Guests</p>
-            <p><span className="text-emerald-400">[9]</span> NastyMap Topology &amp; Packet Simulator</p>
-            <p><span className="text-emerald-400">[u]</span> ZFSBootMenu, Btrfs Snapper (<code className="text-cyan-300">[s]/[r]/[x]/[g]</code>) &amp; A/B Slots</p>
-            <p><span className="text-emerald-400">[0]</span> System, Plugins, GitOps &amp; Ops</p>
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5 font-mono text-[var(--theme-text)]">
+            <div className="font-sans font-bold text-[var(--theme-text)] text-sm mb-2">11 Top-Level Tabs in axonwall-tui</div>
+            <p><span className="text-[var(--theme-accent-hover)]">[1]</span> Dashboard &amp; Live Throughput</p>
+            <p><span className="text-[var(--theme-accent-hover)]">[2]</span> Interfaces, VLANs &amp; Optical DOM</p>
+            <p><span className="text-[var(--theme-accent-hover)]">[3]</span> Firewall Rules &amp; Live Drops</p>
+            <p><span className="text-[var(--theme-accent-hover)]">[4]</span> Routing, Gateways &amp; BGP/OSPF</p>
+            <p><span className="text-[var(--theme-accent-hover)]">[5]</span> Services &amp; Post-Quantum Rosenpass (<code className="text-amber-300">[g]</code> keygen)</p>
+            <p><span className="text-[var(--theme-accent-hover)]">[6]</span> High Availability &amp; Sync Trust</p>
+            <p><span className="text-[var(--theme-accent-hover)]">[7]</span> OpenZFS NAS Pools &amp; Snapshots</p>
+            <p><span className="text-[var(--theme-accent-hover)]">[8]</span> K3s Pods &amp; KVM/LXC Guests</p>
+            <p><span className="text-[var(--theme-accent-hover)]">[9]</span> NastyMap Topology &amp; Packet Simulator</p>
+            <p><span className="text-[var(--theme-accent-hover)]">[u]</span> ZFSBootMenu, Btrfs Snapper (<code className="text-cyan-300">[s]/[r]/[x]/[g]</code>) &amp; A/B Slots</p>
+            <p><span className="text-[var(--theme-accent-hover)]">[0]</span> System, Plugins, GitOps &amp; Ops</p>
           </div>
 
           <div className="space-y-3">
@@ -143,9 +143,9 @@ axonwall-tui --readonly`}
       </section>
 
       {/* Section 3: axonwallctl CLI Reference */}
-      <section id="axonwallctl-reference" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Zap className="w-6 h-6 text-emerald-400" /> 3. Complete <code className="font-mono text-emerald-400">axonwallctl</code> Subcommand Reference
+      <section id="axonwallctl-reference" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Zap className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 3. Complete <code className="font-mono text-[var(--theme-accent-hover)]">axonwallctl</code> Subcommand Reference
         </h2>
         <CodeBlock
           title="axonwallctl Control-Plane CLI Commands"
@@ -192,21 +192,21 @@ axonwallctl completion <zsh|bash|fish>     # Generate shell tab-completion scrip
       </section>
 
       {/* Section 4: ZSH Power-User Workstation */}
-      <section id="zsh-workstation" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Command className="w-6 h-6 text-emerald-400" /> 4. ZSH Power-User Shell (<code className="font-mono text-emerald-400">cli-workstation</code>)
+      <section id="zsh-workstation" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Command className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 4. ZSH Power-User Shell (<code className="font-mono text-[var(--theme-accent-hover)]">cli-workstation</code>)
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          Available as an opt-in extension plugin (<code className="font-mono text-slate-200">defaultEnabled: false</code>; install individually via <code className="font-mono text-slate-200">sudo axonwallctl plugin install cli-workstation</code> or via the <code className="font-mono text-amber-300">operator-diagnostics</code> Starter Pack, while fresh Lean Core installs fall back cleanly to <code className="font-mono text-slate-200">/bin/bash</code>), <code className="text-emerald-400 font-mono">cli-workstation</code>{' '}
-          configures <code className="text-white font-mono">zsh</code> with Oh My Zsh, syntax highlighting, autosuggestions, Tmux, bundled{' '}
-          <code className="text-emerald-400 font-mono">vim</code>, <code className="text-emerald-400 font-mono">neovim</code>,{' '}
-          <code className="text-emerald-400 font-mono">kubectl</code>, <code className="text-emerald-400 font-mono">k9s</code> (v0.51.0, bundled via <code className="font-mono text-slate-200">core-k3s</code>), &amp; <code className="text-emerald-400 font-mono">helm</code> v3 (with automatic per-plugin <code className="font-mono text-slate-200">PATH</code> snippets covering opt-in bundled plugins such as <code className="font-mono text-slate-200">cli-emacs</code> / <code className="font-mono text-slate-200">cli-emacs-doom</code> / <code className="font-mono text-slate-200">cli-emacs-spacemacs</code>), tactical aliases (<code className="text-slate-200 font-mono">ax</code> for <code className="text-slate-200 font-mono">axonwallctl</code>, <code className="text-slate-200 font-mono">axc</code> for <code className="text-slate-200 font-mono">axonwall-config</code>, <code className="text-slate-200 font-mono">axt</code> for <code className="text-slate-200 font-mono">axonwall-tui</code>, <code className="text-slate-200 font-mono">k</code> for <code className="text-slate-200 font-mono">kubectl</code>, <code className="text-slate-200 font-mono">k9</code> for <code className="text-slate-200 font-mono">k9s</code>), a custom <strong>Starship</strong> prompt that displays a flashing red{' '}
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          Available as an opt-in extension plugin (<code className="font-mono text-[var(--theme-text)]">defaultEnabled: false</code>; install individually via <code className="font-mono text-[var(--theme-text)]">sudo axonwallctl plugin install cli-workstation</code> or via the <code className="font-mono text-amber-300">operator-diagnostics</code> Starter Pack, while fresh Lean Core installs fall back cleanly to <code className="font-mono text-[var(--theme-text)]">/bin/bash</code>), <code className="text-[var(--theme-accent-hover)] font-mono">cli-workstation</code>{' '}
+          configures <code className="text-[var(--theme-text)] font-mono">zsh</code> with Oh My Zsh, syntax highlighting, autosuggestions, Tmux, bundled{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">vim</code>, <code className="text-[var(--theme-accent-hover)] font-mono">neovim</code>,{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">kubectl</code>, <code className="text-[var(--theme-accent-hover)] font-mono">k9s</code> (v0.51.0, bundled via <code className="font-mono text-[var(--theme-text)]">core-k3s</code>), &amp; <code className="text-[var(--theme-accent-hover)] font-mono">helm</code> v3 (with automatic per-plugin <code className="font-mono text-[var(--theme-text)]">PATH</code> snippets covering opt-in bundled plugins such as <code className="font-mono text-[var(--theme-text)]">cli-emacs</code> / <code className="font-mono text-[var(--theme-text)]">cli-emacs-doom</code> / <code className="font-mono text-[var(--theme-text)]">cli-emacs-spacemacs</code>), tactical aliases (<code className="text-[var(--theme-text)] font-mono">ax</code> for <code className="text-[var(--theme-text)] font-mono">axonwallctl</code>, <code className="text-[var(--theme-text)] font-mono">axc</code> for <code className="text-[var(--theme-text)] font-mono">axonwall-config</code>, <code className="text-[var(--theme-text)] font-mono">axt</code> for <code className="text-[var(--theme-text)] font-mono">axonwall-tui</code>, <code className="text-[var(--theme-text)] font-mono">k</code> for <code className="text-[var(--theme-text)] font-mono">kubectl</code>, <code className="text-[var(--theme-text)] font-mono">k9</code> for <code className="text-[var(--theme-text)] font-mono">k9s</code>), a custom <strong>Starship</strong> prompt that displays a flashing red{' '}
           <code className="text-rose-400 font-mono">COMMIT-CONFIRM (120s)</code> badge whenever a rollback timer is
-          pending, and complete tab-completions for <code className="text-white font-mono">axonwallctl</code>,{' '}
-          <code className="text-white font-mono">axonwall-config</code>, <code className="text-white font-mono">axonwall-tui</code>, <code className="text-white font-mono">kubectl</code>,{' '}
-          <code className="text-white font-mono">helm</code>, <code className="text-white font-mono">zfs</code>,{' '}
-          <code className="text-white font-mono">zpool</code>, <code className="text-white font-mono">virsh</code>,{' '}
-          <code className="text-white font-mono">nft</code>, and <code className="text-white font-mono">wg</code>.
+          pending, and complete tab-completions for <code className="text-[var(--theme-text)] font-mono">axonwallctl</code>,{' '}
+          <code className="text-[var(--theme-text)] font-mono">axonwall-config</code>, <code className="text-[var(--theme-text)] font-mono">axonwall-tui</code>, <code className="text-[var(--theme-text)] font-mono">kubectl</code>,{' '}
+          <code className="text-[var(--theme-text)] font-mono">helm</code>, <code className="text-[var(--theme-text)] font-mono">zfs</code>,{' '}
+          <code className="text-[var(--theme-text)] font-mono">zpool</code>, <code className="text-[var(--theme-text)] font-mono">virsh</code>,{' '}
+          <code className="text-[var(--theme-text)] font-mono">nft</code>, and <code className="text-[var(--theme-text)] font-mono">wg</code>.
         </p>
       </section>
     </div>

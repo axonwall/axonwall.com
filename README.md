@@ -6,7 +6,7 @@ Includes the **Lean Router/NGFW Core Architecture** (**5 Core Roles + 42 Opt-In 
 
 ## Tech Stack
 
-- **Framework**: Next.js 14 (App Router) configured with `output: 'export'`, `trailingSlash: true`, and `images: { unoptimized: true }` (`next.config.mjs`)
+- **Framework**: Next.js 15 (App Router) configured with `output: 'export'`, `trailingSlash: true`, and `images: { unoptimized: true }` (`next.config.mjs`)
 - **Styling**: Tailwind CSS + CSS Custom Properties powered by the 22-palette **Universal Theme Engine** (`src/lib/themes.ts`)
 - **Icons**: `lucide-react`
 - **Hosting**: Static export (`./out`) deployed automatically to GitHub Pages (`axonwall.com`) via `.github/workflows/deploy.yml`

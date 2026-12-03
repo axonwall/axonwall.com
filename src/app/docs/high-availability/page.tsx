@@ -29,20 +29,20 @@ export default function HighAvailabilityDocPage() {
   return (
     <div className="space-y-12">
       {/* Page Header */}
-      <div className="space-y-4 border-b border-slate-800/80 pb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+      <div className="space-y-4 border-b border-[var(--theme-border)]/80 pb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/30 text-[var(--theme-accent-hover)] text-xs font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent-hover)]" />
           Clustering, 6-Plane State Replication &amp; Two-Host Walkthrough • {RELEASE_TAG}
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--theme-text)] tracking-tight">
           High Availability &amp; Two-Host Cluster Setup
         </h1>
-        <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-3xl">
-          Achieve 99.999% uptime with zero connection drops (enable on demand on Lean Core nodes via the <code className="text-emerald-400 font-mono">enterprise-ngfw</code> Starter Pack or <code className="font-mono text-slate-200">axonwallctl plugin install high-availability</code> + <code className="font-mono text-slate-200">directory-ldap</code>). Axonwall pairs industry-standard{' '}
-          <code className="text-white font-mono">Keepalived</code> VRRPv2/v3 clustering with{' '}
-          <code className="text-emerald-400 font-mono">conntrackd</code> FTFW kernel state replication, mutual-TLS
+        <p className="text-base sm:text-lg text-[var(--theme-text-muted)] leading-relaxed max-w-3xl">
+          Achieve 99.999% uptime with zero connection drops (enable on demand on Lean Core nodes via the <code className="text-[var(--theme-accent-hover)] font-mono">enterprise-ngfw</code> Starter Pack or <code className="font-mono text-[var(--theme-text)]">axonwallctl plugin install high-availability</code> + <code className="font-mono text-[var(--theme-text)]">directory-ldap</code>). Axonwall pairs industry-standard{' '}
+          <code className="text-[var(--theme-text)] font-mono">Keepalived</code> VRRPv2/v3 clustering with{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">conntrackd</code> FTFW kernel state replication, mutual-TLS
           signed configuration &amp; SQLite WAL replication, Chrony NTP peering, OpenLDAP multi-provider{' '}
-          <code className="text-emerald-400 font-mono">syncrepl</code>, incremental OpenZFS snapshot streaming, and
+          <code className="text-[var(--theme-accent-hover)] font-mono">syncrepl</code>, incremental OpenZFS snapshot streaming, and
           automated 2-node K3s joining.
         </p>
 
@@ -50,37 +50,37 @@ export default function HighAvailabilityDocPage() {
         <div className="flex flex-wrap gap-2 pt-2">
           <a
             href="#two-host-setup"
-            className="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25 transition"
+            className="px-3 py-1.5 rounded-lg bg-[var(--theme-accent)]/15 border border-[var(--theme-accent)]/40 text-[var(--theme-accent-hover)] text-xs font-semibold hover:bg-[var(--theme-accent-hover)]/25 transition"
           >
             Jump to 2-Host Step-by-Step Guide →
           </a>
           <a
             href="#pki-mtls"
-            className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium hover:border-slate-700 transition"
+            className="px-3 py-1.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] text-[var(--theme-text)] text-xs font-medium hover:border-[var(--theme-border)] transition"
           >
             HA PKI &amp; mTLS Security
           </a>
           <a
             href="#keepalived"
-            className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium hover:border-slate-700 transition"
+            className="px-3 py-1.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] text-[var(--theme-text)] text-xs font-medium hover:border-[var(--theme-border)] transition"
           >
             Keepalived VRRP
           </a>
           <a
             href="#conntrackd"
-            className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium hover:border-slate-700 transition"
+            className="px-3 py-1.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] text-[var(--theme-text)] text-xs font-medium hover:border-[var(--theme-border)] transition"
           >
             conntrackd FTFW Sync
           </a>
           <a
             href="#zfs-k3s-sync"
-            className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium hover:border-slate-700 transition"
+            className="px-3 py-1.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] text-[var(--theme-text)] text-xs font-medium hover:border-[var(--theme-border)] transition"
           >
             ZFS, SQLite &amp; K3s Sync
           </a>
           <a
             href="#failover"
-            className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium hover:border-slate-700 transition"
+            className="px-3 py-1.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] text-[var(--theme-text)] text-xs font-medium hover:border-[var(--theme-border)] transition"
           >
             Failover Verification
           </a>
@@ -89,14 +89,14 @@ export default function HighAvailabilityDocPage() {
 
       {/* HA Topology Overview */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Network className="w-6 h-6 text-emerald-400" /> Cluster Architecture &amp; Full-Stack Synchronization
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Network className="w-6 h-6 text-[var(--theme-accent-hover)]" /> Cluster Architecture &amp; Full-Stack Synchronization
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          An Axonwall HA cluster consists of two appliances (<code className="text-white font-mono">master</code> and{' '}
-          <code className="text-white font-mono">backup</code>) connected to shared upstream WAN and downstream LAN
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          An Axonwall HA cluster consists of two appliances (<code className="text-[var(--theme-text)] font-mono">master</code> and{' '}
+          <code className="text-[var(--theme-text)] font-mono">backup</code>) connected to shared upstream WAN and downstream LAN
           broadcast domains, plus a dedicated point-to-point synchronization link (recommended on{' '}
-          <code className="text-emerald-400 font-mono">eth3</code>). Beyond floating VRRP virtual IPs and kernel TCP/UDP
+          <code className="text-[var(--theme-accent-hover)] font-mono">eth3</code>). Beyond floating VRRP virtual IPs and kernel TCP/UDP
           connection tracking, Axonwall synchronizes the entire appliance stack across the dedicated HA link:
         </p>
 
@@ -137,56 +137,56 @@ export default function HighAvailabilityDocPage() {
         />
 
         {/* Sync Channels Summary Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border border-slate-800 rounded-xl overflow-hidden">
-            <thead className="bg-slate-900 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+        <div tabIndex={0} role="region" aria-label="Scrollable table" className="overflow-x-auto">
+          <table className="w-full text-left text-xs border border-[var(--theme-border)] rounded-xl overflow-hidden">
+            <thead className="bg-[var(--theme-card)] text-[var(--theme-text-muted)] uppercase text-[10px] tracking-wider border-b border-[var(--theme-border)]">
               <tr>
-                <th className="p-3">Subsystem</th>
-                <th className="p-3">Port / Protocol</th>
-                <th className="p-3">Direction &amp; Mechanism</th>
-                <th className="p-3">Failover Action</th>
+                <th scope="col" className="p-3">Subsystem</th>
+                <th scope="col" className="p-3">Port / Protocol</th>
+                <th scope="col" className="p-3">Direction &amp; Mechanism</th>
+                <th scope="col" className="p-3">Failover Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-slate-300">
-              <tr className="hover:bg-slate-900/30">
-                <td className="p-3 font-semibold text-white">Keepalived VRRP</td>
-                <td className="p-3 font-mono text-emerald-400">IP Proto 112</td>
+            <tbody className="divide-y divide-[var(--theme-border)]/60 text-[var(--theme-text)]">
+              <tr className="hover:bg-[var(--theme-card)]/30">
+                <td className="p-3 font-semibold text-[var(--theme-text)]">Keepalived VRRP</td>
+                <td className="p-3 font-mono text-[var(--theme-accent-hover)]">IP Proto 112</td>
                 <td className="p-3">VRRP sync group (<code className="font-mono">VG1</code>) tracks WAN + LAN VIPs together</td>
                 <td className="p-3">Promotes VIPs in &lt;1s and invokes <code className="font-mono">axonwall-ha-notify</code> via <code className="font-mono">/run/axonwall/ha.sock</code></td>
               </tr>
-              <tr className="hover:bg-slate-900/30">
-                <td className="p-3 font-semibold text-white">conntrackd FTFW</td>
-                <td className="p-3 font-mono text-emerald-400">UDP 3780</td>
+              <tr className="hover:bg-[var(--theme-card)]/30">
+                <td className="p-3 font-semibold text-[var(--theme-text)]">conntrackd FTFW</td>
+                <td className="p-3 font-mono text-[var(--theme-accent-hover)]">UDP 3780</td>
                 <td className="p-3">Sequence-numbered Netfilter connection tracking delta stream</td>
                 <td className="p-3"><code className="font-mono">conntrackd -c</code> commits external cache into kernel table</td>
               </tr>
-              <tr className="hover:bg-slate-900/30">
-                <td className="p-3 font-semibold text-white">Axonwall HA Engine</td>
-                <td className="p-3 font-mono text-emerald-400">TCP 9876 (mTLS)</td>
+              <tr className="hover:bg-[var(--theme-card)]/30">
+                <td className="p-3 font-semibold text-[var(--theme-text)]">Axonwall HA Engine</td>
+                <td className="p-3 font-mono text-[var(--theme-accent-hover)]">TCP 9876 (mTLS)</td>
                 <td className="p-3">Signed desired-state (<code className="font-mono">/api/v1/sync/state</code>), SQLite (<code className="font-mono">/api/v1/sync/db</code>) &amp; PKI (<code className="font-mono">/api/v1/sync/pki-enroll</code>)</td>
                 <td className="p-3">Atomically promotes <code className="font-mono">state.json.ha-replica</code> &amp; verified SQLite DBs, then starts <code className="font-mono">headscale</code></td>
               </tr>
-              <tr className="hover:bg-slate-900/30">
-                <td className="p-3 font-semibold text-white">Chrony NTP Peer</td>
-                <td className="p-3 font-mono text-emerald-400">UDP 123</td>
+              <tr className="hover:bg-[var(--theme-card)]/30">
+                <td className="p-3 font-semibold text-[var(--theme-text)]">Chrony NTP Peer</td>
+                <td className="p-3 font-mono text-[var(--theme-accent-hover)]">UDP 123</td>
                 <td className="p-3">Symmetric <code className="font-mono">peer &lt;peerIp&gt; iburst</code> time discipline</td>
                 <td className="p-3">Prevents OpenLDAP CSN &amp; SQLite timestamp drift during WAN outage</td>
               </tr>
-              <tr className="hover:bg-slate-900/30">
-                <td className="p-3 font-semibold text-white">OpenLDAP Directory</td>
-                <td className="p-3 font-mono text-emerald-400">TCP 636 (LDAPS)</td>
+              <tr className="hover:bg-[var(--theme-card)]/30">
+                <td className="p-3 font-semibold text-[var(--theme-text)]">OpenLDAP Directory</td>
+                <td className="p-3 font-mono text-[var(--theme-accent-hover)]">TCP 636 (LDAPS)</td>
                 <td className="p-3"><code className="font-mono">refreshAndPersist</code> multi-provider <code className="font-mono">syncrepl</code> (ServerID 1 &amp; 2)</td>
                 <td className="p-3">Seamless local LDAP/802.1X/VPN authentication on both nodes</td>
               </tr>
-              <tr className="hover:bg-slate-900/30">
-                <td className="p-3 font-semibold text-white">Kea DHCPv4 HA</td>
-                <td className="p-3 font-mono text-emerald-400">TCP 8001</td>
+              <tr className="hover:bg-[var(--theme-card)]/30">
+                <td className="p-3 font-semibold text-[var(--theme-text)]">Kea DHCPv4 HA</td>
+                <td className="p-3 font-mono text-[var(--theme-accent-hover)]">TCP 8001</td>
                 <td className="p-3"><code className="font-mono">libdhcp_ha.so</code> hot-standby lease replication</td>
                 <td className="p-3">Zero duplicate IP assignments when Primary goes offline</td>
               </tr>
-              <tr className="hover:bg-slate-900/30">
-                <td className="p-3 font-semibold text-white">OpenZFS Storage</td>
-                <td className="p-3 font-mono text-emerald-400">TCP 9876 (mTLS)</td>
+              <tr className="hover:bg-[var(--theme-card)]/30">
+                <td className="p-3 font-semibold text-[var(--theme-text)]">OpenZFS Storage</td>
+                <td className="p-3 font-mono text-[var(--theme-accent-hover)]">TCP 9876 (mTLS)</td>
                 <td className="p-3">Incremental <code className="font-mono">zfs send -w -I</code> snapshot stream (<code className="font-mono">/api/v1/sync/zfs</code>)</td>
                 <td className="p-3">Flips target pool <code className="font-mono">readonly=off</code> and starts SMB/NFS/iSCSI</td>
               </tr>
@@ -196,67 +196,67 @@ export default function HighAvailabilityDocPage() {
       </section>
 
       {/* STEP-BY-STEP 2-HOST SETUP GUIDE */}
-      <section id="two-host-setup" className="space-y-8 pt-8 border-t border-slate-800/80">
+      <section id="two-host-setup" className="space-y-8 pt-8 border-t border-[var(--theme-border)]/80">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/30 text-[var(--theme-accent-hover)] text-xs font-mono">
             STEP-BY-STEP WALKTHROUGH
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2.5">
-            <Server className="w-7 h-7 text-emerald-400" /> Step-by-Step Guide: Setting Up Two Hosts
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)] flex items-center gap-2.5">
+            <Server className="w-7 h-7 text-[var(--theme-accent-hover)]" /> Step-by-Step Guide: Setting Up Two Hosts
           </h2>
-          <p className="text-sm text-slate-300 leading-relaxed">
-            Follow this 8-step guide to deploy two Axonwall appliances—<code className="text-white font-mono">axonwall-fw01</code>{' '}
-            (Primary <code className="text-emerald-400 font-mono">MASTER</code>) and{' '}
-            <code className="text-white font-mono">axonwall-fw02</code> (Secondary{' '}
+          <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+            Follow this 8-step guide to deploy two Axonwall appliances—<code className="text-[var(--theme-text)] font-mono">axonwall-fw01</code>{' '}
+            (Primary <code className="text-[var(--theme-accent-hover)] font-mono">MASTER</code>) and{' '}
+            <code className="text-[var(--theme-text)] font-mono">axonwall-fw02</code> (Secondary{' '}
             <code className="text-amber-400 font-mono">BACKUP</code>)—into a zero-drop active/passive cluster.
           </p>
         </div>
 
         {/* Step 1 */}
-        <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-[var(--theme-card)]/70 border border-[var(--theme-border)] space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-xs">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--theme-accent)] text-slate-950 font-extrabold text-xs">
               1
             </span>
-            <h3 className="text-lg font-bold text-white">
+            <h3 className="text-lg font-bold text-[var(--theme-text)]">
               Plan Physical Cabling, Interface Names &amp; IP Addressing
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Both hosts must have identical Linux network device mappings (<code className="text-white font-mono">eth0</code> for WAN,{' '}
-            <code className="text-white font-mono">eth1</code> for LAN, and <code className="text-white font-mono">eth3</code>{' '}
+          <p className="text-xs sm:text-sm text-[var(--theme-text)] leading-relaxed">
+            Both hosts must have identical Linux network device mappings (<code className="text-[var(--theme-text)] font-mono">eth0</code> for WAN,{' '}
+            <code className="text-[var(--theme-text)] font-mono">eth1</code> for LAN, and <code className="text-[var(--theme-text)] font-mono">eth3</code>{' '}
             for the dedicated HA sync interconnect) so that synchronized nftables rulesets and VRRP definitions reference
             the exact same logical and physical interface names on both machines.
           </p>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border border-slate-800 rounded-xl overflow-hidden">
-              <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+          <div tabIndex={0} role="region" aria-label="Scrollable table" className="overflow-x-auto">
+            <table className="w-full text-left text-xs border border-[var(--theme-border)] rounded-xl overflow-hidden">
+              <thead className="bg-[var(--theme-bg)] text-[var(--theme-text-muted)] uppercase text-[10px] tracking-wider border-b border-[var(--theme-border)]">
                 <tr>
-                  <th className="p-3">Logical / Device (Role)</th>
-                  <th className="p-3">Host 1 (axonwall-fw01)</th>
-                  <th className="p-3">Host 2 (axonwall-fw02)</th>
-                  <th className="p-3">Floating VRRP VIP (Shared)</th>
+                  <th scope="col" className="p-3">Logical / Device (Role)</th>
+                  <th scope="col" className="p-3">Host 1 (axonwall-fw01)</th>
+                  <th scope="col" className="p-3">Host 2 (axonwall-fw02)</th>
+                  <th scope="col" className="p-3">Floating VRRP VIP (Shared)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 text-slate-300 font-mono">
+              <tbody className="divide-y divide-[var(--theme-border)]/60 text-[var(--theme-text)] font-mono">
                 <tr>
-                  <td className="p-3 font-sans font-semibold text-white">wan / eth0 (WAN Uplink)</td>
+                  <td className="p-3 font-sans font-semibold text-[var(--theme-text)]">wan / eth0 (WAN Uplink)</td>
                   <td className="p-3">198.51.100.2/24</td>
                   <td className="p-3">198.51.100.3/24</td>
-                  <td className="p-3 text-emerald-400">198.51.100.1/24 (VRID 51)</td>
+                  <td className="p-3 text-[var(--theme-accent-hover)]">198.51.100.1/24 (VRID 51)</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-sans font-semibold text-white">lan / eth1 (LAN Core)</td>
+                  <td className="p-3 font-sans font-semibold text-[var(--theme-text)]">lan / eth1 (LAN Core)</td>
                   <td className="p-3">10.0.10.2/24</td>
                   <td className="p-3">10.0.10.3/24</td>
-                  <td className="p-3 text-emerald-400">10.0.10.1/24 (VRID 52)</td>
+                  <td className="p-3 text-[var(--theme-accent-hover)]">10.0.10.1/24 (VRID 52)</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-sans font-semibold text-white">ha-sync / eth3 (Dedicated HA Sync)</td>
+                  <td className="p-3 font-sans font-semibold text-[var(--theme-text)]">ha-sync / eth3 (Dedicated HA Sync)</td>
                   <td className="p-3 text-cyan-400">10.0.99.1/30</td>
                   <td className="p-3 text-cyan-400">10.0.99.2/30</td>
-                  <td className="p-3 text-slate-500">None (Point-to-Point Direct)</td>
+                  <td className="p-3 text-[var(--theme-text-muted)]">None (Point-to-Point Direct)</td>
                 </tr>
               </tbody>
             </table>
@@ -272,22 +272,22 @@ export default function HighAvailabilityDocPage() {
         </div>
 
         {/* Step 2 */}
-        <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-[var(--theme-card)]/70 border border-[var(--theme-border)] space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-xs">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--theme-accent)] text-slate-950 font-extrabold text-xs">
               2
             </span>
-            <h3 className="text-lg font-bold text-white">
+            <h3 className="text-lg font-bold text-[var(--theme-text)]">
               Configure Physical &amp; Sync Interfaces on Both Hosts
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--theme-text)] leading-relaxed">
             Each host retains its own physical interface IP addresses in{' '}
-            <code className="text-emerald-400 font-mono">/etc/axonwall/interfaces.yaml</code>. By design,{' '}
-            <code className="text-white font-mono">syncSections.interfaces</code> defaults to{' '}
+            <code className="text-[var(--theme-accent-hover)] font-mono">/etc/axonwall/interfaces.yaml</code>. By design,{' '}
+            <code className="text-[var(--theme-text)] font-mono">syncSections.interfaces</code> defaults to{' '}
             <code className="text-amber-400 font-mono">false</code> so Host 1 never overwrites Host 2&apos;s unique physical
             management IPs during state synchronization. Note that each interface entry requires both a logical{' '}
-            <code className="text-white font-mono">name</code> and a kernel <code className="text-white font-mono">device</code>:
+            <code className="text-[var(--theme-text)] font-mono">name</code> and a kernel <code className="text-[var(--theme-text)] font-mono">device</code>:
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -358,31 +358,31 @@ export default function HighAvailabilityDocPage() {
             />
           </div>
 
-          <p className="text-xs text-slate-400">
-            Verify point-to-point reachability across <code className="text-white font-mono">eth3</code> before enabling
-            HA: run <code className="text-emerald-400 font-mono">ping -I eth3 -c 3 10.0.99.2</code> from Host 1 and{' '}
-            <code className="text-emerald-400 font-mono">ping -I eth3 -c 3 10.0.99.1</code> from Host 2.
+          <p className="text-xs text-[var(--theme-text-muted)]">
+            Verify point-to-point reachability across <code className="text-[var(--theme-text)] font-mono">eth3</code> before enabling
+            HA: run <code className="text-[var(--theme-accent-hover)] font-mono">ping -I eth3 -c 3 10.0.99.2</code> from Host 1 and{' '}
+            <code className="text-[var(--theme-accent-hover)] font-mono">ping -I eth3 -c 3 10.0.99.1</code> from Host 2.
           </p>
         </div>
 
         {/* Step 3 */}
-        <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-[var(--theme-card)]/70 border border-[var(--theme-border)] space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-xs">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--theme-accent)] text-slate-950 font-extrabold text-xs">
               3
             </span>
-            <h3 className="text-lg font-bold text-white">
-              Configure Host 1 (<code className="font-mono text-emerald-400">axonwall-fw01</code>) as Primary MASTER
+            <h3 className="text-lg font-bold text-[var(--theme-text)]">
+              Configure Host 1 (<code className="font-mono text-[var(--theme-accent-hover)]">axonwall-fw01</code>) as Primary MASTER
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Generate a shared secret on Host 1 (<code className="text-emerald-400 font-mono">openssl rand -hex 24</code>)
+          <p className="text-xs sm:text-sm text-[var(--theme-text)] leading-relaxed">
+            Generate a shared secret on Host 1 (<code className="text-[var(--theme-accent-hover)] font-mono">openssl rand -hex 24</code>)
             for the initial PKI bootstrap and VRRP authentication, then populate{' '}
-            <code className="text-emerald-400 font-mono">/etc/axonwall/ha.yaml</code> under the top-level{' '}
-            <code className="text-white font-mono">ha:</code> key on{' '}
-            <code className="text-white font-mono">axonwall-fw01</code> with{' '}
-            <code className="text-emerald-400 font-mono">nodeRole: master</code> and priority{' '}
-            <code className="text-emerald-400 font-mono">150</code>:
+            <code className="text-[var(--theme-accent-hover)] font-mono">/etc/axonwall/ha.yaml</code> under the top-level{' '}
+            <code className="text-[var(--theme-text)] font-mono">ha:</code> key on{' '}
+            <code className="text-[var(--theme-text)] font-mono">axonwall-fw01</code> with{' '}
+            <code className="text-[var(--theme-accent-hover)] font-mono">nodeRole: master</code> and priority{' '}
+            <code className="text-[var(--theme-accent-hover)] font-mono">150</code>:
           </p>
 
           <CodeBlock
@@ -450,23 +450,23 @@ export default function HighAvailabilityDocPage() {
         </div>
 
         {/* Step 4 */}
-        <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-[var(--theme-card)]/70 border border-[var(--theme-border)] space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-xs">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--theme-accent)] text-slate-950 font-extrabold text-xs">
               4
             </span>
-            <h3 className="text-lg font-bold text-white">
+            <h3 className="text-lg font-bold text-[var(--theme-text)]">
               Configure Host 2 (<code className="font-mono text-amber-400">axonwall-fw02</code>) as Secondary BACKUP
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            On <code className="text-white font-mono">axonwall-fw02</code>, configure{' '}
-            <code className="text-emerald-400 font-mono">/etc/axonwall/ha.yaml</code> with{' '}
+          <p className="text-xs sm:text-sm text-[var(--theme-text)] leading-relaxed">
+            On <code className="text-[var(--theme-text)] font-mono">axonwall-fw02</code>, configure{' '}
+            <code className="text-[var(--theme-accent-hover)] font-mono">/etc/axonwall/ha.yaml</code> with{' '}
             <code className="text-amber-400 font-mono">nodeRole: backup</code>, a lower VRRP priority (
             <code className="text-amber-400 font-mono">100</code>),{' '}
             <code className="text-cyan-400 font-mono">peerAddress: 10.0.99.1</code> pointing back to Host 1, and the exact
-            same <code className="text-white font-mono">authPassword</code> / <code className="text-white font-mono">authToken</code>{' '}
-            and <code className="text-white font-mono">vrrpInstances</code>:
+            same <code className="text-[var(--theme-text)] font-mono">authPassword</code> / <code className="text-[var(--theme-text)] font-mono">authToken</code>{' '}
+            and <code className="text-[var(--theme-text)] font-mono">vrrpInstances</code>:
           </p>
 
           <CodeBlock
@@ -534,28 +534,28 @@ export default function HighAvailabilityDocPage() {
         </div>
 
         {/* Step 5 */}
-        <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-[var(--theme-card)]/70 border border-[var(--theme-border)] space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-xs">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--theme-accent)] text-slate-950 font-extrabold text-xs">
               5
             </span>
-            <h3 className="text-lg font-bold text-white">
+            <h3 className="text-lg font-bold text-[var(--theme-text)]">
               Apply Configuration via Web Console, CLI, or Neovim Super Configurator
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--theme-text)] leading-relaxed">
             You can configure and commit the HA configuration on both hosts using any of Axonwall&apos;s three management
-            interfaces—they all read and write the exact same <code className="text-emerald-400 font-mono">/etc/axonwall/ha.yaml</code>{' '}
-            state and trigger the privileged <code className="text-white font-mono">axonwalld</code> compiler:
+            interfaces—they all read and write the exact same <code className="text-[var(--theme-accent-hover)] font-mono">/etc/axonwall/ha.yaml</code>{' '}
+            state and trigger the privileged <code className="text-[var(--theme-text)] font-mono">axonwalld</code> compiler:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <div className="font-bold text-white text-sm flex items-center gap-1.5">
-                <Layers className="w-4 h-4 text-emerald-400" /> 1. Web Console (/ha)
+            <div className="p-4 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] space-y-2">
+              <div className="font-bold text-[var(--theme-text)] text-sm flex items-center gap-1.5">
+                <Layers className="w-4 h-4 text-[var(--theme-accent-hover)]" /> 1. Web Console (/ha)
               </div>
-              <p className="text-slate-400 leading-relaxed">
-                Navigate to <Link href="/ha" className="text-emerald-400 underline hover:text-emerald-300">/ha</Link> on
+              <p className="text-[var(--theme-text-muted)] leading-relaxed">
+                Navigate to <Link href="/ha" className="text-[var(--theme-accent-hover)] underline hover:text-[var(--theme-accent-hover)]">/ha</Link> on
                 Host 1 and Host 2, toggle <strong>Failover Configuration</strong>, enter the Node Role, VRID, Sync
                 Interface (<code className="font-mono">eth3</code>), Peer Sync IP, Sync Password, Virtual IP (CIDR), and
                 VRRP Interface (<code className="font-mono">eth1</code>), enable <strong>Distributed SQLite &amp; Mesh State Sync</strong>,
@@ -563,30 +563,30 @@ export default function HighAvailabilityDocPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <div className="font-bold text-white text-sm flex items-center gap-1.5">
-                <Terminal className="w-4 h-4 text-emerald-400" /> 2. Neovim Super Configurator
+            <div className="p-4 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] space-y-2">
+              <div className="font-bold text-[var(--theme-text)] text-sm flex items-center gap-1.5">
+                <Terminal className="w-4 h-4 text-[var(--theme-accent-hover)]" /> 2. Neovim Super Configurator
               </div>
-              <p className="text-slate-400 leading-relaxed">
+              <p className="text-[var(--theme-text-muted)] leading-relaxed">
                 Over SSH or serial console, launch the form-driven TUI directly onto the High Availability domain:
               </p>
-              <code className="block p-2 rounded bg-slate-900 text-emerald-300 font-mono">
+              <code className="block p-2 rounded bg-[var(--theme-card)] text-[var(--theme-accent-hover)] font-mono">
                 axonwallctl config ha
               </code>
-              <p className="text-slate-500">
-                Press <kbd className="px-1 py-0.5 rounded bg-slate-800 text-slate-300">Ctrl+s</kbd> to validate &amp;
+              <p className="text-[var(--theme-text-muted)]">
+                Press <kbd className="px-1 py-0.5 rounded bg-[var(--theme-border)] text-[var(--theme-text)]">Ctrl+s</kbd> to validate &amp;
                 apply with 120s Commit-Confirm safety.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <div className="font-bold text-white text-sm flex items-center gap-1.5">
-                <FileCode2 className="w-4 h-4 text-emerald-400" /> 3. axonwallctl CLI
+            <div className="p-4 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] space-y-2">
+              <div className="font-bold text-[var(--theme-text)] text-sm flex items-center gap-1.5">
+                <FileCode2 className="w-4 h-4 text-[var(--theme-accent-hover)]" /> 3. axonwallctl CLI
               </div>
-              <p className="text-slate-400 leading-relaxed">
-                Validate and apply <code className="text-slate-200">/etc/axonwall/*.yaml</code> on Host 1 first, then Host 2:
+              <p className="text-[var(--theme-text-muted)] leading-relaxed">
+                Validate and apply <code className="text-[var(--theme-text)]">/etc/axonwall/*.yaml</code> on Host 1 first, then Host 2:
               </p>
-              <code className="block p-2 rounded bg-slate-900 text-emerald-300 font-mono">
+              <code className="block p-2 rounded bg-[var(--theme-card)] text-[var(--theme-accent-hover)] font-mono">
                 axonwallctl validate &amp;&amp; axonwallctl apply --no-confirm &amp;&amp; axonwallctl confirm
               </code>
             </div>
@@ -620,23 +620,23 @@ export default function HighAvailabilityDocPage() {
         </div>
 
         {/* Step 6 */}
-        <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-[var(--theme-card)]/70 border border-[var(--theme-border)] space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-xs">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--theme-accent)] text-slate-950 font-extrabold text-xs">
               6
             </span>
-            <h3 className="text-lg font-bold text-white">
+            <h3 className="text-lg font-bold text-[var(--theme-text)]">
               Verify Automatic HA PKI Enrollment, VIPs, conntrackd &amp; State Sync
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Within 5–15 seconds of enabling HA on both hosts, Host 2 (<code className="text-white font-mono">backup</code>)
-            polls Host 1 (<code className="text-white font-mono">master</code>) on{' '}
-            <code className="text-emerald-400 font-mono">10.0.99.1:9876</code> using the shared{' '}
-            <code className="text-white font-mono">authToken</code>, submits a CSR to{' '}
-            <code className="text-emerald-400 font-mono">/api/v1/sync/pki-enroll</code> to enroll in the cluster ECDSA
-            P-256 Root CA (<code className="text-emerald-400 font-mono">/var/lib/axonwall/secrets/ha-pki/</code>), and
-            upgrades the replication transport to mutual TLS (<code className="text-emerald-400 font-mono">mtls</code>)
+          <p className="text-xs sm:text-sm text-[var(--theme-text)] leading-relaxed">
+            Within 5–15 seconds of enabling HA on both hosts, Host 2 (<code className="text-[var(--theme-text)] font-mono">backup</code>)
+            polls Host 1 (<code className="text-[var(--theme-text)] font-mono">master</code>) on{' '}
+            <code className="text-[var(--theme-accent-hover)] font-mono">10.0.99.1:9876</code> using the shared{' '}
+            <code className="text-[var(--theme-text)] font-mono">authToken</code>, submits a CSR to{' '}
+            <code className="text-[var(--theme-accent-hover)] font-mono">/api/v1/sync/pki-enroll</code> to enroll in the cluster ECDSA
+            P-256 Root CA (<code className="text-[var(--theme-accent-hover)] font-mono">/var/lib/axonwall/secrets/ha-pki/</code>), and
+            upgrades the replication transport to mutual TLS (<code className="text-[var(--theme-accent-hover)] font-mono">mtls</code>)
             with ECDSA-signed payload verification. Run the following checks on both hosts to confirm healthy cluster
             convergence:
           </p>
@@ -668,30 +668,30 @@ sudo curl -sk --cacert /var/lib/axonwall/secrets/ha-pki/ca.crt \\
   https://10.0.99.1:9876/api/v1/sync/status | jq .`}
           />
 
-          <p className="text-xs text-slate-400">
-            In the Web Console under <Link href="/ha" className="text-emerald-400 underline">/ha</Link>, check the{' '}
+          <p className="text-xs text-[var(--theme-text-muted)]">
+            In the Web Console under <Link href="/ha" className="text-[var(--theme-accent-hover)] underline">/ha</Link>, check the{' '}
             <strong>Sync Trust (live from this node&apos;s daemon)</strong> panel inside the SQLite sync card: once PKI
-            enrollment completes, <code className="text-emerald-400 font-mono">PKI enrollment: enrolled</code> and{' '}
+            enrollment completes, <code className="text-[var(--theme-accent-hover)] font-mono">PKI enrollment: enrolled</code> and{' '}
             <code className="text-indigo-300 font-mono">Transport in effect: mtls</code> will appear, and both nodes will
-            display identical <code className="text-slate-200 font-mono">Node certificate SHA-256</code> and{' '}
-            <code className="text-slate-200 font-mono">HA CA SHA-256</code> fingerprints.
+            display identical <code className="text-[var(--theme-text)] font-mono">Node certificate SHA-256</code> and{' '}
+            <code className="text-[var(--theme-text)] font-mono">HA CA SHA-256</code> fingerprints.
           </p>
         </div>
 
         {/* Step 7 */}
-        <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-[var(--theme-card)]/70 border border-[var(--theme-border)] space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-xs">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--theme-accent)] text-slate-950 font-extrabold text-xs">
               7
             </span>
-            <h3 className="text-lg font-bold text-white">
+            <h3 className="text-lg font-bold text-[var(--theme-text)]">
               (Optional) Enable ZFS Snapshot Replication &amp; 2-Node K3s + OpenEBS HA
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--theme-text)] leading-relaxed">
             If your two hosts also run the optional <strong>OpenZFS Storage</strong> (
-            <code className="text-emerald-400 font-mono">/etc/axonwall/storage.yaml</code>) or{' '}
-            <strong>K3s Kubernetes</strong> (<code className="text-emerald-400 font-mono">/etc/axonwall/k3s.yaml</code>)
+            <code className="text-[var(--theme-accent-hover)] font-mono">/etc/axonwall/storage.yaml</code>) or{' '}
+            <strong>K3s Kubernetes</strong> (<code className="text-[var(--theme-accent-hover)] font-mono">/etc/axonwall/k3s.yaml</code>)
             workloads, enable their HA peer integration so storage pools and container volumes fail over alongside the
             firewall:
           </p>
@@ -756,19 +756,19 @@ axonwallctl kubeconfig --vip`}
         </div>
 
         {/* Step 8 */}
-        <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-[var(--theme-card)]/70 border border-[var(--theme-border)] space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-xs">
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--theme-accent)] text-slate-950 font-extrabold text-xs">
               8
             </span>
-            <h3 className="text-lg font-bold text-white">
+            <h3 className="text-lg font-bold text-[var(--theme-text)]">
               Test Live Failover &amp; Graceful Maintenance Mode
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--theme-text)] leading-relaxed">
             Before placing the cluster into production, validate both graceful maintenance demotion and abrupt hardware
-            failover while keeping a continuous SSH session and <code className="text-white font-mono">ping</code> running
-            from a LAN workstation through the <code className="text-emerald-400 font-mono">10.0.10.1</code> floating
+            failover while keeping a continuous SSH session and <code className="text-[var(--theme-text)] font-mono">ping</code> running
+            from a LAN workstation through the <code className="text-[var(--theme-accent-hover)] font-mono">10.0.10.1</code> floating
             gateway VIP:
           </p>
 
@@ -798,63 +798,63 @@ sudo ip link set eth0 up`}
       </section>
 
       {/* HA PKI & mTLS Transport */}
-      <section id="pki-mtls" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Lock className="w-6 h-6 text-emerald-400" /> Cluster PKI, Mutual TLS &amp; Signed State Payloads
+      <section id="pki-mtls" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Lock className="w-6 h-6 text-[var(--theme-accent-hover)]" /> Cluster PKI, Mutual TLS &amp; Signed State Payloads
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Axonwall never transmits configuration state or SQLite WAL frames in cleartext once enrolled. The Go daemon (
-          <code className="text-emerald-400 font-mono">axonwalld</code>) maintains a dedicated ECDSA P-256 High
+          <code className="text-[var(--theme-accent-hover)] font-mono">axonwalld</code>) maintains a dedicated ECDSA P-256 High
           Availability PKI hierarchy stored in{' '}
-          <code className="text-emerald-400 font-mono">/var/lib/axonwall/secrets/ha-pki/</code>:
+          <code className="text-[var(--theme-accent-hover)] font-mono">/var/lib/axonwall/secrets/ha-pki/</code>:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm">Automated CSR Enrollment &amp; Shared Identity</h3>
-            <p className="text-slate-400 leading-relaxed">
-              The Primary node generates a 10-year ECDSA P-256 Root CA (<code className="text-slate-200">ca.crt</code>)
-              and node certificate (<code className="text-slate-200">node.crt</code>) bound to the cluster&apos;s sync IP
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm">Automated CSR Enrollment &amp; Shared Identity</h3>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              The Primary node generates a 10-year ECDSA P-256 Root CA (<code className="text-[var(--theme-text)]">ca.crt</code>)
+              and node certificate (<code className="text-[var(--theme-text)]">node.crt</code>) bound to the cluster&apos;s sync IP
               Subject Alternative Names (SANs). On its first poll, the Backup node submits a CSR over the
               token-authenticated bootstrap channel to{' '}
-              <code className="text-emerald-400 font-mono">/api/v1/sync/pki-enroll</code>, installs the signed bundle
-              and OpenLDAP <code className="text-slate-200">syncrepl</code> credentials, and switches to mutual TLS (
-              <code className="text-emerald-400 font-mono">mtls</code>).
+              <code className="text-[var(--theme-accent-hover)] font-mono">/api/v1/sync/pki-enroll</code>, installs the signed bundle
+              and OpenLDAP <code className="text-[var(--theme-text)]">syncrepl</code> credentials, and switches to mutual TLS (
+              <code className="text-[var(--theme-accent-hover)] font-mono">mtls</code>).
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm">Ed25519 / ECDSA Payload Signing &amp; Safe Cert Rotation</h3>
-            <p className="text-slate-400 leading-relaxed">
-              Every <code className="text-slate-200">/api/v1/sync/state</code>, DHCP lease bundle, and{' '}
-              <code className="text-slate-200">/api/v1/sync/db</code> response on <code className="text-slate-200">:9876</code> carries both an{' '}
-              <code className="text-slate-200">X-Checksum-SHA256</code> digest and a detached Ed25519/ECDSA{' '}
-              <code className="text-slate-200">X-Axonwall-Payload-Signature</code> header. When{' '}
-              <code className="text-emerald-400 font-mono">requireSignedPayloads: true</code> is enabled, unsigned or tampered payloads are strictly
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm">Ed25519 / ECDSA Payload Signing &amp; Safe Cert Rotation</h3>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Every <code className="text-[var(--theme-text)]">/api/v1/sync/state</code>, DHCP lease bundle, and{' '}
+              <code className="text-[var(--theme-text)]">/api/v1/sync/db</code> response on <code className="text-[var(--theme-text)]">:9876</code> carries both an{' '}
+              <code className="text-[var(--theme-text)]">X-Checksum-SHA256</code> digest and a detached Ed25519/ECDSA{' '}
+              <code className="text-[var(--theme-text)]">X-Axonwall-Payload-Signature</code> header. When{' '}
+              <code className="text-[var(--theme-accent-hover)] font-mono">requireSignedPayloads: true</code> is enabled, unsigned or tampered payloads are strictly
               rejected before touching disk. Administrators can rotate leaf hub/sync certificates without invalidating Operator-CA trust anchors using{' '}
-              <code className="text-emerald-400 font-mono">sudo axonwall-rotate-hub-cert</code>.
+              <code className="text-[var(--theme-accent-hover)] font-mono">sudo axonwall-rotate-hub-cert</code>.
             </p>
           </div>
         </div>
       </section>
 
       {/* Keepalived VRRP */}
-      <section id="keepalived" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <ArrowRightLeft className="w-6 h-6 text-emerald-400" /> Keepalived VRRP v2/v3 Clustering
+      <section id="keepalived" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <ArrowRightLeft className="w-6 h-6 text-[var(--theme-accent-hover)]" /> Keepalived VRRP v2/v3 Clustering
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Keepalived manages virtual IP address failover according to RFC 5798. Axonwall groups all configured VRRP
-          instances into a unified <code className="text-emerald-400 font-mono">vrrp_sync_group VG1</code> so that if
-          either the WAN uplink (<code className="text-white font-mono">eth0</code>) or LAN trunk (
-          <code className="text-white font-mono">eth1</code>) loses carrier, all virtual IPs fail over together—preventing
+          instances into a unified <code className="text-[var(--theme-accent-hover)] font-mono">vrrp_sync_group VG1</code> so that if
+          either the WAN uplink (<code className="text-[var(--theme-text)] font-mono">eth0</code>) or LAN trunk (
+          <code className="text-[var(--theme-text)] font-mono">eth1</code>) loses carrier, all virtual IPs fail over together—preventing
           asymmetric blackhole routing.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm">VRRP Failover Triggers</h3>
-            <ul className="space-y-1.5 text-slate-300 list-disc list-inside">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm">VRRP Failover Triggers</h3>
+            <ul className="space-y-1.5 text-[var(--theme-text)] list-disc list-inside">
               <li>Loss of physical link carrier on WAN or LAN VRRP interfaces</li>
               <li>Unresponsive <code className="font-mono">axonwalld</code> health probe (<code className="font-mono">chk_axonwalld</code>)</li>
               <li>Manual maintenance failover (<code className="font-mono">maintenanceMode: true</code> or Role switch in <code className="font-mono">/ha</code>)</li>
@@ -862,38 +862,38 @@ sudo ip link set eth0 up`}
             </ul>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm">Transition Orchestration Hook</h3>
-            <p className="text-slate-400 leading-relaxed">
-              On state change, Keepalived runs <code className="text-slate-200">conntrackd -c/-f/-t</code> and invokes{' '}
-              <code className="text-slate-200">/usr/local/bin/axonwall-ha-notify</code>, which notifies{' '}
-              <code className="text-slate-200">axonwalld</code> over the root-authenticated Unix socket{' '}
-              <code className="text-emerald-400 font-mono">/run/axonwall/ha.sock</code> to promote verified state
-              replicas, flip OpenZFS pool <code className="text-slate-200">readonly</code> flags, and start or stop{' '}
-              <code className="text-slate-200">headscale</code> to prevent dual-active split-brain.
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm">Transition Orchestration Hook</h3>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              On state change, Keepalived runs <code className="text-[var(--theme-text)]">conntrackd -c/-f/-t</code> and invokes{' '}
+              <code className="text-[var(--theme-text)]">/usr/local/bin/axonwall-ha-notify</code>, which notifies{' '}
+              <code className="text-[var(--theme-text)]">axonwalld</code> over the root-authenticated Unix socket{' '}
+              <code className="text-[var(--theme-accent-hover)] font-mono">/run/axonwall/ha.sock</code> to promote verified state
+              replicas, flip OpenZFS pool <code className="text-[var(--theme-text)]">readonly</code> flags, and start or stop{' '}
+              <code className="text-[var(--theme-text)]">headscale</code> to prevent dual-active split-brain.
             </p>
           </div>
         </div>
       </section>
 
       {/* conntrackd Stateful Connection Sync */}
-      <section id="conntrackd" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Server className="w-6 h-6 text-emerald-400" /> conntrackd Stateful Replication Engine
+      <section id="conntrackd" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Server className="w-6 h-6 text-[var(--theme-accent-hover)]" /> conntrackd Stateful Replication Engine
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Without state synchronization, a VRRP failover forces all active TCP connections to reset, cutting off active
           SSH sessions, dropping VoIP calls, and aborting file downloads. Axonwall integrates{' '}
-          <code className="text-emerald-400 font-mono">conntrackd</code> to replicate the kernel Netfilter state table
-          seamlessly across <code className="text-white font-mono">eth3</code>.
+          <code className="text-[var(--theme-accent-hover)] font-mono">conntrackd</code> to replicate the kernel Netfilter state table
+          seamlessly across <code className="text-[var(--theme-text)] font-mono">eth3</code>.
         </p>
 
         <div className="space-y-4">
-          <h3 className="text-base font-semibold text-white">FTFW Protocol (Fault-Tolerant Framework)</h3>
-          <p className="text-xs text-slate-300 leading-relaxed">
-            Unlike BSD <code className="text-slate-200">pfsync</code> which uses simple unacknowledged UDP broadcasts, the
+          <h3 className="text-base font-semibold text-[var(--theme-text)]">FTFW Protocol (Fault-Tolerant Framework)</h3>
+          <p className="text-xs text-[var(--theme-text)] leading-relaxed">
+            Unlike BSD <code className="text-[var(--theme-text)]">pfsync</code> which uses simple unacknowledged UDP broadcasts, the
             Netfilter FTFW protocol implements sequence-numbered state transactions, explicit sequence acknowledgment, and
-            reliable retransmission of lost state deltas over either multicast (<code className="text-slate-200">225.0.0.50:3780</code>)
+            reliable retransmission of lost state deltas over either multicast (<code className="text-[var(--theme-text)]">225.0.0.50:3780</code>)
             or point-to-point unicast UDP.
           </p>
 
@@ -945,107 +945,107 @@ General {
       </section>
 
       {/* ZFS, SQLite, NTP, LDAP & K3s Sync */}
-      <section id="zfs-k3s-sync" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Database className="w-6 h-6 text-emerald-400" /> SQLite WAL, Chrony NTP, OpenLDAP, ZFS &amp; K3s Replication
+      <section id="zfs-k3s-sync" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Database className="w-6 h-6 text-[var(--theme-accent-hover)]" /> SQLite WAL, Chrony NTP, OpenLDAP, ZFS &amp; K3s Replication
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Axonwall extends High Availability beyond L3/L4 packet filtering so stateful control-plane services survive
           node failure without data loss or split-brain corruption:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm flex items-center gap-1.5">
-              <Database className="w-4 h-4 text-emerald-400" /> SQLite Hot VACUUM INTO &amp; State Replica Promotion
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm flex items-center gap-1.5">
+              <Database className="w-4 h-4 text-[var(--theme-accent-hover)]" /> SQLite Hot VACUUM INTO &amp; State Replica Promotion
             </h3>
-            <p className="text-slate-400 leading-relaxed">
-              The Primary node creates consistent lock-free hot snapshots via <code className="text-slate-200">VACUUM INTO</code>{' '}
-              (and WAL checkpointing) of allowed databases under <code className="text-slate-200">/var/lib/axonwall/</code> (such
-              as <code className="text-slate-200">/var/lib/axonwall/headscale/db.sqlite</code>) and streams them with
-              SHA-256 and Ed25519/ECDSA signature verification every <code className="text-slate-200">syncIntervalSeconds</code>{' '}
-              seconds. Before replacing a live file, the Backup node validates <code className="text-slate-200">PRAGMA integrity_check</code>,
-              preserves service UID/GID ownership, and stages <code className="text-slate-200">state.json.ha-replica</code>{' '}
-              for atomic promotion upon <code className="text-emerald-400 font-mono">MASTER</code> takeover.
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              The Primary node creates consistent lock-free hot snapshots via <code className="text-[var(--theme-text)]">VACUUM INTO</code>{' '}
+              (and WAL checkpointing) of allowed databases under <code className="text-[var(--theme-text)]">/var/lib/axonwall/</code> (such
+              as <code className="text-[var(--theme-text)]">/var/lib/axonwall/headscale/db.sqlite</code>) and streams them with
+              SHA-256 and Ed25519/ECDSA signature verification every <code className="text-[var(--theme-text)]">syncIntervalSeconds</code>{' '}
+              seconds. Before replacing a live file, the Backup node validates <code className="text-[var(--theme-text)]">PRAGMA integrity_check</code>,
+              preserves service UID/GID ownership, and stages <code className="text-[var(--theme-text)]">state.json.ha-replica</code>{' '}
+              for atomic promotion upon <code className="text-[var(--theme-accent-hover)] font-mono">MASTER</code> takeover.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-emerald-400" /> Chrony Symmetric NTP &amp; OpenLDAP N-Way syncrepl
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm flex items-center gap-1.5">
+              <Clock className="w-4 h-4 text-[var(--theme-accent-hover)]" /> Chrony Symmetric NTP &amp; OpenLDAP N-Way syncrepl
             </h3>
-            <p className="text-slate-400 leading-relaxed">
-              OpenLDAP N-Way Multi-Provider <code className="text-slate-200">syncrepl</code> over <code className="text-slate-200">ldaps://:636</code>{' '}
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              OpenLDAP N-Way Multi-Provider <code className="text-[var(--theme-text)]">syncrepl</code> over <code className="text-[var(--theme-text)]">ldaps://:636</code>{' '}
               relies on Change Sequence Numbers (CSNs) with microsecond timestamps. Axonwall automatically writes{' '}
-              <code className="text-slate-200">/etc/chrony/conf.d/axonwall-ha.conf</code> with symmetric peering (
-              <code className="text-slate-200">peer &lt;peerIp&gt; iburst</code>) on <code className="text-slate-200">eth3</code>{' '}
+              <code className="text-[var(--theme-text)]">/etc/chrony/conf.d/axonwall-ha.conf</code> with symmetric peering (
+              <code className="text-[var(--theme-text)]">peer &lt;peerIp&gt; iburst</code>) on <code className="text-[var(--theme-text)]">eth3</code>{' '}
               so both nodes maintain sub-millisecond clock alignment even if upstream internet NTP servers are unreachable.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm flex items-center gap-1.5">
-              <Server className="w-4 h-4 text-emerald-400" /> Incremental OpenZFS Send/Recv
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm flex items-center gap-1.5">
+              <Server className="w-4 h-4 text-[var(--theme-accent-hover)]" /> Incremental OpenZFS Send/Recv
             </h3>
-            <p className="text-slate-400 leading-relaxed">
-              Datasets and snapshot policies marked with <code className="text-emerald-400 font-mono">replicateToHaPeer: true</code>{' '}
-              in <code className="text-slate-200">/etc/axonwall/storage.yaml</code> are snapshotted (
-              <code className="text-slate-200">@ha-sync-&lt;ns&gt;</code>) and streamed via{' '}
-              <code className="text-slate-200">zfs send -w -I | zfs recv</code> over <code className="text-slate-200">/api/v1/sync/zfs</code>{' '}
-              to the Backup node. On the Backup node, replicated pools stay <code className="text-slate-200">readonly=on</code>{' '}
-              until Keepalived promotes the node to <code className="text-emerald-400 font-mono">MASTER</code>.
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Datasets and snapshot policies marked with <code className="text-[var(--theme-accent-hover)] font-mono">replicateToHaPeer: true</code>{' '}
+              in <code className="text-[var(--theme-text)]">/etc/axonwall/storage.yaml</code> are snapshotted (
+              <code className="text-[var(--theme-text)]">@ha-sync-&lt;ns&gt;</code>) and streamed via{' '}
+              <code className="text-[var(--theme-text)]">zfs send -w -I | zfs recv</code> over <code className="text-[var(--theme-text)]">/api/v1/sync/zfs</code>{' '}
+              to the Backup node. On the Backup node, replicated pools stay <code className="text-[var(--theme-text)]">readonly=on</code>{' '}
+              until Keepalived promotes the node to <code className="text-[var(--theme-accent-hover)] font-mono">MASTER</code>.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-emerald-400" /> Embedded-etcd K3s HA Join &amp; Mayastor Volumes
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm flex items-center gap-1.5">
+              <Layers className="w-4 h-4 text-[var(--theme-accent-hover)]" /> Embedded-etcd K3s HA Join &amp; Mayastor Volumes
             </h3>
-            <p className="text-slate-400 leading-relaxed">
-              When <code className="text-emerald-400 font-mono">autoJoinHaPeer: true</code> is set in{' '}
-              <code className="text-slate-200">/etc/axonwall/k3s.yaml</code>, the Backup node securely fetches the K3s
-              embedded-etcd join token from <code className="text-slate-200">/api/v1/sync/k3s-token</code> over mTLS, joins the cluster over the
-              WireGuard Flannel mesh with <code className="text-slate-200">axonwall-replicated-ha</code> OpenEBS Mayastor NVMe-oF volumes, and exposes an HA-resilient kubeconfig via <code className="text-emerald-400 font-mono">axonwall-kubeconfig --vip</code> (<code className="text-emerald-400 font-mono">axonwallctl kubeconfig --vip</code>).
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              When <code className="text-[var(--theme-accent-hover)] font-mono">autoJoinHaPeer: true</code> is set in{' '}
+              <code className="text-[var(--theme-text)]">/etc/axonwall/k3s.yaml</code>, the Backup node securely fetches the K3s
+              embedded-etcd join token from <code className="text-[var(--theme-text)]">/api/v1/sync/k3s-token</code> over mTLS, joins the cluster over the
+              WireGuard Flannel mesh with <code className="text-[var(--theme-text)]">axonwall-replicated-ha</code> OpenEBS Mayastor NVMe-oF volumes, and exposes an HA-resilient kubeconfig via <code className="text-[var(--theme-accent-hover)] font-mono">axonwall-kubeconfig --vip</code> (<code className="text-[var(--theme-accent-hover)] font-mono">axonwallctl kubeconfig --vip</code>).
             </p>
           </div>
         </div>
       </section>
 
       {/* Zero-Drop Failover Benchmarks */}
-      <section id="failover" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Zap className="w-6 h-6 text-emerald-400" /> Failover Latency &amp; Connection Continuity
+      <section id="failover" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Zap className="w-6 h-6 text-[var(--theme-accent-hover)]" /> Failover Latency &amp; Connection Continuity
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           During an abrupt power failure on the Master appliance, the Backup node detects the missed VRRP advertisement
-          within 1000ms, transitions to <code className="text-emerald-400 font-semibold">MASTER</code>, and flushes the
+          within 1000ms, transitions to <code className="text-[var(--theme-accent-hover)] font-semibold">MASTER</code>, and flushes the
           external state cache directly into the Linux Netfilter kernel table:
         </p>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border border-slate-800 rounded-xl overflow-hidden">
-            <thead className="bg-slate-900 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+        <div tabIndex={0} role="region" aria-label="Scrollable table" className="overflow-x-auto">
+          <table className="w-full text-left text-xs border border-[var(--theme-border)] rounded-xl overflow-hidden">
+            <thead className="bg-[var(--theme-card)] text-[var(--theme-text-muted)] uppercase text-[10px] tracking-wider border-b border-[var(--theme-border)]">
               <tr>
-                <th className="p-3">Protocol / Session Type</th>
-                <th className="p-3">Behavior on Legacy BSD Firewalls</th>
-                <th className="p-3">Behavior on Axonwall HA</th>
+                <th scope="col" className="p-3">Protocol / Session Type</th>
+                <th scope="col" className="p-3">Behavior on Legacy BSD Firewalls</th>
+                <th scope="col" className="p-3">Behavior on Axonwall HA</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-slate-300">
-              <tr className="hover:bg-slate-900/30">
-                <td className="p-3 font-semibold text-white">Active TCP (SSH, HTTPS, Database)</td>
+            <tbody className="divide-y divide-[var(--theme-border)]/60 text-[var(--theme-text)]">
+              <tr className="hover:bg-[var(--theme-card)]/30">
+                <td className="p-3 font-semibold text-[var(--theme-text)]">Active TCP (SSH, HTTPS, Database)</td>
                 <td className="p-3 text-rose-400">Broken on packet drop / retransmission limit</td>
-                <td className="p-3 text-emerald-400 font-medium">Zero-drop; seamlessly continues without RST</td>
+                <td className="p-3 text-[var(--theme-accent-hover)] font-medium">Zero-drop; seamlessly continues without RST</td>
               </tr>
-              <tr className="hover:bg-slate-900/30">
-                <td className="p-3 font-semibold text-white">VoIP Calls (SIP Signaling / RTP Audio)</td>
+              <tr className="hover:bg-[var(--theme-card)]/30">
+                <td className="p-3 font-semibold text-[var(--theme-text)]">VoIP Calls (SIP Signaling / RTP Audio)</td>
                 <td className="p-3 text-rose-400">Audio drops; SIP session terminates</td>
-                <td className="p-3 text-emerald-400 font-medium">Sub-second jitter; call remains connected</td>
+                <td className="p-3 text-[var(--theme-accent-hover)] font-medium">Sub-second jitter; call remains connected</td>
               </tr>
-              <tr className="hover:bg-slate-900/30">
-                <td className="p-3 font-semibold text-white">WireGuard Site-to-Site Tunnels</td>
+              <tr className="hover:bg-[var(--theme-card)]/30">
+                <td className="p-3 font-semibold text-[var(--theme-text)]">WireGuard Site-to-Site Tunnels</td>
                 <td className="p-3 text-rose-400">Requires 30s re-handshake</td>
-                <td className="p-3 text-emerald-400 font-medium">Instantaneous handover; zero packet drop</td>
+                <td className="p-3 text-[var(--theme-accent-hover)] font-medium">Instantaneous handover; zero packet drop</td>
               </tr>
             </tbody>
           </table>
@@ -1053,8 +1053,8 @@ General {
 
         <Callout type="tip" title="Sysctl Performance Tuning">
           Axonwall automatically tunes{' '}
-          <code className="font-mono text-emerald-300">net.netfilter.nf_conntrack_tcp_timeout_established = 86400</code>{' '}
-          and expands <code className="font-mono text-emerald-300">nf_conntrack_max = 2097152</code> to handle enterprise
+          <code className="font-mono text-[var(--theme-accent-hover)]">net.netfilter.nf_conntrack_tcp_timeout_established = 86400</code>{' '}
+          and expands <code className="font-mono text-[var(--theme-accent-hover)]">nf_conntrack_max = 2097152</code> to handle enterprise
           connection tables up to 2 million concurrent flows without memory thrashing.
         </Callout>
       </section>

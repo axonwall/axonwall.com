@@ -15,40 +15,40 @@ export default function PostQuantumRosenpassDocPage() {
   return (
     <div className="space-y-12">
       {/* Page Header */}
-      <div className="space-y-4 border-b border-slate-800/80 pb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+      <div className="space-y-4 border-b border-[var(--theme-border)]/80 pb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/30 text-[var(--theme-accent-hover)] text-xs font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent-hover)]" />
           Post-Quantum Cryptography (PQC) • Hybrid Dual-KEM &amp; Mesh VPN • {RELEASE_TAG}
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--theme-text)] tracking-tight">
           Post-Quantum Rosenpass Dual-KEM WireGuard Mesh
         </h1>
-        <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-3xl">
+        <p className="text-base sm:text-lg text-[var(--theme-text-muted)] leading-relaxed max-w-3xl">
           Defend critical site-to-site and SD-Branch tunnels against <strong>Harvest Now, Decrypt Later (HNDL)</strong>{' '}
-          quantum adversaries. Axonwall&apos;s <code className="text-emerald-400 font-mono">rosenpass</code> plugin pairs
+          quantum adversaries. Axonwall&apos;s <code className="text-[var(--theme-accent-hover)] font-mono">rosenpass</code> plugin pairs
           user-space <strong>Classic McEliece 460896</strong> (code-based KEM) and <strong>ML-KEM-512 (Kyber-512)</strong>{' '}
-          (lattice-based KEM) with the ultra-fast in-kernel Linux <code className="text-white font-mono">WireGuard</code>{' '}
+          (lattice-based KEM) with the ultra-fast in-kernel Linux <code className="text-[var(--theme-text)] font-mono">WireGuard</code>{' '}
           data plane.
         </p>
       </div>
 
       {/* Why Hybrid Post-Quantum WireGuard */}
       <section id="architecture" className="space-y-6">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <KeyRound className="w-6 h-6 text-emerald-400" /> 1. Why Classical X25519 Needs a Dual-KEM Upgrade
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <KeyRound className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 1. Why Classical X25519 Needs a Dual-KEM Upgrade
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          Standard WireGuard uses the Noise_IKpsk2 handshake over <code className="text-white font-mono">Curve25519</code>{' '}
-          (ECDHE) and encrypts transport packets with <code className="text-emerald-400 font-mono">ChaCha20-Poly1305</code>.
-          While symmetric 256-bit <code className="text-white font-mono">ChaCha20</code> remains resistant to Grover&apos;s
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          Standard WireGuard uses the Noise_IKpsk2 handshake over <code className="text-[var(--theme-text)] font-mono">Curve25519</code>{' '}
+          (ECDHE) and encrypts transport packets with <code className="text-[var(--theme-accent-hover)] font-mono">ChaCha20-Poly1305</code>.
+          While symmetric 256-bit <code className="text-[var(--theme-text)] font-mono">ChaCha20</code> remains resistant to Grover&apos;s
           quantum search algorithm, <code className="text-rose-400 font-mono">X25519</code> elliptic-curve key agreement
           is vulnerable to Shor&apos;s algorithm on a Cryptographically Relevant Quantum Computer (CRQC).
         </p>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          By feeding a continuously rotated 256-bit Post-Quantum Pre-Shared Key (<code className="text-emerald-400 font-mono">PSK</code>)
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          By feeding a continuously rotated 256-bit Post-Quantum Pre-Shared Key (<code className="text-[var(--theme-accent-hover)] font-mono">PSK</code>)
           derived from two orthogonal mathematical families—<strong>Classic McEliece 460896</strong> (Goppa codes) and{' '}
-          <strong>ML-KEM-512 (Kyber-512)</strong> (Module-LWE lattices)—directly into the kernel WireGuard interface every 120 seconds (via anonymous in-RAM <code className="text-slate-200 font-mono">memfdSecret</code> descriptors so ephemeral PSKs never touch disk),
-          Axonwall achieves post-quantum forward secrecy and fail-closed boot protection (<code className="text-slate-200 font-mono">failClosedBootGuard: true</code>) without sacrificing a single megabit of in-kernel WireGuard
+          <strong>ML-KEM-512 (Kyber-512)</strong> (Module-LWE lattices)—directly into the kernel WireGuard interface every 120 seconds (via anonymous in-RAM <code className="text-[var(--theme-text)] font-mono">memfdSecret</code> descriptors so ephemeral PSKs never touch disk),
+          Axonwall achieves post-quantum forward secrecy and fail-closed boot protection (<code className="text-[var(--theme-text)] font-mono">failClosedBootGuard: true</code>) without sacrificing a single megabit of in-kernel WireGuard
           throughput.
         </p>
 
@@ -72,16 +72,16 @@ export default function PostQuantumRosenpassDocPage() {
       </section>
 
       {/* Step-by-Step Configuration */}
-      <section id="configuration" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Lock className="w-6 h-6 text-emerald-400" /> 2. Configuring Post-Quantum Rosenpass Peers
+      <section id="configuration" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Lock className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 2. Configuring Post-Quantum Rosenpass Peers
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          Enable the <code className="text-emerald-400 font-mono">rosenpass</code> plugin via{' '}
-          <code className="text-emerald-400 font-mono">sudo axonwallctl plugin enable rosenpass</code> (or in{' '}
-          <Link href="/system/plugins" className="text-emerald-400 underline">/system/plugins</Link>), then declare your Rosenpass
-          listener and peers under <code className="text-emerald-400 font-mono">rosenpass:</code> inside{' '}
-          <code className="text-emerald-400 font-mono">/etc/axonwall/vpn.yaml</code>:
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          Enable the <code className="text-[var(--theme-accent-hover)] font-mono">rosenpass</code> plugin via{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">sudo axonwallctl plugin enable rosenpass</code> (or in{' '}
+          <Link href="/system/plugins" className="text-[var(--theme-accent-hover)] underline">/system/plugins</Link>), then declare your Rosenpass
+          listener and peers under <code className="text-[var(--theme-accent-hover)] font-mono">rosenpass:</code> inside{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">/etc/axonwall/vpn.yaml</code>:
         </p>
 
         <CodeBlock
@@ -110,20 +110,20 @@ export default function PostQuantumRosenpassDocPage() {
           <ul className="list-disc list-inside space-y-1">
             <li>
               <strong>Web Console:</strong> Navigate to{' '}
-              <Link href="/vpn/rosenpass" className="font-mono text-emerald-300 underline">/vpn/rosenpass</Link> to
+              <Link href="/vpn/rosenpass" className="font-mono text-[var(--theme-accent-hover)] underline">/vpn/rosenpass</Link> to
               generate Classic McEliece 460896 + ML-KEM-512 keypairs, export peer public keys, and monitor live PSK rotation epochs.
             </li>
             <li>
               <strong>Neovim Super Configurator &amp; Standalone TUI:</strong> Run{' '}
-              <code className="font-mono text-emerald-300">axonwall-config vpn</code> to edit{' '}
-              <code className="font-mono text-emerald-300">/etc/axonwall/vpn.yaml</code>, or launch{' '}
-              <code className="font-mono text-emerald-300">axonwall-tui</code> and open Tab{' '}
-              <code className="font-mono text-emerald-300">[5] Services &amp; PQ</code> (press <code className="font-mono text-emerald-300">[g]</code> for PQ keypair generation).
+              <code className="font-mono text-[var(--theme-accent-hover)]">axonwall-config vpn</code> to edit{' '}
+              <code className="font-mono text-[var(--theme-accent-hover)]">/etc/axonwall/vpn.yaml</code>, or launch{' '}
+              <code className="font-mono text-[var(--theme-accent-hover)]">axonwall-tui</code> and open Tab{' '}
+              <code className="font-mono text-[var(--theme-accent-hover)]">[5] Services &amp; PQ</code> (press <code className="font-mono text-[var(--theme-accent-hover)]">[g]</code> for PQ keypair generation).
             </li>
             <li>
               <strong>CLI Verification:</strong> Run{' '}
-              <code className="font-mono text-emerald-300">sudo systemctl status axonwall-rosenpass</code> and{' '}
-              <code className="font-mono text-emerald-300">sudo wg show wg0</code> to confirm active <code className="font-mono">preshared key: (hidden)</code>{' '}
+              <code className="font-mono text-[var(--theme-accent-hover)]">sudo systemctl status axonwall-rosenpass</code> and{' '}
+              <code className="font-mono text-[var(--theme-accent-hover)]">sudo wg show wg0</code> to confirm active <code className="font-mono">preshared key: (hidden)</code>{' '}
               injection.
             </li>
           </ul>
@@ -131,43 +131,43 @@ export default function PostQuantumRosenpassDocPage() {
       </section>
 
       {/* Headscale WAN Invite Access & Port Knocking */}
-      <section id="headscale-wan-invites" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Network className="w-6 h-6 text-emerald-400" /> 3. Headscale Mesh VPN: Hardened WAN Invites &amp; Stateful Port Knocking
+      <section id="headscale-wan-invites" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Network className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 3. Headscale Mesh VPN: Hardened WAN Invites &amp; Stateful Port Knocking
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Onboard remote users to your private Headscale WireGuard mesh directly from the WAN without exposing the
           Axonwall Admin Console (<code className="font-mono text-rose-300">/login</code>,{' '}
           <code className="font-mono text-rose-300">/lobby</code>, or <code className="font-mono text-rose-300">/vpn</code>).
-          When <code className="text-emerald-400 font-mono">headscale.wanInvite.enabled</code> is active in{' '}
-          <code className="text-slate-200 font-mono">/etc/axonwall/vpn.yaml</code> (or{' '}
-          <Link href="/vpn/mesh" className="text-emerald-400 underline">/vpn/mesh</Link>), Axonwall layers five defenses automatically:
+          When <code className="text-[var(--theme-accent-hover)] font-mono">headscale.wanInvite.enabled</code> is active in{' '}
+          <code className="text-[var(--theme-text)] font-mono">/etc/axonwall/vpn.yaml</code> (or{' '}
+          <Link href="/vpn/mesh" className="text-[var(--theme-accent-hover)] underline">/vpn/mesh</Link>), Axonwall layers five defenses automatically:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <div className="font-bold text-emerald-400 text-sm">SNI-Pinned HAProxy Allowlist + Auto-Closing Window</div>
-            <p className="text-slate-400 leading-relaxed">
-              Dedicated TLS frontend <code className="font-mono text-slate-200">fe_headscale_wan_invite</code> pins
-              both TLS SNI and HTTP <code className="font-mono text-slate-200">Host</code>, sanitizes forwarding
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <div className="font-bold text-[var(--theme-accent-hover)] text-sm">SNI-Pinned HAProxy Allowlist + Auto-Closing Window</div>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Dedicated TLS frontend <code className="font-mono text-[var(--theme-text)]">fe_headscale_wan_invite</code> pins
+              both TLS SNI and HTTP <code className="font-mono text-[var(--theme-text)]">Host</code>, sanitizes forwarding
               headers, rejects traversal patterns, and issues <code className="font-mono text-rose-300">http-request silent-drop</code>{' '}
-              for everything outside <code className="font-mono text-emerald-300">/invite/*</code>, static assets, and{' '}
-              <code className="font-mono text-emerald-300">/api/v1/vpn/mesh/invites/&#123;preview,redeem&#125;</code>. With{' '}
-              <code className="font-mono text-slate-200">autoWindow: true</code>, <code className="font-mono text-slate-200">HeadscaleWanGateManager</code>{' '}
-              opens <code className="font-mono text-emerald-300">headscale_wan_window_ports</code> in{' '}
-              <code className="font-mono text-slate-200">nftables</code> only while unexpired pending invites exist (zero open WAN ports at rest).
+              for everything outside <code className="font-mono text-[var(--theme-accent-hover)]">/invite/*</code>, static assets, and{' '}
+              <code className="font-mono text-[var(--theme-accent-hover)]">/api/v1/vpn/mesh/invites/&#123;preview,redeem&#125;</code>. With{' '}
+              <code className="font-mono text-[var(--theme-text)]">autoWindow: true</code>, <code className="font-mono text-[var(--theme-text)]">HeadscaleWanGateManager</code>{' '}
+              opens <code className="font-mono text-[var(--theme-accent-hover)]">headscale_wan_window_ports</code> in{' '}
+              <code className="font-mono text-[var(--theme-text)]">nftables</code> only while unexpired pending invites exist (zero open WAN ports at rest).
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
             <div className="font-bold text-amber-400 text-sm">Kernel Port Knocking, Out-of-Band PIN &amp; Single-Page Setup</div>
-            <p className="text-slate-400 leading-relaxed">
-              Enable optional kernel-native UDP or TCP SYN port knocking (<code className="font-mono text-slate-200">headscale_knock_s*</code>{' '}
-              → <code className="font-mono text-slate-200">headscale_knock_allow_v4/v6</code>), optional{' '}
-              <code className="font-mono text-slate-200">allowedCidrs</code> restrictions, and scrypt-hashed 6-digit{' '}
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Enable optional kernel-native UDP or TCP SYN port knocking (<code className="font-mono text-[var(--theme-text)]">headscale_knock_s*</code>{' '}
+              → <code className="font-mono text-[var(--theme-text)]">headscale_knock_allow_v4/v6</code>), optional{' '}
+              <code className="font-mono text-[var(--theme-text)]">allowedCidrs</code> restrictions, and scrypt-hashed 6-digit{' '}
               <code className="font-mono text-amber-300">requirePin</code> codes (auto-revoking the invite after 5 wrong guesses).
-              Redemption renders the <code className="font-mono text-emerald-300">tailscale up --login-server=... --authkey=...</code>{' '}
-              command and scannable QR code directly on <code className="font-mono text-slate-200">/invite/[token]</code>.
+              Redemption renders the <code className="font-mono text-[var(--theme-accent-hover)]">tailscale up --login-server=... --authkey=...</code>{' '}
+              command and scannable QR code directly on <code className="font-mono text-[var(--theme-text)]">/invite/[token]</code>.
             </p>
           </div>
         </div>

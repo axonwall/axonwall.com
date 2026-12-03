@@ -25,94 +25,94 @@ export default function KvmLxcHypervisorDocPage() {
   return (
     <div className="space-y-12">
       {/* Page Header */}
-      <div className="space-y-4 border-b border-slate-800 pb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+      <div className="space-y-4 border-b border-[var(--theme-border)] pb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/30 text-[var(--theme-accent-hover)] text-xs font-semibold">
           <Cpu className="w-3.5 h-3.5" /> Core Role: core-virt • Type-1 KVM/QEMU &amp; LXC Engine
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--theme-text)] tracking-tight">
           Axonwall Hypervisor: KVM/QEMU VMs, LXC &amp; Hosted Edge UKI
         </h1>
-        <p className="text-base text-slate-400 leading-relaxed max-w-3xl">
-          Enabling the <code className="text-emerald-400 font-mono">core-virt</code> Core Role transforms any Axonwall
+        <p className="text-base text-[var(--theme-text-muted)] leading-relaxed max-w-3xl">
+          Enabling the <code className="text-[var(--theme-accent-hover)] font-mono">core-virt</code> Core Role transforms any Axonwall
           appliance into a converged Type-1 KVM/QEMU and LXC virtualization platform backed directly by OpenZFS storage
-          and stateful <code className="text-slate-200 font-mono">nftables</code> microsegmentation. Every VM, system
+          and stateful <code className="text-[var(--theme-text)] font-mono">nftables</code> microsegmentation. Every VM, system
           container, PCIe passthrough binding, VXLAN overlay fabric, Hosted Edge NGFW micro-VM, and backup schedule is
-          declared in <code className="text-emerald-400 font-mono">/etc/axonwall/virt.yaml</code> and reconciled
-          atomically by <code className="text-slate-200 font-mono">axonwalld</code>.
+          declared in <code className="text-[var(--theme-accent-hover)] font-mono">/etc/axonwall/virt.yaml</code> and reconciled
+          atomically by <code className="text-[var(--theme-text)] font-mono">axonwalld</code>.
         </p>
       </div>
 
       {/* 1. Type-1 KVM/QEMU Virtual Machines */}
       <section id="kvm-vms" className="space-y-6">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Server className="w-6 h-6 text-emerald-400" /> 1. Type-1 KVM/QEMU Virtual Machines
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Server className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 1. Type-1 KVM/QEMU Virtual Machines
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          The <code className="text-emerald-400 font-mono">VirtManager</code> engine (<code className="text-slate-200 font-mono">engine/virt.go</code>)
-          compiles each <code className="text-slate-200 font-mono">VirtualMachineSchema</code> entry (<code className="text-slate-200 font-mono">vmid</code>{' '}
-          <code className="text-slate-200 font-mono">100–99999</code>) into deterministic QEMU hardware topologies
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          The <code className="text-[var(--theme-accent-hover)] font-mono">VirtManager</code> engine (<code className="text-[var(--theme-text)] font-mono">engine/virt.go</code>)
+          compiles each <code className="text-[var(--theme-text)] font-mono">VirtualMachineSchema</code> entry (<code className="text-[var(--theme-text)] font-mono">vmid</code>{' '}
+          <code className="text-[var(--theme-text)] font-mono">100–99999</code>) into deterministic QEMU hardware topologies
           without heavy middleware daemons, persisting runtime specs at{' '}
-          <code className="text-slate-200 font-mono">/var/lib/axonwall/virt-specs.json</code> and guarding concurrent
-          lifecycle transitions with Proxmox-style asynchronous <code className="text-emerald-400 font-mono">UPID</code>{' '}
-          task tracking (<code className="text-slate-200 font-mono">/var/log/axonwall/tasks</code>).
+          <code className="text-[var(--theme-text)] font-mono">/var/lib/axonwall/virt-specs.json</code> and guarding concurrent
+          lifecycle transitions with Proxmox-style asynchronous <code className="text-[var(--theme-accent-hover)] font-mono">UPID</code>{' '}
+          task tracking (<code className="text-[var(--theme-text)] font-mono">/var/log/axonwall/tasks</code>).
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <div className="font-bold text-emerald-400 text-sm flex items-center gap-2">
+          <div className="p-5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <div className="font-bold text-[var(--theme-accent-hover)] text-sm flex items-center gap-2">
               <Cpu className="w-4 h-4" /> OVMF UEFI, Secure Boot &amp; TPM 2.0
             </div>
-            <p className="text-slate-400 leading-relaxed">
-              Choose <code className="text-slate-200 font-mono">bios: &quot;ovmf&quot;</code> (UEFI with persistent NVRAM
-              efivars) or legacy <code className="text-slate-200 font-mono">seabios</code>, enable{' '}
-              <code className="text-slate-200 font-mono">secureBoot: true</code>, and attach an emulated{' '}
-              <code className="text-slate-200 font-mono">swtpm</code> TPM 2.0 socket (<code className="text-slate-200 font-mono">tpm2: true</code>)
-              for Windows 11, BitLocker, and measured-boot Linux guests alongside <code className="text-slate-200 font-mono">host</code>{' '}
-              or <code className="text-slate-200 font-mono">x86-64-v2-AES</code> CPU passthrough and virtio memory ballooning.
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Choose <code className="text-[var(--theme-text)] font-mono">bios: &quot;ovmf&quot;</code> (UEFI with persistent NVRAM
+              efivars) or legacy <code className="text-[var(--theme-text)] font-mono">seabios</code>, enable{' '}
+              <code className="text-[var(--theme-text)] font-mono">secureBoot: true</code>, and attach an emulated{' '}
+              <code className="text-[var(--theme-text)] font-mono">swtpm</code> TPM 2.0 socket (<code className="text-[var(--theme-text)] font-mono">tpm2: true</code>)
+              for Windows 11, BitLocker, and measured-boot Linux guests alongside <code className="text-[var(--theme-text)] font-mono">host</code>{' '}
+              or <code className="text-[var(--theme-text)] font-mono">x86-64-v2-AES</code> CPU passthrough and virtio memory ballooning.
             </p>
           </div>
 
-          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <div className="p-5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
             <div className="font-bold text-sky-400 text-sm flex items-center gap-2">
               <HardDrive className="w-4 h-4" /> OpenZFS ZVOL Backing Disks &amp; QoS
             </div>
-            <p className="text-slate-400 leading-relaxed">
-              Each virtual disk (<code className="text-slate-200 font-mono">VmDiskSchema</code>) auto-provisions a raw
-              OpenZFS ZVOL on the target pool (<code className="text-slate-200 font-mono">virtio</code>,{' '}
-              <code className="text-slate-200 font-mono">scsi</code>, <code className="text-slate-200 font-mono">nvme</code>,{' '}
-              <code className="text-slate-200 font-mono">sata</code>, or <code className="text-slate-200 font-mono">ide</code>)
-              with native TRIM/UNMAP (<code className="text-slate-200 font-mono">discard: true</code>), cache mode
-              control, and per-disk read/write IOPS throttling (<code className="text-slate-200 font-mono">iopsReadLimit</code>{' '}
-              / <code className="text-slate-200 font-mono">iopsWriteLimit</code>).
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Each virtual disk (<code className="text-[var(--theme-text)] font-mono">VmDiskSchema</code>) auto-provisions a raw
+              OpenZFS ZVOL on the target pool (<code className="text-[var(--theme-text)] font-mono">virtio</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">scsi</code>, <code className="text-[var(--theme-text)] font-mono">nvme</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">sata</code>, or <code className="text-[var(--theme-text)] font-mono">ide</code>)
+              with native TRIM/UNMAP (<code className="text-[var(--theme-text)] font-mono">discard: true</code>), cache mode
+              control, and per-disk read/write IOPS throttling (<code className="text-[var(--theme-text)] font-mono">iopsReadLimit</code>{' '}
+              / <code className="text-[var(--theme-text)] font-mono">iopsWriteLimit</code>).
             </p>
           </div>
 
-          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <div className="p-5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
             <div className="font-bold text-amber-400 text-sm flex items-center gap-2">
               <Network className="w-4 h-4" /> Multi-Mode NICs, Guest Agent &amp; Cloud-Init
             </div>
-            <p className="text-slate-400 leading-relaxed">
-              Attach <code className="text-slate-200 font-mono">virtio</code>, <code className="text-slate-200 font-mono">vmxnet3</code>,
-              or <code className="text-slate-200 font-mono">e1000e</code> NICs via Linux bridges (with 802.1Q{' '}
-              <code className="text-slate-200 font-mono">vlanTag</code>, per-VNIC <code className="text-slate-200 font-mono">firewall</code>,
-              and <code className="text-slate-200 font-mono">rateLimitMbps</code>),{' '}
-              <code className="text-slate-200 font-mono">macvtap-passthru</code>, or direct{' '}
-              <code className="text-slate-200 font-mono">vfio</code>. Per-VM <code className="text-slate-200 font-mono">cloudInit</code>{' '}
-              injects SSH keys, static/DHCP networking, and custom user-data while QEMU Guest Agent (<code className="text-slate-200 font-mono">agent: true</code>)
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Attach <code className="text-[var(--theme-text)] font-mono">virtio</code>, <code className="text-[var(--theme-text)] font-mono">vmxnet3</code>,
+              or <code className="text-[var(--theme-text)] font-mono">e1000e</code> NICs via Linux bridges (with 802.1Q{' '}
+              <code className="text-[var(--theme-text)] font-mono">vlanTag</code>, per-VNIC <code className="text-[var(--theme-text)] font-mono">firewall</code>,
+              and <code className="text-[var(--theme-text)] font-mono">rateLimitMbps</code>),{' '}
+              <code className="text-[var(--theme-text)] font-mono">macvtap-passthru</code>, or direct{' '}
+              <code className="text-[var(--theme-text)] font-mono">vfio</code>. Per-VM <code className="text-[var(--theme-text)] font-mono">cloudInit</code>{' '}
+              injects SSH keys, static/DHCP networking, and custom user-data while QEMU Guest Agent (<code className="text-[var(--theme-text)] font-mono">agent: true</code>)
               provides clean fsfreeze snapshots and live IP discovery.
             </p>
           </div>
 
-          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <div className="p-5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
             <div className="font-bold text-purple-400 text-sm flex items-center gap-2">
               <Terminal className="w-4 h-4" /> HTML5 noVNC &amp; Serial WebSocket Console
             </div>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Zero external TCP VNC ports are ever opened on the host. Instead, QEMU binds local Unix domain sockets under{' '}
-              <code className="text-slate-200 font-mono">/run/axonwall/vnc/vm-&lt;vmid&gt;.sock</code> and{' '}
-              <code className="text-slate-200 font-mono">/run/axonwall/serial/vm-&lt;vmid&gt;.sock</code>, and{' '}
-              <code className="text-slate-200 font-mono">ConsoleProxy</code> (<code className="text-slate-200 font-mono">engine/novnc.go</code>)
-              streams authenticated RFC 6455 WebSocket frames over <code className="text-emerald-300 font-mono">/v1/virt/console/ws</code>{' '}
+              <code className="text-[var(--theme-text)] font-mono">/run/axonwall/vnc/vm-&lt;vmid&gt;.sock</code> and{' '}
+              <code className="text-[var(--theme-text)] font-mono">/run/axonwall/serial/vm-&lt;vmid&gt;.sock</code>, and{' '}
+              <code className="text-[var(--theme-text)] font-mono">ConsoleProxy</code> (<code className="text-[var(--theme-text)] font-mono">engine/novnc.go</code>)
+              streams authenticated RFC 6455 WebSocket frames over <code className="text-[var(--theme-accent-hover)] font-mono">/v1/virt/console/ws</code>{' '}
               with strict same-origin verification.
             </p>
           </div>
@@ -120,99 +120,99 @@ export default function KvmLxcHypervisorDocPage() {
       </section>
 
       {/* 1b. VirtioFS, CPU Pinning/NUMA/Hugepages, Zero-Copy Clones, Live Migration & Libvirt XML */}
-      <section id="clones-migration-xml" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Layers className="w-6 h-6 text-emerald-400" /> Enterprise Proxmox &amp; Libvirt Parity: VirtioFS, Clones, Live Migration &amp; XML
+      <section id="clones-migration-xml" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Layers className="w-6 h-6 text-[var(--theme-accent-hover)]" /> Enterprise Proxmox &amp; Libvirt Parity: VirtioFS, Clones, Live Migration &amp; XML
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Axonwall matches and surpasses dedicated Type-1 hypervisors by integrating zero-copy OpenZFS primitives,
           vhost-user shared memory filesystems, canonical Libvirt XML compilation, and per-VNIC stateful Netfilter
           microsegmentation:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-            <h3 className="font-bold text-emerald-400 text-sm">VirtioFS Host ZFS Shares</h3>
-            <p className="text-slate-400 leading-relaxed">
-              Declare <code className="text-slate-200 font-mono">virtioFsShares[]</code> (<code className="font-mono">tag</code>,{' '}
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
+            <h3 className="font-bold text-[var(--theme-accent-hover)] text-sm">VirtioFS Host ZFS Shares</h3>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Declare <code className="text-[var(--theme-text)] font-mono">virtioFsShares[]</code> (<code className="font-mono">tag</code>,{' '}
               <code className="font-mono">hostPath</code>, <code className="font-mono">cacheMode</code>) to mount host
-              OpenZFS datasets directly inside Linux &amp; Windows VMs via <code className="text-slate-200 font-mono">virtiofsd</code>{' '}
+              OpenZFS datasets directly inside Linux &amp; Windows VMs via <code className="text-[var(--theme-text)] font-mono">virtiofsd</code>{' '}
               vhost-user shared memory—bypassing SMB/NFS network overhead completely.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <h3 className="font-bold text-sky-400 text-sm">CPU Pinning, NUMA &amp; Hugepages</h3>
-            <p className="text-slate-400 leading-relaxed">
-              Pin vCPU threads to physical cores (<code className="text-slate-200 font-mono">cpuAffinity</code>), expose
-              guest NUMA topologies (<code className="text-slate-200 font-mono">numaEnabled: true</code>), and back guest
-              RAM with <code className="text-slate-200 font-mono">2M</code> or <code className="text-slate-200 font-mono">1G</code>{' '}
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Pin vCPU threads to physical cores (<code className="text-[var(--theme-text)] font-mono">cpuAffinity</code>), expose
+              guest NUMA topologies (<code className="text-[var(--theme-text)] font-mono">numaEnabled: true</code>), and back guest
+              RAM with <code className="text-[var(--theme-text)] font-mono">2M</code> or <code className="text-[var(--theme-text)] font-mono">1G</code>{' '}
               Hugepages for deterministic latency.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <h3 className="font-bold text-purple-400 text-sm">Zero-Copy ZFS Linked Clones</h3>
-            <p className="text-slate-400 leading-relaxed">
-              Clone any VM template in milliseconds via <code className="text-slate-200 font-mono">zfs snapshot</code> +{' '}
-              <code className="text-slate-200 font-mono">zfs clone</code> (<code className="text-emerald-300 font-mono">axonwallctl virt clone</code>),
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Clone any VM template in milliseconds via <code className="text-[var(--theme-text)] font-mono">zfs snapshot</code> +{' '}
+              <code className="text-[var(--theme-text)] font-mono">zfs clone</code> (<code className="text-[var(--theme-accent-hover)] font-mono">axonwallctl virt clone</code>),
               consuming zero additional ZFS blocks until copy-on-write divergence.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <h3 className="font-bold text-amber-400 text-sm">QMP + ZFS Live Migration</h3>
-            <p className="text-slate-400 leading-relaxed">
-              Migrate running VMs across clustered Axonwall nodes (<code className="text-emerald-300 font-mono">axonwallctl virt migrate</code>)
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Migrate running VMs across clustered Axonwall nodes (<code className="text-[var(--theme-accent-hover)] font-mono">axonwallctl virt migrate</code>)
               combining incremental ZFS ZVOL streaming with QEMU QMP RAM dirty-page convergence.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <h3 className="font-bold text-rose-300 text-sm">Per-VM nftables Security Groups</h3>
-            <p className="text-slate-400 leading-relaxed">
-              Attach reusable <code className="text-slate-200 font-mono">vmSecurityGroups[]</code> directly to each VM
-              NIC (<code className="text-slate-200 font-mono">tap&lt;vmid&gt;i&lt;idx&gt;</code>), enforcing East-West
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Attach reusable <code className="text-[var(--theme-text)] font-mono">vmSecurityGroups[]</code> directly to each VM
+              NIC (<code className="text-[var(--theme-text)] font-mono">tap&lt;vmid&gt;i&lt;idx&gt;</code>), enforcing East-West
               zero-trust microsegmentation even between VMs on the same L2 bridge.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <h3 className="font-bold text-teal-300 text-sm">Libvirt Domain XML Compiler</h3>
-            <p className="text-slate-400 leading-relaxed">
-              Export or inspect canonical <code className="text-slate-200 font-mono">&lt;domain type=&apos;kvm&apos;&gt;</code>{' '}
-              Libvirt XML (<code className="text-emerald-300 font-mono">axonwallctl virt xml &lt;vmid&gt;</code> /{' '}
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Export or inspect canonical <code className="text-[var(--theme-text)] font-mono">&lt;domain type=&apos;kvm&apos;&gt;</code>{' '}
+              Libvirt XML (<code className="text-[var(--theme-accent-hover)] font-mono">axonwallctl virt xml &lt;vmid&gt;</code> /{' '}
               <code className="text-purple-300 font-mono">axonwall://virt/libvirt-domains</code>) for full{' '}
-              <code className="text-slate-200 font-mono">virsh</code> ecosystem compatibility.
+              <code className="text-[var(--theme-text)] font-mono">virsh</code> ecosystem compatibility.
             </p>
           </div>
         </div>
       </section>
 
       {/* 2. Lightweight LXC System Containers */}
-      <section id="lxc-containers" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+      <section id="lxc-containers" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
           <Boxes className="w-6 h-6 text-sky-400" /> 2. Lightweight LXC System Containers
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           For near-zero overhead Linux system services that share the hardened Axonwall kernel while retaining full{' '}
-          <code className="text-slate-200 font-mono">systemd</code> / OpenRC init userlands,{' '}
-          <code className="text-emerald-400 font-mono">LxcContainerSchema</code> provisions isolated containers (<code className="text-slate-200 font-mono">ctid</code>{' '}
-          <code className="text-slate-200 font-mono">100–99999</code>) directly onto native OpenZFS filesystem datasets:
+          <code className="text-[var(--theme-text)] font-mono">systemd</code> / OpenRC init userlands,{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">LxcContainerSchema</code> provisions isolated containers (<code className="text-[var(--theme-text)] font-mono">ctid</code>{' '}
+          <code className="text-[var(--theme-text)] font-mono">100–99999</code>) directly onto native OpenZFS filesystem datasets:
         </p>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-800">
+        <div tabIndex={0} role="region" aria-label="Scrollable table" className="overflow-x-auto rounded-xl border border-[var(--theme-border)]">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-900/90 border-b border-slate-800 text-slate-300">
-                <th className="py-3 px-4 font-bold">Schema Field</th>
-                <th className="py-3 px-4 font-bold">Default</th>
-                <th className="py-3 px-4 font-bold">Isolation &amp; Storage Behavior</th>
+              <tr className="bg-[var(--theme-card)]/90 border-b border-[var(--theme-border)] text-[var(--theme-text)]">
+                <th scope="col" className="py-3 px-4 font-bold">Schema Field</th>
+                <th scope="col" className="py-3 px-4 font-bold">Default</th>
+                <th scope="col" className="py-3 px-4 font-bold">Isolation &amp; Storage Behavior</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-slate-300">
+            <tbody className="divide-y divide-[var(--theme-border)]/60 text-[var(--theme-text)]">
               <tr>
-                <td className="py-3 px-4 font-mono text-emerald-400 font-semibold">unprivileged</td>
+                <td className="py-3 px-4 font-mono text-[var(--theme-accent-hover)] font-semibold">unprivileged</td>
                 <td className="py-3 px-4 font-mono">true</td>
                 <td className="py-3 px-4">
                   Maps container UID <code className="font-mono">0</code> into an unprivileged high UID/GID range via
@@ -251,64 +251,64 @@ export default function KvmLxcHypervisorDocPage() {
       </section>
 
       {/* 3. PCIe VFIO Passthrough, SR-IOV & VXLAN SDN */}
-      <section id="vfio-sriov" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+      <section id="vfio-sriov" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
           <Layers className="w-6 h-6 text-amber-400" /> 3. PCIe VFIO Passthrough, SR-IOV &amp; VXLAN SDN
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Hardware accelerators (GPUs/NPUs for local AI inference, NVMe controllers, and 10G/25G/100G NICs) and
-          multi-node Layer-2 tenant networks are first-class citizens in <code className="text-emerald-400 font-mono">virt.yaml</code>:
+          multi-node Layer-2 tenant networks are first-class citizens in <code className="text-[var(--theme-accent-hover)] font-mono">virt.yaml</code>:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm">IOMMU &amp; vfio-pci Binding</h3>
-            <p className="text-slate-400 leading-relaxed">
-              <code className="text-slate-200 font-mono">engine/vfio.go</code> enumerates{' '}
-              <code className="text-slate-200 font-mono">/sys/kernel/iommu_groups</code>, verifies clean IOMMU group
-              isolation for each PCI <code className="text-slate-200 font-mono">bdf</code> (<code className="text-slate-200 font-mono">0000:xx:xx.x</code>),
-              and dynamically unbinds host drivers to bind <code className="text-emerald-300 font-mono">vfio-pci</code>.
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm">IOMMU &amp; vfio-pci Binding</h3>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              <code className="text-[var(--theme-text)] font-mono">engine/vfio.go</code> enumerates{' '}
+              <code className="text-[var(--theme-text)] font-mono">/sys/kernel/iommu_groups</code>, verifies clean IOMMU group
+              isolation for each PCI <code className="text-[var(--theme-text)] font-mono">bdf</code> (<code className="text-[var(--theme-text)] font-mono">0000:xx:xx.x</code>),
+              and dynamically unbinds host drivers to bind <code className="text-[var(--theme-accent-hover)] font-mono">vfio-pci</code>.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm">SR-IOV Virtual Functions</h3>
-            <p className="text-slate-400 leading-relaxed">
-              Setting <code className="text-slate-200 font-mono">sriovNumVfs</code> on Intel X710/E810 or Mellanox
-              ConnectX physical functions programs <code className="text-slate-200 font-mono">sriov_numvfs</code> in
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm">SR-IOV Virtual Functions</h3>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Setting <code className="text-[var(--theme-text)] font-mono">sriovNumVfs</code> on Intel X710/E810 or Mellanox
+              ConnectX physical functions programs <code className="text-[var(--theme-text)] font-mono">sriov_numvfs</code> in
               sysfs so VMs receive line-rate hardware Virtual Functions with near-zero CPU interrupt overhead.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <h3 className="font-bold text-white text-sm">VXLAN EVPN/SDN Overlay</h3>
-            <p className="text-slate-400 leading-relaxed">
-              <code className="text-slate-200 font-mono">VxlanZoneSchema</code> stretches isolated Layer-2 segments
-              across HA or branch Axonwall nodes using 24-bit VNIs (<code className="text-slate-200 font-mono">1–16777215</code>)
-              over UDP <code className="text-slate-200 font-mono">4789</code> (unicast <code className="text-slate-200 font-mono">peers</code>{' '}
-              or multicast) with automatic <code className="text-slate-200 font-mono">1450</code> MTU clamping.
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm">VXLAN EVPN/SDN Overlay</h3>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              <code className="text-[var(--theme-text)] font-mono">VxlanZoneSchema</code> stretches isolated Layer-2 segments
+              across HA or branch Axonwall nodes using 24-bit VNIs (<code className="text-[var(--theme-text)] font-mono">1–16777215</code>)
+              over UDP <code className="text-[var(--theme-text)] font-mono">4789</code> (unicast <code className="text-[var(--theme-text)] font-mono">peers</code>{' '}
+              or multicast) with automatic <code className="text-[var(--theme-text)] font-mono">1450</code> MTU clamping.
             </p>
           </div>
         </div>
       </section>
 
       {/* 4. Hosted Virtual Edge NGFW UKI */}
-      <section id="hosted-edge" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Shield className="w-6 h-6 text-emerald-400" /> 4. Hosted Virtual Edge NGFW UKI (<code className="font-mono text-emerald-400">hostedEdge</code>)
+      <section id="hosted-edge" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Shield className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 4. Hosted Virtual Edge NGFW UKI (<code className="font-mono text-[var(--theme-accent-hover)]">hostedEdge</code>)
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          For maximum perimeter isolation on a single physical box, <code className="text-emerald-400 font-mono">/etc/axonwall/virt.yaml</code>{' '}
-          includes the <code className="text-slate-200 font-mono">hostedEdge</code> stanza (<code className="text-slate-200 font-mono">HostedEdgeConfigSchema</code>).
-          When enabled, the host places its physical WAN interface into <code className="text-slate-200 font-mono">wan-delegated</code>{' '}
-          mode (an isolated <code className="text-slate-200 font-mono">br-wan</code> bridge,{' '}
-          <code className="text-slate-200 font-mono">macvtap-passthru</code>, or direct <code className="text-slate-200 font-mono">vfio</code>{' '}
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          For maximum perimeter isolation on a single physical box, <code className="text-[var(--theme-accent-hover)] font-mono">/etc/axonwall/virt.yaml</code>{' '}
+          includes the <code className="text-[var(--theme-text)] font-mono">hostedEdge</code> stanza (<code className="text-[var(--theme-text)] font-mono">HostedEdgeConfigSchema</code>).
+          When enabled, the host places its physical WAN interface into <code className="text-[var(--theme-text)] font-mono">wan-delegated</code>{' '}
+          mode (an isolated <code className="text-[var(--theme-text)] font-mono">br-wan</code> bridge,{' '}
+          <code className="text-[var(--theme-text)] font-mono">macvtap-passthru</code>, or direct <code className="text-[var(--theme-text)] font-mono">vfio</code>{' '}
           PCI passthrough with zero host IPv4/IPv6 addresses) and boots the{' '}
-          <Link href="/docs/edge-uki-ngfw" className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">
+          <Link href="/docs/edge-uki-ngfw" className="text-[var(--theme-accent-hover)] hover:text-[var(--theme-accent-hover)] underline underline-offset-4">
             Super-Slim Edge NGFW UEFI UKI
           </Link>{' '}
-          (<code className="text-slate-200 font-mono">axonwall-satellite</code> as pure-Go PID 1 with{' '}
-          <code className="text-slate-200 font-mono">CONFIG_MODULES=n</code> and zero shells) inside a diskless RAM-only
+          (<code className="text-[var(--theme-text)] font-mono">axonwall-satellite</code> as pure-Go PID 1 with{' '}
+          <code className="text-[var(--theme-text)] font-mono">CONFIG_MODULES=n</code> and zero shells) inside a diskless RAM-only
           front-door micro-VM.
         </p>
 
@@ -322,42 +322,42 @@ export default function KvmLxcHypervisorDocPage() {
       </section>
 
       {/* 5. Cloud-Init & Deduplicated Workload Backups */}
-      <section id="cloud-init-backups" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+      <section id="cloud-init-backups" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
           <Workflow className="w-6 h-6 text-purple-400" /> 5. Deduplicated Backups &amp; Appliance Cloud-Init Export
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          Axonwall pairs scheduled workload disaster recovery (<code className="text-slate-200 font-mono">WorkloadBackupJobSchema</code>)
-          with full-appliance <code className="text-emerald-400 font-mono">#cloud-config</code> Golden Image cloning:
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          Axonwall pairs scheduled workload disaster recovery (<code className="text-[var(--theme-text)] font-mono">WorkloadBackupJobSchema</code>)
+          with full-appliance <code className="text-[var(--theme-accent-hover)] font-mono">#cloud-config</code> Golden Image cloning:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <div className="font-bold text-white text-sm flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" /> ZFS, S3 &amp; Proxmox Backup Server (PBS)
+          <div className="p-5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <div className="font-bold text-[var(--theme-text)] text-sm flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[var(--theme-accent-hover)]" /> ZFS, S3 &amp; Proxmox Backup Server (PBS)
             </div>
-            <p className="text-slate-400 leading-relaxed">
-              Schedule cron jobs targeting <code className="text-slate-200 font-mono">all</code> or{' '}
-              <code className="text-slate-200 font-mono">selected</code> VMIDs/CTIDs with QEMU Guest Agent fsfreeze,{' '}
-              <code className="text-slate-200 font-mono">zstd</code> compression, optional client-side encryption, and
-              Grandfather-Father-Son (GFS) retention (<code className="text-slate-200 font-mono">keepLast</code>,{' '}
-              <code className="text-slate-200 font-mono">keepDaily</code>, <code className="text-slate-200 font-mono">keepWeekly</code>,{' '}
-              <code className="text-slate-200 font-mono">keepMonthly</code>) to <code className="text-slate-200 font-mono">local-zfs</code>,{' '}
-              S3-compatible object storage (<code className="text-slate-200 font-mono">s3</code>), or Proxmox Backup Server (<code className="text-slate-200 font-mono">pbs</code>).
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Schedule cron jobs targeting <code className="text-[var(--theme-text)] font-mono">all</code> or{' '}
+              <code className="text-[var(--theme-text)] font-mono">selected</code> VMIDs/CTIDs with QEMU Guest Agent fsfreeze,{' '}
+              <code className="text-[var(--theme-text)] font-mono">zstd</code> compression, optional client-side encryption, and
+              Grandfather-Father-Son (GFS) retention (<code className="text-[var(--theme-text)] font-mono">keepLast</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">keepDaily</code>, <code className="text-[var(--theme-text)] font-mono">keepWeekly</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">keepMonthly</code>) to <code className="text-[var(--theme-text)] font-mono">local-zfs</code>,{' '}
+              S3-compatible object storage (<code className="text-[var(--theme-text)] font-mono">s3</code>), or Proxmox Backup Server (<code className="text-[var(--theme-text)] font-mono">pbs</code>).
             </p>
           </div>
 
-          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <div className="font-bold text-white text-sm flex items-center gap-2">
+          <div className="p-5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <div className="font-bold text-[var(--theme-text)] text-sm flex items-center gap-2">
               <Terminal className="w-4 h-4 text-sky-400" /> Full-Appliance Cloud-Init Import &amp; Export
             </div>
-            <p className="text-slate-400 leading-relaxed">
-              <code className="text-slate-200 font-mono">axonwallctl cloudinit export</code> serializes the running
-              appliance&apos;s entire <code className="text-slate-200 font-mono">DesiredState</code> (including VMs,
-              containers, ZFS topology, and OS users) into a portable <code className="text-slate-200 font-mono">#cloud-config</code>{' '}
-              seed or bootable ISO9660 NoCloud <code className="text-slate-200 font-mono">cidata.iso</code>—redacting
-              passwords, WireGuard keys, and tokens by default (<code className="text-slate-200 font-mono">--redact</code>)
-              or stripping MAC/disk serials via <code className="text-slate-200 font-mono">--template</code>.
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              <code className="text-[var(--theme-text)] font-mono">axonwallctl cloudinit export</code> serializes the running
+              appliance&apos;s entire <code className="text-[var(--theme-text)] font-mono">DesiredState</code> (including VMs,
+              containers, ZFS topology, and OS users) into a portable <code className="text-[var(--theme-text)] font-mono">#cloud-config</code>{' '}
+              seed or bootable ISO9660 NoCloud <code className="text-[var(--theme-text)] font-mono">cidata.iso</code>—redacting
+              passwords, WireGuard keys, and tokens by default (<code className="text-[var(--theme-text)] font-mono">--redact</code>)
+              or stripping MAC/disk serials via <code className="text-[var(--theme-text)] font-mono">--template</code>.
             </p>
           </div>
         </div>
@@ -511,24 +511,24 @@ axonwall-config virt`}
         <Callout type="tip" title="Manage via Web Console, Neovim TUI, or SSH Operator Console">
           Inspect live VM/LXC CPU &amp; memory telemetry, launch HTML5 noVNC consoles, configure SR-IOV/VFIO bindings,
           and trigger on-demand ZFS/PBS backups from the Web Console under{' '}
-          <code className="font-mono text-emerald-300">/compute/vms</code> and{' '}
-          <code className="font-mono text-emerald-300">/compute/containers</code>, or from Tab{' '}
-          <code className="font-mono text-emerald-300">[7] Compute &amp; SOC</code> in <code className="font-mono text-emerald-300">axonwall-tui</code>.
+          <code className="font-mono text-[var(--theme-accent-hover)]">/compute/vms</code> and{' '}
+          <code className="font-mono text-[var(--theme-accent-hover)]">/compute/containers</code>, or from Tab{' '}
+          <code className="font-mono text-[var(--theme-accent-hover)]">[7] Compute &amp; SOC</code> in <code className="font-mono text-[var(--theme-accent-hover)]">axonwall-tui</code>.
         </Callout>
       </section>
 
       {/* Linux 6.9+ Unprivileged LXC BPF_TOKEN Delegation */}
-      <section id="lxc-bpf-token" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white">
+      <section id="lxc-bpf-token" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)]">
           Unprivileged LXC `BPF_TOKEN` Delegation (`CLONE_NEWUSER`) &amp; MCP Hypervisor Control
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          When an unprivileged LXC container (<code className="text-emerald-400 font-mono">unprivileged: true</code> with{' '}
-          <code className="text-slate-200 font-mono">lxc.idmap = u 0 100000 65536</code>) enables{' '}
-          <code className="text-emerald-400 font-mono">bpfToken.enabled: true</code> in{' '}
-          <code className="text-slate-200 font-mono">/etc/axonwall/virt.yaml</code>, Axonwall&apos;s LXC compiler
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          When an unprivileged LXC container (<code className="text-[var(--theme-accent-hover)] font-mono">unprivileged: true</code> with{' '}
+          <code className="text-[var(--theme-text)] font-mono">lxc.idmap = u 0 100000 65536</code>) enables{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">bpfToken.enabled: true</code> in{' '}
+          <code className="text-[var(--theme-text)] font-mono">/etc/axonwall/virt.yaml</code>, Axonwall&apos;s LXC compiler
           automatically injects a dedicated Linux 6.9+ delegated <code className="text-sky-400 font-mono">bpffs</code>{' '}
-          mount and <code className="text-emerald-300 font-mono">LIBBPF_BPF_TOKEN_PATH=/sys/fs/bpf</code> while
+          mount and <code className="text-[var(--theme-accent-hover)] font-mono">LIBBPF_BPF_TOKEN_PATH=/sys/fs/bpf</code> while
           rejecting any Ring-0 tracing/kernel-memory program types (<code className="text-rose-400 font-mono">kprobe</code>,{' '}
           <code className="text-rose-400 font-mono">tracepoint</code>, <code className="text-rose-400 font-mono">lsm</code>)
           both at schema compile time and in Ring-0 via BPF-LSM:
@@ -542,13 +542,13 @@ lxc.mount.entry = bpffs sys/fs/bpf bpf rw,nosuid,nodev,noexec,relatime,create=di
 lxc.environment = LIBBPF_BPF_TOKEN_PATH=/sys/fs/bpf`}
         />
 
-        <p className="text-xs text-slate-400 leading-relaxed">
+        <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
           All KVM/LXC hypervisor telemetry (<code className="text-sky-400 font-mono">axonwall://virt/workloads</code>,{' '}
           <code className="text-sky-400 font-mono">mcp_inspect_virt_workloads</code>), lifecycle operations (
-          <code className="text-emerald-400 font-mono">mcp_control_virt_workload</code>), and declarative LXC token
-          bindings (<code className="text-emerald-400 font-mono">mcp_configure_lxc_bpf_token</code>) are exposed via the
-          Axonwall MCP server under <code className="text-slate-200 font-mono">mcp:virt:read</code> and{' '}
-          <code className="text-slate-200 font-mono">mcp:virt:manage</code>.
+          <code className="text-[var(--theme-accent-hover)] font-mono">mcp_control_virt_workload</code>), and declarative LXC token
+          bindings (<code className="text-[var(--theme-accent-hover)] font-mono">mcp_configure_lxc_bpf_token</code>) are exposed via the
+          Axonwall MCP server under <code className="text-[var(--theme-text)] font-mono">mcp:virt:read</code> and{' '}
+          <code className="text-[var(--theme-text)] font-mono">mcp:virt:manage</code>.
         </p>
       </section>
     </div>
