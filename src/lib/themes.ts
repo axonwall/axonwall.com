@@ -125,7 +125,7 @@ export const BUILTIN_THEMES: AxonwallTheme[] = [
     colors: {
       bg: '#002b36',
       text: '#839496',
-      textMuted: '#586e75',
+      textMuted: '#93a1a1',
       cardBg: '#073642',
       border: '#073642',
       accent: '#2aa198',
@@ -133,7 +133,7 @@ export const BUILTIN_THEMES: AxonwallTheme[] = [
       ring: '#b58900',
       readerBg: '#002b36',
       readerText: '#93a1a1',
-      readerCoord: '#586e75',
+      readerCoord: '#93a1a1',
       selectionBg: '#073642',
       selectionText: '#93a1a1',
     },
@@ -143,13 +143,13 @@ export const BUILTIN_THEMES: AxonwallTheme[] = [
   {
     id: 'solarized-light',
     name: 'Solarized Light',
-    description: 'Ethan Schoonover’s canonical Solarized Light: warm base3 (#fdf6e3) background with base00 (#657b83) text.',
+    description: 'Ethan Schoonover’s canonical Solarized Light: warm base3 (#fdf6e3) background with darkened base00 text for WCAG AA contrast.',
     category: 'solarized',
     isDark: false,
     colors: {
       bg: '#fdf6e3',
-      text: '#657b83',
-      textMuted: '#93a1a1',
+      text: '#55676d',
+      textMuted: '#586b71',
       cardBg: '#eee8d5',
       border: '#eee8d5',
       accent: '#268bd2',
@@ -157,7 +157,7 @@ export const BUILTIN_THEMES: AxonwallTheme[] = [
       ring: '#b58900',
       readerBg: '#fdf6e3',
       readerText: '#586e75',
-      readerCoord: '#93a1a1',
+      readerCoord: '#586b71',
       selectionBg: '#eee8d5',
       selectionText: '#073642',
     },
@@ -221,7 +221,7 @@ export const BUILTIN_THEMES: AxonwallTheme[] = [
     colors: {
       bg: '#fbf1c7',
       text: '#3c3836',
-      textMuted: '#7c6f64',
+      textMuted: '#665c54',
       cardBg: '#ebdbb2',
       border: '#d5c4a1',
       accent: '#b57614',
@@ -229,7 +229,7 @@ export const BUILTIN_THEMES: AxonwallTheme[] = [
       ring: '#b57614',
       readerBg: '#fbf1c7',
       readerText: '#282828',
-      readerCoord: '#928374',
+      readerCoord: '#665c54',
       selectionBg: '#d5c4a1',
       selectionText: '#282828',
     },
@@ -317,7 +317,7 @@ export const BUILTIN_THEMES: AxonwallTheme[] = [
     colors: {
       bg: '#eff1f5',
       text: '#4c4f69',
-      textMuted: '#6c6f85',
+      textMuted: '#5c5f77',
       cardBg: '#e6e9ef',
       border: '#ccd0da',
       accent: '#7287fd',
@@ -325,7 +325,7 @@ export const BUILTIN_THEMES: AxonwallTheme[] = [
       ring: '#8839ef',
       readerBg: '#eff1f5',
       readerText: '#4c4f69',
-      readerCoord: '#9ca0b0',
+      readerCoord: '#5c5f77',
       selectionBg: '#ccd0da',
       selectionText: '#4c4f69',
     },
@@ -359,21 +359,21 @@ export const BUILTIN_THEMES: AxonwallTheme[] = [
   {
     id: 'obsidian-crimson',
     name: 'Obsidian Crimson',
-    description: 'Pure pitch-black OLED background (#000000) with deep blood-red foreground (#9a2f2f) for zero eye strain in dark environments.',
+    description: 'Pure pitch-black OLED background (#000000) with deep blood-red foreground (#c05a5a) for zero eye strain in dark environments.',
     category: 'dark-red',
     isDark: true,
     colors: {
       bg: '#000000',
-      text: '#9a2f2f',
-      textMuted: '#6f2222',
+      text: '#c05a5a',
+      textMuted: '#ba5959',
       cardBg: '#0a0202',
       border: '#2a0c0c',
       accent: '#9a2f2f',
       accentHover: '#ba3939',
       ring: '#9a2f2f',
       readerBg: '#000000',
-      readerText: '#9a2f2f',
-      readerCoord: '#5a1d1d',
+      readerText: '#c05a5a',
+      readerCoord: '#ba5959',
       selectionBg: '#330a0a',
       selectionText: '#b83a3a',
     },
@@ -766,6 +766,9 @@ export function applyTheme(theme: AxonwallTheme, targetElement?: HTMLElement): v
   target.style.setProperty('--theme-ring', colors.ring);
   target.style.setProperty('--theme-selection-bg', colors.selectionBg);
   target.style.setProperty('--theme-selection-text', colors.selectionText);
+  target.style.setProperty('--theme-reader-bg', colors.readerBg || colors.bg);
+  target.style.setProperty('--theme-reader-text', colors.readerText || colors.text);
+  target.style.setProperty('--theme-reader-coord', colors.readerCoord || colors.accent);
 
   // Set Winnegans compatibility variables (--wf-*)
   target.style.setProperty('--wf-bg', colors.bg);
@@ -782,11 +785,8 @@ export function applyTheme(theme: AxonwallTheme, targetElement?: HTMLElement): v
   target.style.setProperty('--wf-selection-bg', colors.selectionBg);
   target.style.setProperty('--wf-selection-text', colors.selectionText);
 
-  // Also style body directly for solid visual cohesion
-  if (document.body) {
-    document.body.style.backgroundColor = colors.bg;
-    document.body.style.color = colors.text;
-  }
+  // Body colors are driven by the --theme-* variables via globals.css;
+  // do not also write inline body styles (dual source of truth).
 
   // Toggle dark/light class
   if (safeTheme.isDark) {

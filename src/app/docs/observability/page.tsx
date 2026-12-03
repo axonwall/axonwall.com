@@ -30,97 +30,97 @@ export default function ObservabilityDocPage() {
   return (
     <div className="space-y-12">
       {/* Page Header */}
-      <div className="space-y-4 border-b border-slate-800/80 pb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+      <div className="space-y-4 border-b border-[var(--theme-border)]/80 pb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/30 text-[var(--theme-accent-hover)] text-xs font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent-hover)]" />
           Zero-Instrumentation Kernel Telemetry • eBPF &amp; Central Analytics • {RELEASE_TAG}
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--theme-text)] tracking-tight">
           eBPF Infrastructure &amp; Kubernetes Observability
         </h1>
-        <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-3xl">
+        <p className="text-base sm:text-lg text-[var(--theme-text-muted)] leading-relaxed max-w-3xl">
           Achieving deep observability across modern infrastructure is essential—yet traditional approaches require
           invasive application SDK instrumentation and resource-heavy sidecar proxies. Axonwall leverages{' '}
-          <code className="text-emerald-400 font-mono">CO-RE eBPF</code> (enabled on demand via the opt-in <code className="font-mono text-slate-200">coroot-ebpf-apm</code>, <code className="font-mono text-slate-200">netflow-collector</code>, and <code className="font-mono text-slate-200">topology-studio</code> plugins or the <code className="font-mono text-purple-300">ai-observability</code> Starter Pack) to gather{' '}
-          <strong className="text-slate-200">metrics, logs, and traces</strong> directly inside the Linux kernel,
+          <code className="text-[var(--theme-accent-hover)] font-mono">CO-RE eBPF</code> (enabled on demand via the opt-in <code className="font-mono text-[var(--theme-text)]">coroot-ebpf-apm</code>, <code className="font-mono text-[var(--theme-text)]">netflow-collector</code>, and <code className="font-mono text-[var(--theme-text)]">topology-studio</code> plugins or the <code className="font-mono text-purple-300">ai-observability</code> Starter Pack) to gather{' '}
+          <strong className="text-[var(--theme-text)]">metrics, logs, and traces</strong> directly inside the Linux kernel,
           tracking container network calls and filesystem operations with sub-microsecond overhead.
         </p>
         <div className="pt-2 flex flex-wrap gap-3">
           <Link
-            href="/reporting/ebpf"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition"
+            href="/demo"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-xs font-semibold text-[var(--theme-text)] transition"
           >
-            Open eBPF Observability Console (/reporting/ebpf)
+            Open eBPF Observability Console (live demo)
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
-            href="/reporting/flows"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition"
+            href="/demo"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--theme-card)] hover:bg-[var(--theme-border)] border border-[var(--theme-border)] text-xs font-semibold text-[var(--theme-text)] transition"
           >
-            Live Packet &amp; Flow Stream (/reporting/flows)
+            Live Packet &amp; Flow Stream (live demo)
           </Link>
           <Link
-            href="/reporting/netflow"
+            href="/demo"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-950/70 hover:bg-sky-900/70 border border-sky-500/40 text-xs font-semibold text-sky-300 transition"
           >
-            NetFlow / IPFIX Studio (/reporting/netflow)
+            NetFlow / IPFIX Studio (live demo)
           </Link>
         </div>
       </div>
 
       {/* Section 1: Metrics, Logs, and Traces without Instrumentation Overhead */}
       <section id="metrics-logs-traces" className="space-y-6">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Gauge className="w-6 h-6 text-emerald-400" /> 1. Gathering Metrics, Logs &amp; Traces Without Application Overhead
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Gauge className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 1. Gathering Metrics, Logs &amp; Traces Without Application Overhead
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Conventional observability stacks force engineering teams to modify application code with language-specific
           SDKs and inject proxy/logging sidecars into every Kubernetes pod. Every network packet or log line traverses
           multiple user/kernel context switches, consuming 8–15% of cluster CPU and hundreds of megabytes of RAM per
           workload.
         </p>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          With <strong className="text-white">Extended Berkeley Packet Filter (eBPF)</strong>, sandboxed, verifier-checked
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          With <strong className="text-[var(--theme-text)]">Extended Berkeley Packet Filter (eBPF)</strong>, sandboxed, verifier-checked
           bytecode runs directly at Ring-0 hook points (`XDP`, `tc`, `kprobes`, `fentry/fexit`, `tracepoints`, and
           `BPF_LSM`). Because every container, VM, and host daemon shares the same Linux kernel, eBPF observes the
           entire stack uniformly:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <div className="font-bold text-emerald-400 text-sm flex items-center gap-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <div className="font-bold text-[var(--theme-accent-hover)] text-sm flex items-center gap-1.5">
               <Activity className="w-4 h-4" /> High-Cardinality Metrics
             </div>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Counters and latency histograms are aggregated in-place inside{' '}
-              <code className="text-slate-200 font-mono">BPF_MAP_TYPE_LRU_HASH</code>,{' '}
-              <code className="text-slate-200 font-mono">BPF_MAP_TYPE_HASH</code>, and{' '}
-              <code className="text-slate-200 font-mono">BPF_MAP_TYPE_PERCPU_ARRAY</code> maps. User space scrapes
+              <code className="text-[var(--theme-text)] font-mono">BPF_MAP_TYPE_LRU_HASH</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">BPF_MAP_TYPE_HASH</code>, and{' '}
+              <code className="text-[var(--theme-text)] font-mono">BPF_MAP_TYPE_PERCPU_ARRAY</code> maps. User space scrapes
               pre-summarized golden signals (throughput, TCP RTT, retransmits, VFS &amp; OpenZFS ARC/ZIL IOPS) without copying raw packets.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
             <div className="font-bold text-sky-400 text-sm flex items-center gap-1.5">
               <Binary className="w-4 h-4" /> Context-Rich Kernel Logs
             </div>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Structured security and network events stream asynchronously through a zero-copy{' '}
-              <code className="text-slate-200 font-mono">BPF_MAP_TYPE_RINGBUF</code>. Each event carries kernel-verified
-              process metadata (<code className="text-slate-200 font-mono">pid</code>,{' '}
-              <code className="text-slate-200 font-mono">uid</code>,{' '}
-              <code className="text-slate-200 font-mono">cgroup_id</code>, and unspoofable{' '}
-              <code className="text-slate-200 font-mono">(s_dev, i_ino)</code> inode identity).
+              <code className="text-[var(--theme-text)] font-mono">BPF_MAP_TYPE_RINGBUF</code>. Each event carries kernel-verified
+              process metadata (<code className="text-[var(--theme-text)] font-mono">pid</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">uid</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">cgroup_id</code>, and unspoofable{' '}
+              <code className="text-[var(--theme-text)] font-mono">(s_dev, i_ino)</code> inode identity).
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
             <div className="font-bold text-purple-400 text-sm flex items-center gap-1.5">
               <GitBranch className="w-4 h-4" /> Zero-Code Distributed Traces
             </div>
-            <p className="text-slate-400 leading-relaxed">
-              Socket-level eBPF programs (<code className="text-slate-200 font-mono">sock_ops</code>,{' '}
-              <code className="text-slate-200 font-mono">sk_msg</code>) and user-space TLS uprobes correlate pod-to-pod
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Socket-level eBPF programs (<code className="text-[var(--theme-text)] font-mono">sock_ops</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">sk_msg</code>) and user-space TLS uprobes correlate pod-to-pod
               HTTP/gRPC/DNS calls and storage I/O spans across polyglot microservices with zero SDK rewrites.
             </p>
           </div>
@@ -128,48 +128,48 @@ export default function ObservabilityDocPage() {
       </section>
 
       {/* Section 2: Tracking Container Network Calls & Filesystem Operations */}
-      <section id="container-tracking" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Layers className="w-6 h-6 text-emerald-400" /> 2. Tracking Container Network Calls &amp; Filesystem Operations
+      <section id="container-tracking" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Layers className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 2. Tracking Container Network Calls &amp; Filesystem Operations
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          Containers are isolated using Linux control groups (<code className="text-emerald-400 font-mono">cgroups v2</code>)
-          and namespaces (<code className="text-emerald-400 font-mono">mnt</code>,{' '}
-          <code className="text-emerald-400 font-mono">pid</code>,{' '}
-          <code className="text-emerald-400 font-mono">net</code>). By reading kernel task and cgroup structures via
-          BTF Compile Once – Run Everywhere (<code className="text-white font-mono">CO-RE</code>), Axonwall attributes
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          Containers are isolated using Linux control groups (<code className="text-[var(--theme-accent-hover)] font-mono">cgroups v2</code>)
+          and namespaces (<code className="text-[var(--theme-accent-hover)] font-mono">mnt</code>,{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">pid</code>,{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">net</code>). By reading kernel task and cgroup structures via
+          BTF Compile Once – Run Everywhere (<code className="text-[var(--theme-text)] font-mono">CO-RE</code>), Axonwall attributes
           every network socket and filesystem operation to its exact container and Kubernetes pod:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
-            <h3 className="font-bold text-white text-sm flex items-center gap-2">
-              <Network className="w-4 h-4 text-emerald-400" /> Container Network Call Tracking
+          <div className="p-5 rounded-xl bg-[var(--theme-card)]/90 border border-[var(--theme-border)] space-y-2.5">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm flex items-center gap-2">
+              <Network className="w-4 h-4 text-[var(--theme-accent-hover)]" /> Container Network Call Tracking
             </h3>
-            <ul className="space-y-1.5 text-slate-300 leading-relaxed">
+            <ul className="space-y-1.5 text-[var(--theme-text)] leading-relaxed">
               <li>
-                • <strong className="text-emerald-300">Dual-Stack &amp; QinQ VLAN XDP Wire-Speed Accounting:</strong>{' '}
+                • <strong className="text-[var(--theme-accent-hover)]">Dual-Stack &amp; QinQ VLAN XDP Wire-Speed Accounting:</strong>{' '}
                 <code className="font-mono">SEC(&quot;xdp&quot;)</code> peels 2-layer <code className="font-mono">802.1Q</code> / <code className="font-mono">802.1ad</code> VLAN headers and tracks IPv4 (<code className="font-mono">flow_map</code> 131K LRU) + IPv6 (<code className="font-mono">flow6_map</code> 65K LRU) 5-tuples and monotonic TTL <code className="font-mono">XDP_DROP</code> blocklists before{' '}
                 <code className="font-mono">sk_buff</code> allocation.
               </li>
               <li>
-                • <strong className="text-emerald-300">Socket Connect &amp; RTT Telemetry:</strong> Hooks on{' '}
+                • <strong className="text-[var(--theme-accent-hover)]">Socket Connect &amp; RTT Telemetry:</strong> Hooks on{' '}
                 <code className="font-mono">tcp_v4_connect</code> and <code className="font-mono">tcp_rcv_established</code>{' '}
                 record container <code className="font-mono">cgroup_id</code>, destination service IP:port, and handshake RTT.
               </li>
               <li>
-                • <strong className="text-emerald-300">Retransmission &amp; Drop Reasons:</strong> Tracepoints on{' '}
+                • <strong className="text-[var(--theme-accent-hover)]">Retransmission &amp; Drop Reasons:</strong> Tracepoints on{' '}
                 <code className="font-mono">tcp_retransmit_skb</code> and <code className="font-mono">kfree_skb</code>{' '}
                 expose exact kernel drop reasons (`SKB_DROP_REASON_*`).
               </li>
             </ul>
           </div>
 
-          <div className="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
-            <h3 className="font-bold text-white text-sm flex items-center gap-2">
+          <div className="p-5 rounded-xl bg-[var(--theme-card)]/90 border border-[var(--theme-border)] space-y-2.5">
+            <h3 className="font-bold text-[var(--theme-text)] text-sm flex items-center gap-2">
               <HardDrive className="w-4 h-4 text-sky-400" /> Container Filesystem &amp; VFS Operations
             </h3>
-            <ul className="space-y-1.5 text-slate-300 leading-relaxed">
+            <ul className="space-y-1.5 text-[var(--theme-text)] leading-relaxed">
               <li>
                 • <strong className="text-sky-300">VFS &amp; OpenZFS ARC/L2ARC/ZIL Telemetry:</strong> BTF{' '}
                 <code className="font-mono">fentry/vfs_read</code>, <code className="font-mono">fexit/vfs_write</code>,
@@ -222,53 +222,53 @@ static __always_inline bool get_current_exe_id(struct lsm_exe_id *out) {
       </section>
 
       {/* Section 3: Troubleshooting Kubernetes (K3s) Environments */}
-      <section id="kubernetes-troubleshooting" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Boxes className="w-6 h-6 text-emerald-400" /> 3. Troubleshooting Kubernetes (K3s) Environments with eBPF
+      <section id="kubernetes-troubleshooting" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Boxes className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 3. Troubleshooting Kubernetes (K3s) Environments with eBPF
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           In Kubernetes clusters, distroless containers lack shells, `tcpdump`, `strace`, or `netstat`, and ephemeral
           pods vanish before operators can inspect them. Axonwall combines host-level eBPF telemetry with the{' '}
-          <Link href="/docs/vigilant-octo-waffle" className="text-emerald-400 hover:underline">
+          <Link href="/docs/vigilant-octo-waffle" className="text-[var(--theme-accent-hover)] hover:underline">
             Vigilant Octo Waffle (VOW)
           </Link>{' '}
-          observability stack (<strong className="text-white">Cilium Hubble</strong>,{' '}
-          <strong className="text-white">Tetragon</strong>, <strong className="text-white">Kubeshark</strong>, and{' '}
-          <strong className="text-white">OpenTelemetry</strong>) to solve four common cluster failure modes:
+          observability stack (<strong className="text-[var(--theme-text)]">Cilium Hubble</strong>,{' '}
+          <strong className="text-[var(--theme-text)]">Tetragon</strong>, <strong className="text-[var(--theme-text)]">Kubeshark</strong>, and{' '}
+          <strong className="text-[var(--theme-text)]">OpenTelemetry</strong>) to solve four common cluster failure modes:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-            <span className="font-bold text-emerald-400">1. DNS Lookup Amplification &amp; Drops</span>
-            <p className="text-slate-400">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
+            <span className="font-bold text-[var(--theme-accent-hover)]">1. DNS Lookup Amplification &amp; Drops</span>
+            <p className="text-[var(--theme-text-muted)]">
               Inspect per-pod DNS queries and `RCode` responses (`NXDOMAIN`, `SERVFAIL`) via cgroup socket filters and
               correlate UDP socket receive-buffer drops without sidecars.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-sky-400">2. CNI Overlay MTU &amp; TCP Retransmissions</span>
-            <p className="text-slate-400">
-              Use <code className="text-slate-200 font-mono">tracepoint/tcp/tcp_retransmit_skb</code> to spot PMTU
+            <p className="text-[var(--theme-text-muted)]">
+              Use <code className="text-[var(--theme-text)] font-mono">tracepoint/tcp/tcp_retransmit_skb</code> to spot PMTU
               blackholes and congestion window drops across WireGuard-encrypted K3s node links.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-purple-400">3. PVC Storage Latency (OpenEBS ZFS-LocalPV)</span>
-            <p className="text-slate-400">
-              Attribute slow <code className="text-slate-200 font-mono">vfs_write</code> and{' '}
-              <code className="text-slate-200 font-mono">vfs_fsync</code> calls to specific stateful pods (PostgreSQL,
+            <p className="text-[var(--theme-text-muted)]">
+              Attribute slow <code className="text-[var(--theme-text)] font-mono">vfs_write</code> and{' '}
+              <code className="text-[var(--theme-text)] font-mono">vfs_fsync</code> calls to specific stateful pods (PostgreSQL,
               etcd, ClickHouse) to separate disk contention from network latency.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-amber-400">4. Zero-Syscall &amp; Kernel Crypto Containment</span>
-            <p className="text-slate-400">
-              Enforce all 5 CO-RE BPF-LSM hooks—<code className="text-slate-200 font-mono">SEC(&quot;lsm/socket_bind&quot;)</code> (Copy
-              Fail <code className="text-slate-200 font-mono">CVE-2026-31431</code>),{' '}
-              <code className="text-slate-200 font-mono">SEC(&quot;lsm/bpf&quot;)</code>,{' '}
-              <code className="text-slate-200 font-mono">SEC(&quot;lsm/uring_sqpoll&quot;)</code>,{' '}
-              <code className="text-slate-200 font-mono">SEC(&quot;lsm/bpf_token_create&quot;)</code>, and{' '}
-              <code className="text-slate-200 font-mono">SEC(&quot;lsm/bpf_token_cmd&quot;)</code>—across all pods.
+            <p className="text-[var(--theme-text-muted)]">
+              Enforce all 5 CO-RE BPF-LSM hooks—<code className="text-[var(--theme-text)] font-mono">SEC(&quot;lsm/socket_bind&quot;)</code> (Copy
+              Fail <code className="text-[var(--theme-text)] font-mono">CVE-2026-31431</code>),{' '}
+              <code className="text-[var(--theme-text)] font-mono">SEC(&quot;lsm/bpf&quot;)</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">SEC(&quot;lsm/uring_sqpoll&quot;)</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">SEC(&quot;lsm/bpf_token_create&quot;)</code>, and{' '}
+              <code className="text-[var(--theme-text)] font-mono">SEC(&quot;lsm/bpf_token_cmd&quot;)</code>—across all pods.
             </p>
           </div>
         </div>
@@ -293,54 +293,54 @@ kubectl logs -n kube-system -l app.kubernetes.io/name=tetragon -c export-stdout 
       </section>
 
       {/* Section 4: Coroot-Grade eBPF APM, Automated RCA & Continuous Profiling */}
-      <section id="coroot-apm" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <GitBranch className="w-6 h-6 text-emerald-400" /> 4. Coroot-Grade eBPF APM, Automated RCA &amp; Continuous Profiling
+      <section id="coroot-apm" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <GitBranch className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 4. Coroot-Grade eBPF APM, Automated RCA &amp; Continuous Profiling
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          Axonwall integrates <strong className="text-white">Coroot-inspired eBPF Application Performance Monitoring (APM)</strong>{' '}
-          both natively inside <Link href="/reporting/ebpf" className="text-emerald-400 hover:underline">/reporting/ebpf</Link>{' '}
-          and as a toggleable plugin (<code className="text-slate-200 font-mono">coroot-ebpf-apm</code> / VOW catalog{' '}
-          <code className="text-slate-200 font-mono">coroot</code>). Using guardrailed{' '}
-          <code className="text-emerald-400 font-mono">observability.ebpfApm</code> toggles, operators can enable or disable
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          Axonwall integrates <strong className="text-[var(--theme-text)]">Coroot-inspired eBPF Application Performance Monitoring (APM)</strong>{' '}
+          both natively inside <Link href="/demo" className="text-[var(--theme-accent-hover)] hover:underline">the live demo sandbox</Link>{' '}
+          and as a toggleable plugin (<code className="text-[var(--theme-text)] font-mono">coroot-ebpf-apm</code> / VOW catalog{' '}
+          <code className="text-[var(--theme-text)] font-mono">coroot</code>). Using guardrailed{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">observability.ebpfApm</code> toggles, operators can enable or disable
           higher-overhead probes on demand without restarting workloads:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-            <span className="font-bold text-emerald-400">1. Auto-Discovered Service Dependency Map</span>
-            <p className="text-slate-400">
-              Hooks <code className="text-slate-200 font-mono">tcp_connect</code>,{' '}
-              <code className="text-slate-200 font-mono">inet_csk_accept</code>, and{' '}
-              <code className="text-slate-200 font-mono">sock_sendmsg</code> to construct a real-time topology graph of
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
+            <span className="font-bold text-[var(--theme-accent-hover)]">1. Auto-Discovered Service Dependency Map</span>
+            <p className="text-[var(--theme-text-muted)]">
+              Hooks <code className="text-[var(--theme-text)] font-mono">tcp_connect</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">inet_csk_accept</code>, and{' '}
+              <code className="text-[var(--theme-text)] font-mono">sock_sendmsg</code> to construct a real-time topology graph of
               every host daemon and K3s pod alongside live connection states, RTT, and TCP retransmission rates.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-sky-400">2. L7 Protocol RED Dissection + TLS Uprobes</span>
-            <p className="text-slate-400">
-              Automatically parses <strong className="text-slate-200">HTTP/1.1, HTTP/2, gRPC, PostgreSQL, Redis, ClickHouse, DNS, and Kafka</strong>{' '}
+            <p className="text-[var(--theme-text-muted)]">
+              Automatically parses <strong className="text-[var(--theme-text)]">HTTP/1.1, HTTP/2, gRPC, PostgreSQL, Redis, ClickHouse, DNS, and Kafka</strong>{' '}
               payloads at socket boundaries to compute per-endpoint Rate, Errors, and Duration (`p50`/`p95`/`p99`). Optional{' '}
-              <code className="text-slate-200 font-mono">uprobe/SSL_read</code>,{' '}
-              <code className="text-slate-200 font-mono">uprobe/SSL_write</code>, and Go{' '}
-              <code className="text-slate-200 font-mono">crypto/tls</code> hooks inspect TLS-encrypted traffic before
+              <code className="text-[var(--theme-text)] font-mono">uprobe/SSL_read</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">uprobe/SSL_write</code>, and Go{' '}
+              <code className="text-[var(--theme-text)] font-mono">crypto/tls</code> hooks inspect TLS-encrypted traffic before
               ciphertext leaves user space—without MITM certificates.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-purple-400">3. Automated Root-Cause Analysis (RCA) Engine</span>
-            <p className="text-slate-400">
+            <p className="text-[var(--theme-text-muted)]">
               Deterministic inspection rules evaluate SLO availability, cgroup CFS CPU throttling, OOM kills / memory
-              pressure, TCP retransmit spikes, OpenEBS ZFS-LocalPV <code className="text-slate-200 font-mono">vfs_fsync</code>{' '}
+              pressure, TCP retransmit spikes, OpenEBS ZFS-LocalPV <code className="text-[var(--theme-text)] font-mono">vfs_fsync</code>{' '}
               latency, and BPF-LSM security blocks—pinpointing the exact root cause of latency anomalies.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-amber-400">4. 99 Hz Continuous Stack-Trace FlameGraphs</span>
-            <p className="text-slate-400">
+            <p className="text-[var(--theme-text-muted)]">
               Samples kernel + user-space stack traces via{' '}
-              <code className="text-slate-200 font-mono">perf_event</code> and{' '}
-              <code className="text-slate-200 font-mono">BPF_MAP_TYPE_STACK_TRACE</code> across On-CPU cycles, Disk/ZFS I/O
+              <code className="text-[var(--theme-text)] font-mono">perf_event</code> and{' '}
+              <code className="text-[var(--theme-text)] font-mono">BPF_MAP_TYPE_STACK_TRACE</code> across On-CPU cycles, Disk/ZFS I/O
               wait, Heap/ARC memory allocations, and Off-CPU mutex contention.
             </p>
           </div>
@@ -383,16 +383,16 @@ observability:
       </section>
 
       {/* NetFlow / IPFIX / sFlow Collector & Analytics Studio */}
-      <section id="netflow-collector" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+      <section id="netflow-collector" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
           <Network className="w-6 h-6 text-sky-400" /> NetFlow / IPFIX / sFlow Collector &amp; Analytics Studio (
           <code className="font-mono text-sky-400">netflow-collector</code>)
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Axonwall ships a turnkey, zero-CGO flow intelligence pipeline configured declaratively via{' '}
           <code className="text-sky-400 font-mono">/etc/axonwall/netflow.yaml</code> and explored interactively in{' '}
-          <Link href="/reporting/netflow" className="text-sky-400 hover:underline">
-            /reporting/netflow
+          <Link href="/demo" className="text-sky-400 hover:underline">
+            the live demo sandbox
           </Link>
           . Ingest NetFlow v5/v9, IPFIX (RFC 7011), and sFlow v5 from external routers/switches alongside dual-stack
           Axonwall eBPF self-export, replicate raw UDP streams to upstream SIEMs, enrich every record in flight, and
@@ -400,21 +400,21 @@ observability:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-sky-400">1. Multi-Protocol Ingest, TLS 1.3 mTLS &amp; Replication</span>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Accepts NetFlow v5, NetFlow v9, IPFIX (UDP, TCP &amp; TLS 1.3 with optional client mTLS), and sFlow v5
-              with Linux <code className="text-slate-200 font-mono">SO_REUSEPORT</code> multi-worker socket scaling.
-              Dual-stack eBPF self-export emits IPv4 Template <code className="text-slate-200 font-mono">256</code> and
-              IPv6 Template <code className="text-slate-200 font-mono">257</code> enriched with{' '}
-              <code className="text-slate-200 font-mono">NETLINK_SOCK_DIAG</code> TCP RTT &amp; retransmits, while
+              with Linux <code className="text-[var(--theme-text)] font-mono">SO_REUSEPORT</code> multi-worker socket scaling.
+              Dual-stack eBPF self-export emits IPv4 Template <code className="text-[var(--theme-text)] font-mono">256</code> and
+              IPv6 Template <code className="text-[var(--theme-text)] font-mono">257</code> enriched with{' '}
+              <code className="text-[var(--theme-text)] font-mono">NETLINK_SOCK_DIAG</code> TCP RTT &amp; retransmits, while
               the UDP fan-out replicator supports optional raw-socket source-IP spoofing (<code className="font-mono">CAP_NET_RAW</code>).
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-            <span className="font-bold text-emerald-400">2. Real-Time Multi-Source Enrichment Pipeline</span>
-            <p className="text-slate-400 leading-relaxed">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
+            <span className="font-bold text-[var(--theme-accent-hover)]">2. Real-Time Multi-Source Enrichment Pipeline</span>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Every ingested flow is enriched in memory with a pure-Go MaxMind <code className="font-mono">.mmdb</code>{' '}
               v2 reader + scheduled/on-demand HTTPS updater, live FRR BGP RIB longest-prefix-match AS-Path &amp;
               next-hop, live K3s Pod/Namespace/Service attribution, Linux <code className="font-mono">conntrack</code>{' '}
@@ -423,29 +423,29 @@ observability:
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-purple-400">3. Rollups, ClickHouse Pushdown, Reports &amp; Prometheus</span>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Persists <code className="font-mono">1m</code> / <code className="font-mono">5m</code> /{' '}
               <code className="font-mono">1h</code> Zstd rollups with parameterized FQL-to-ClickHouse SQL pushdown,
               computes 95th/99th-percentile capacity &amp; billing reports (CSV/Markdown/JSON + scheduled snapshots),
               maintains 168-slot (7d×24h) EWMA/Z-score &amp; first-seen pair anomaly baselines, executes federated
               queries across <code className="font-mono">topology.peers</code>, and exposes Prometheus metrics at{' '}
-              <code className="text-emerald-300 font-mono">/api/v1/netflow/metrics</code>.
+              <code className="text-[var(--theme-accent-hover)] font-mono">/api/v1/netflow/metrics</code>.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-amber-400">4. Interactive Analytics Studio &amp; Inline Pivots</span>
-            <p className="text-slate-400 leading-relaxed">
-              <Link href="/reporting/netflow" className="text-sky-400 hover:underline font-mono">
-                /reporting/netflow
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              <Link href="/demo" className="text-sky-400 hover:underline font-mono">
+                The live demo sandbox
               </Link>{' '}
               combines an autocomplete Flow Query Language (FQL) bar, drag-to-zoom time-brush explorer, bidirectional
               session stitching, Source×Dest &amp; Port×Time heatmaps, an offline SVG world Geo Traffic Map, SSE live
-              tail, and 1-click inline pivots to <strong className="text-slate-200">XDP Drop</strong>,{' '}
-              <strong className="text-slate-200">Packet Capture</strong> (<code className="font-mono">/diagnostics/packet-capture</code>),{' '}
-              <strong className="text-slate-200">Firewall Alias</strong>, and <strong className="text-slate-200">Topology Studio</strong> (<code className="font-mono">/topology</code>).
+              tail, and 1-click inline pivots to <strong className="text-[var(--theme-text)]">XDP Drop</strong>,{' '}
+              <strong className="text-[var(--theme-text)]">Packet Capture</strong> (<code className="font-mono">/diagnostics/packet-capture</code>),{' '}
+              <strong className="text-[var(--theme-text)]">Firewall Alias</strong>, and <strong className="text-[var(--theme-text)]">Topology Studio</strong> (<code className="font-mono">/topology</code>).
             </p>
           </div>
         </div>
@@ -514,11 +514,11 @@ axonwallctl netflow report --range 7d --group interface --format markdown`}
       </section>
 
       {/* Linux 6.9+ BPF_TOKEN_CREATE Delegation & Dual-Stack XDP */}
-      <section id="bpf-token-delegation" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+      <section id="bpf-token-delegation" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
           <Cpu className="w-6 h-6 text-sky-400" /> Linux 6.9+ `BPF_TOKEN_CREATE` Unprivileged Delegation &amp; Dual-Stack XDP
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Informed by Tekromancy&apos;s kernel engineering research on{' '}
           <a
             href="https://tekromancy.com/blog/ebpf-token-unprivileged-bpf-delegation-user-namespaces-linux-6-9-containers/"
@@ -529,34 +529,34 @@ axonwallctl netflow report --range 7d --group interface --format markdown`}
             Linux 6.9+ `BPF_TOKEN_CREATE` &amp; User Namespace eBPF Delegation
           </a>
           , Axonwall bridges multi-tenant container isolation (`CLONE_NEWUSER`) with high-speed packet processing—allowing
-          rootless K3s <code className="text-emerald-400 font-mono">hostUsers: false</code> pods and unprivileged LXC
+          rootless K3s <code className="text-[var(--theme-accent-hover)] font-mono">hostUsers: false</code> pods and unprivileged LXC
           containers to load verified networking eBPF programs without granting host <code className="text-rose-400 font-mono">CAP_BPF</code>{' '}
           or <code className="text-rose-400 font-mono">CAP_SYS_ADMIN</code>:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-sky-400">1. Four-Pillar `bpffs` Mount Delegation</span>
-            <p className="text-slate-400 leading-relaxed">
-              <code className="text-slate-200 font-mono">axonwalld</code> mounts isolated token instances under{' '}
-              <code className="text-slate-200 font-mono">/run/axonwall/bpffs-tokens/&lt;profile&gt;</code> with explicit{' '}
-              <code className="text-slate-200 font-mono">delegate_cmds</code>,{' '}
-              <code className="text-slate-200 font-mono">delegate_progs</code>,{' '}
-              <code className="text-slate-200 font-mono">delegate_maps</code>, and{' '}
-              <code className="text-slate-200 font-mono">delegate_attachs</code> options. Inside the container, setting{' '}
-              <code className="text-emerald-300 font-mono">LIBBPF_BPF_TOKEN_PATH=/sys/fs/bpf</code> enables{' '}
-              <code className="text-slate-200 font-mono">libbpf</code> and <code className="text-slate-200 font-mono">cilium/ebpf</code>{' '}
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              <code className="text-[var(--theme-text)] font-mono">axonwalld</code> mounts isolated token instances under{' '}
+              <code className="text-[var(--theme-text)] font-mono">/run/axonwall/bpffs-tokens/&lt;profile&gt;</code> with explicit{' '}
+              <code className="text-[var(--theme-text)] font-mono">delegate_cmds</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">delegate_progs</code>,{' '}
+              <code className="text-[var(--theme-text)] font-mono">delegate_maps</code>, and{' '}
+              <code className="text-[var(--theme-text)] font-mono">delegate_attachs</code> options. Inside the container, setting{' '}
+              <code className="text-[var(--theme-accent-hover)] font-mono">LIBBPF_BPF_TOKEN_PATH=/sys/fs/bpf</code> enables{' '}
+              <code className="text-[var(--theme-text)] font-mono">libbpf</code> and <code className="text-[var(--theme-text)] font-mono">cilium/ebpf</code>{' '}
               to mint `BPF_TOKEN_CREATE` file descriptors transparently.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-rose-400">2. Ring-0 `bpf_probe_read_kernel()` Isolation Veto</span>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Even inside a User Namespace, eBPF tracing programs execute in shared Ring-0 address space where{' '}
               <code className="text-rose-300 font-mono">bpf_probe_read_kernel()</code> could read host credentials or sibling
-              container secrets. Axonwall&apos;s CO-RE BPF-LSM hooks (<code className="text-slate-200 font-mono">SEC(&quot;lsm/bpf_token_create&quot;)</code>{' '}
-              &amp; <code className="text-slate-200 font-mono">SEC(&quot;lsm/bpf_token_cmd&quot;)</code>) unconditionally block{' '}
+              container secrets. Axonwall&apos;s CO-RE BPF-LSM hooks (<code className="text-[var(--theme-text)] font-mono">SEC(&quot;lsm/bpf_token_create&quot;)</code>{' '}
+              &amp; <code className="text-[var(--theme-text)] font-mono">SEC(&quot;lsm/bpf_token_cmd&quot;)</code>) unconditionally block{' '}
               <code className="text-rose-300 font-mono">kprobe</code>, <code className="text-rose-300 font-mono">tracepoint</code>,{' '}
               <code className="text-rose-300 font-mono">perf_event</code>, <code className="text-rose-300 font-mono">tracing</code>,{' '}
               <code className="text-rose-300 font-mono">struct_ops</code>, and <code className="text-rose-300 font-mono">lsm</code>{' '}
@@ -564,40 +564,40 @@ axonwallctl netflow report --range 7d --group interface --format markdown`}
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-            <span className="font-bold text-emerald-400">3. Dual-Stack IPv4/IPv6 + 802.1Q/802.1ad QinQ XDP</span>
-            <p className="text-slate-400 leading-relaxed">
-              <code className="text-slate-200 font-mono">flow_tracker.c</code> peels up to two nested{' '}
-              <code className="text-slate-200 font-mono">802.1Q</code> / <code className="text-slate-200 font-mono">802.1ad</code>{' '}
-              VLAN headers and tracks both IPv4 (<code className="text-slate-200 font-mono">flow_map</code>, 131K LRU) and
-              IPv6 (<code className="text-slate-200 font-mono">flow6_map</code>, 65K LRU) 5-tuples, TCP SYN/RST flags, and
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
+            <span className="font-bold text-[var(--theme-accent-hover)]">3. Dual-Stack IPv4/IPv6 + 802.1Q/802.1ad QinQ XDP</span>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              <code className="text-[var(--theme-text)] font-mono">flow_tracker.c</code> peels up to two nested{' '}
+              <code className="text-[var(--theme-text)] font-mono">802.1Q</code> / <code className="text-[var(--theme-text)] font-mono">802.1ad</code>{' '}
+              VLAN headers and tracks both IPv4 (<code className="text-[var(--theme-text)] font-mono">flow_map</code>, 131K LRU) and
+              IPv6 (<code className="text-[var(--theme-text)] font-mono">flow6_map</code>, 65K LRU) 5-tuples, TCP SYN/RST flags, and
               per-CPU verdict counters at ~18 ns/packet.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-amber-400">4. LPM CIDR Subnet `XDP_DROP` &amp; Ring-0 TCP SYN-Flood Shield</span>
-            <p className="text-slate-400 leading-relaxed">
-              Dual-stack exact-host maps (<code className="text-slate-200 font-mono">blocklist_map</code> /{' '}
-              <code className="text-slate-200 font-mono">blocklist6_map</code>) and{' '}
-              <code className="text-slate-200 font-mono">BPF_MAP_TYPE_LPM_TRIE</code> prefix maps (<code className="text-slate-200 font-mono">cidr4_blocklist_map</code>{' '}
-              / <code className="text-slate-200 font-mono">cidr6_blocklist_map</code>) store monotonic{' '}
-              <code className="text-slate-200 font-mono">bpf_ktime_get_ns()</code> expiration timestamps in-kernel,
-              paired with a per-source 1-second sliding-window Ring-0 TCP SYN-flood rate limiter (<code className="text-slate-200 font-mono">syn_rate_map</code>{' '}
-              / <code className="text-slate-200 font-mono">syn6_rate_map</code>) that drops volumetric SYN floods before{' '}
-              <code className="text-slate-200 font-mono">sk_buff</code> allocation.
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Dual-stack exact-host maps (<code className="text-[var(--theme-text)] font-mono">blocklist_map</code> /{' '}
+              <code className="text-[var(--theme-text)] font-mono">blocklist6_map</code>) and{' '}
+              <code className="text-[var(--theme-text)] font-mono">BPF_MAP_TYPE_LPM_TRIE</code> prefix maps (<code className="text-[var(--theme-text)] font-mono">cidr4_blocklist_map</code>{' '}
+              / <code className="text-[var(--theme-text)] font-mono">cidr6_blocklist_map</code>) store monotonic{' '}
+              <code className="text-[var(--theme-text)] font-mono">bpf_ktime_get_ns()</code> expiration timestamps in-kernel,
+              paired with a per-source 1-second sliding-window Ring-0 TCP SYN-flood rate limiter (<code className="text-[var(--theme-text)] font-mono">syn_rate_map</code>{' '}
+              / <code className="text-[var(--theme-text)] font-mono">syn6_rate_map</code>) that drops volumetric SYN floods before{' '}
+              <code className="text-[var(--theme-text)] font-mono">sk_buff</code> allocation.
             </p>
           </div>
         </div>
 
         <div
           id="ebpf-verifier-engineering"
-          className="p-4 rounded-xl bg-slate-900/90 border border-sky-500/30 space-y-2 text-xs"
+          className="p-4 rounded-xl bg-[var(--theme-card)]/90 border border-sky-500/30 space-y-2 text-xs"
         >
           <div className="font-bold text-sky-300">
             Ring-0 eBPF Verifier Engineering &amp; Multi-Architecture Hardening
           </div>
-          <p className="text-slate-300 leading-relaxed">
+          <p className="text-[var(--theme-text)] leading-relaxed">
             Informed by Tekromancy&apos;s research on{' '}
             <a
               href="https://tekromancy.com/blog/ebpf-verifier-engineering-llvm-barriers-lsm-xdp-tc-production-footguns/"
@@ -609,9 +609,9 @@ axonwallctl netflow report --range 7d --group interface --format markdown`}
             </a>
             , all Axonwall eBPF programs enforce strict load-time proof stability and multi-arch ABI safety:
           </p>
-          <ul className="space-y-1 text-slate-400 list-disc pl-4">
+          <ul className="space-y-1 text-[var(--theme-text-muted)] list-disc pl-4">
             <li>
-              <strong className="text-slate-200">
+              <strong className="text-[var(--theme-text)]">
                 <code className="font-mono">-mcpu=v3</code>, <code className="font-mono">barrier_var()</code> &amp;
                 64-bit LSM Returns:
               </strong>{' '}
@@ -621,14 +621,14 @@ axonwallctl netflow report --range 7d --group interface --format markdown`}
               zero-extension or LLVM register-identity splitting.
             </li>
             <li>
-              <strong className="text-slate-200">Dual-Stack Fragment Gating:</strong> XDP and TC parsers gate L4 port
+              <strong className="text-[var(--theme-text)]">Dual-Stack Fragment Gating:</strong> XDP and TC parsers gate L4 port
               and TCP-flag inspection on initial fragments (<code className="font-mono">0x1FFF</code> for IPv4;{' '}
               <code className="font-mono">0xFFF8</code> for RFC 8200 IPv6 <code className="font-mono">NH=44</code> and{' '}
               <code className="font-mono">(hdrlen + 2) * 4</code> for <code className="font-mono">NEXTHDR_AUTH</code>) so
               trailing fragments count L3 bytes without spoofing ports.
             </li>
             <li>
-              <strong className="text-slate-200">
+              <strong className="text-[var(--theme-text)]">
                 Split <code className="font-mono">amd64,arm64</code> <code className="font-mono">bpf2go</code> &amp;{' '}
                 <code className="font-mono">objsMu</code> Teardown:
               </strong>{' '}
@@ -662,68 +662,68 @@ axonwallctl ebpf render-k3s ebpf-sensor k3s-net-safe networking-safe`}
       </section>
 
       {/* Live eBPF Visualizations & Kernel BPF Inventory */}
-      <section id="ebpf-visualizations" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Activity className="w-6 h-6 text-emerald-400" /> 5. Live eBPF Visualizations &amp; Kernel BPF Inventory
+      <section id="ebpf-visualizations" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Activity className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 5. Live eBPF Visualizations &amp; Kernel BPF Inventory
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          <code className="text-emerald-400 font-mono">GET /v1/ebpf/overview</code> (and its Web Console proxy{' '}
-          <code className="text-slate-200 font-mono">GET /api/v1/ebpf/overview</code>) exposes{' '}
-          <code className="text-emerald-300 font-mono">CollectKernelBpfInventory()</code> (<code className="font-mono text-slate-200">bpfInventory</code>) alongside live Ring-0 XDP counters, BPF-LSM blocks, cross-duty storage/hypervisor telemetry, and Blackbox threat sketches—powering six live visualizers across{' '}
-          <code className="text-emerald-400 font-mono">/reporting/ebpf</code>, <code className="text-emerald-400 font-mono">/reporting/flows</code>, and{' '}
-          <code className="text-emerald-400 font-mono">/security/threat-harvester</code>:
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          <code className="text-[var(--theme-accent-hover)] font-mono">GET /v1/ebpf/overview</code> (and its Web Console proxy{' '}
+          <code className="text-[var(--theme-text)] font-mono">GET /api/v1/ebpf/overview</code>) exposes{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">CollectKernelBpfInventory()</code> (<code className="font-mono text-[var(--theme-text)]">bpfInventory</code>) alongside live Ring-0 XDP counters, BPF-LSM blocks, cross-duty storage/hypervisor telemetry, and Blackbox threat sketches—powering six live visualizers across{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">/reporting/ebpf</code>, <code className="text-[var(--theme-accent-hover)] font-mono">/reporting/flows</code>, and{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">/security/threat-harvester</code>:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-            <span className="font-bold text-emerald-400">EbpfDataplaneCharts</span>
-            <p className="text-slate-400 leading-relaxed">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
+            <span className="font-bold text-[var(--theme-accent-hover)]">EbpfDataplaneCharts</span>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Six live charts: <em>Real-Time XDP Ring-0 Verdict Rate</em>, <em>Per-CPU XDP Core Load</em>, <em>Protocol, Dual-Stack &amp; VLAN Mix</em>, <em>Top Destination Services by XDP Bytes</em>, <em>XDP Blocklist Impact by Source / CIDR</em>, and <em>Per-Source TCP SYN Rate Meter</em>.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-sky-400">EbpfFlowTopologyMap</span>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Interactive live XDP flow topology graph linking ingress NICs/VLANs, active IPv4/IPv6 tuples, blocked peers, and downstream destinations.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-purple-400">EbpfKernelInventoryPanel</span>
-            <p className="text-slate-400 leading-relaxed">
-              Live kernel enumeration of loaded BPF programs (ID, type, JIT &amp; translated bytes, verified instructions, BTF status, cumulative <code className="font-mono text-slate-200">runCount</code>/<code className="font-mono text-slate-200">runTimeNs</code>) and BPF maps (key/value/max entries, memlock bytes, frozen flag).
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Live kernel enumeration of loaded BPF programs (ID, type, JIT &amp; translated bytes, verified instructions, BTF status, cumulative <code className="font-mono text-[var(--theme-text)]">runCount</code>/<code className="font-mono text-[var(--theme-text)]">runTimeNs</code>) and BPF maps (key/value/max entries, memlock bytes, frozen flag).
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-amber-400">EbpfCrossDutyVisualizer</span>
-            <p className="text-slate-400 leading-relaxed">
-              Correlates OpenZFS SPL kstat ARC/L2ARC/ZIL throughput, KVM <code className="font-mono text-slate-200">vnet</code>/<code className="font-mono text-slate-200">tap</code> NIC queues, and K3s pod eBPF token metrics in a unified view.
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Correlates OpenZFS SPL kstat ARC/L2ARC/ZIL throughput, KVM <code className="font-mono text-[var(--theme-text)]">vnet</code>/<code className="font-mono text-[var(--theme-text)]">tap</code> NIC queues, and K3s pod eBPF token metrics in a unified view.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-cyan-400">EbpfSecurityVisualizer &amp; ThreatSketchWaveform</span>
-            <p className="text-slate-400 leading-relaxed">
-              Visualizes 5-hook CO-RE BPF-LSM enforcement events, Linux 6.9+ <code className="font-mono text-slate-200">BPF_TOKEN</code> mounts, and signed packet-size / microsecond inter-arrival-time waveforms for Blackbox Threat-LLM episodes.
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Visualizes 5-hook CO-RE BPF-LSM enforcement events, Linux 6.9+ <code className="font-mono text-[var(--theme-text)]">BPF_TOKEN</code> mounts, and signed packet-size / microsecond inter-arrival-time waveforms for Blackbox Threat-LLM episodes.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-            <span className="font-bold text-emerald-300">FlowsLiveVisualStrip</span>
-            <p className="text-slate-400 leading-relaxed">
-              Heads-up protocol, direction, verdict, and burst Sparkline strip embedded above the live packet &amp; flow table at <code className="font-mono text-slate-200">/reporting/flows</code>.
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
+            <span className="font-bold text-[var(--theme-accent-hover)]">FlowsLiveVisualStrip</span>
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              Heads-up protocol, direction, verdict, and burst Sparkline strip embedded above the live packet &amp; flow table at <code className="font-mono text-[var(--theme-text)]">/reporting/flows</code>.
             </p>
           </div>
         </div>
       </section>
 
       {/* Kernel Packet Tap */}
-      <section id="kernel-tap" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Cpu className="w-6 h-6 text-emerald-400" /> 6. Kernel Packet Stream Architecture (NFLOG &amp; XDP)
+      <section id="kernel-tap" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Cpu className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 6. Kernel Packet Stream Architecture (NFLOG &amp; XDP)
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Traditional BSD firewalls require administrators to start a packet capture, wait for an incident to occur,
-          download an unwieldy <code className="text-slate-200 font-mono">.pcap</code> file, and open Wireshark on a
+          download an unwieldy <code className="text-[var(--theme-text)] font-mono">.pcap</code> file, and open Wireshark on a
           workstation. Axonwall taps directly into the Linux netfilter subsystem via{' '}
-          <code className="text-emerald-400 font-mono">NFLOG</code> and <code className="text-white font-mono">eBPF</code>:
+          <code className="text-[var(--theme-accent-hover)] font-mono">NFLOG</code> and <code className="text-[var(--theme-text)] font-mono">eBPF</code>:
         </p>
 
         <CodeBlock
@@ -755,31 +755,31 @@ axonwallctl ebpf render-k3s ebpf-sensor k3s-net-safe networking-safe`}
       </section>
 
       {/* Protocol Dissectors */}
-      <section id="dissectors" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Binary className="w-6 h-6 text-emerald-400" /> 7. Deep Protocol Dissector
+      <section id="dissectors" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Binary className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 7. Deep Protocol Dissector
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           The embedded Go daemon dissector analyzes raw Ethernet frames at wire-speed and parses packet headers without
           writing files to disk:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-            <span className="font-bold text-emerald-400">Layer 2 (Ethernet)</span>
-            <p className="text-slate-400">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
+            <span className="font-bold text-[var(--theme-accent-hover)]">Layer 2 (Ethernet)</span>
+            <p className="text-[var(--theme-text-muted)]">
               Source &amp; Destination MAC addresses, VLAN tags (802.1Q), and EtherType decoding.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-sky-400">Layer 3 (IP / IPv6)</span>
-            <p className="text-slate-400">
+            <p className="text-[var(--theme-text-muted)]">
               Source/Destination IPs, TTL/Hop Limit, Type of Service (TOS), and packet length.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <span className="font-bold text-purple-400">Layer 4 (TCP / UDP / ICMP)</span>
-            <p className="text-slate-400">
+            <p className="text-[var(--theme-text-muted)]">
               Ports, sequence numbers, TCP flags (SYN, ACK, FIN, RST, PSH), and ICMP type/code.
             </p>
           </div>
@@ -787,11 +787,11 @@ axonwallctl ebpf render-k3s ebpf-sensor k3s-net-safe networking-safe`}
       </section>
 
       {/* SSE Streaming Endpoint */}
-      <section id="sse-streaming" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Radio className="w-6 h-6 text-emerald-400" /> 8. Server-Sent Events (SSE) API
+      <section id="sse-streaming" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Radio className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 8. Server-Sent Events (SSE) API
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Clients stream live packet telemetry over HTTP/2 using Server-Sent Events. The stream supports server-side
           filtering by interface, protocol, IP address, and port:
         </p>
@@ -804,7 +804,7 @@ curl -N "https://192.168.1.1:2966/api/v1/events/packets?iface=eth0&proto=tcp"`}
         />
 
         <div className="space-y-2">
-          <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Example Event Payload (JSON)</h4>
+          <h4 className="text-xs font-semibold text-[var(--theme-text-muted)] uppercase tracking-wider">Example Event Payload (JSON)</h4>
           <CodeBlock
             title="SSE Packet Event"
             language="json"
@@ -838,49 +838,49 @@ curl -N "https://192.168.1.1:2966/api/v1/events/packets?iface=eth0&proto=tcp"`}
       </section>
 
       {/* VictoriaMetrics */}
-      <section id="victoriametrics" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Activity className="w-6 h-6 text-emerald-400" /> 9. VictoriaMetrics, ClickHouse &amp; Insight Flow Analytics
+      <section id="victoriametrics" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Activity className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 9. VictoriaMetrics, ClickHouse &amp; Insight Flow Analytics
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           In addition to real-time eBPF and NFLOG streaming, historical time-series metrics are stored in an embedded,
-          resource-efficient <code className="text-slate-200">VictoriaMetrics</code> engine and optional{' '}
-          <code className="text-slate-200">ClickHouse</code> columnar store. This replaces legacy RRDtool graphs with
+          resource-efficient <code className="text-[var(--theme-text)]">VictoriaMetrics</code> engine and optional{' '}
+          <code className="text-[var(--theme-text)]">ClickHouse</code> columnar store. This replaces legacy RRDtool graphs with
           high-speed drill-down analytics for bandwidth usage, top talkers, K3s pod flows, and application protocols.
         </p>
 
         <Callout type="tip" title="Web Console Dashboards">
           Explore live eBPF and flow observability in your console under{' '}
-          <code className="text-emerald-300 font-mono">Reporting &gt; eBPF &amp; K3s Observability (/reporting/ebpf)</code>,{' '}
-          <code className="text-emerald-300 font-mono">Reporting &gt; Live Flow Monitor (/reporting/flows)</code>,{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">Reporting &gt; eBPF &amp; K3s Observability (/reporting/ebpf)</code>,{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">Reporting &gt; Live Flow Monitor (/reporting/flows)</code>,{' '}
           <code className="text-sky-300 font-mono">Reporting &gt; NetFlow Collector Studio (/reporting/netflow)</code>,{' '}
-          <code className="text-emerald-300 font-mono">Reporting &gt; Observability &amp; Offload (/reporting/observability)</code>,{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">Reporting &gt; Observability &amp; Offload (/reporting/observability)</code>,{' '}
           <code className="text-purple-300 font-mono">Reporting &gt; Log Explorer (/reporting/logs)</code>, and{' '}
-          <code className="text-emerald-300 font-mono">Diagnostics &gt; Packet Tracer (/diagnostics/packet-tracer)</code>.
+          <code className="text-[var(--theme-accent-hover)] font-mono">Diagnostics &gt; Packet Tracer (/diagnostics/packet-tracer)</code>.
         </Callout>
       </section>
 
       {/* Edge-to-Central-Analytics Telemetry Offload */}
-      <section id="central-analytics" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Network className="w-6 h-6 text-emerald-400" /> 10. Edge-to-Central-Analytics Telemetry Offload &amp; K3s Analytics Stack
+      <section id="central-analytics" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <Network className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 10. Edge-to-Central-Analytics Telemetry Offload &amp; K3s Analytics Stack
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Keep latency-critical routing appliances lean by shipping NetFlow/IPFIX flows, Prometheus metrics, and structured
-          security/firewall logs over WireGuard or LAN to a central Axonwall <code className="font-mono text-emerald-400">k3s-storage</code>{' '}
+          security/firewall logs over WireGuard or LAN to a central Axonwall <code className="font-mono text-[var(--theme-accent-hover)]">k3s-storage</code>{' '}
           or Docker host running ClickHouse, VictoriaMetrics, VictoriaLogs, and <code className="font-mono text-sky-400">axonwalld --mode=collector</code>.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <div className="font-bold text-emerald-400 text-sm">Non-Blocking Shippers &amp; Bounded Disk Spool</div>
-            <ul className="space-y-1.5 text-slate-400 leading-relaxed">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <div className="font-bold text-[var(--theme-accent-hover)] text-sm">Non-Blocking Shippers &amp; Bounded Disk Spool</div>
+            <ul className="space-y-1.5 text-[var(--theme-text-muted)] leading-relaxed">
               <li>
-                • <strong className="text-slate-200">Prometheus Remote-Write:</strong> Snappy-compressed protobuf{' '}
+                • <strong className="text-[var(--theme-text)]">Prometheus Remote-Write:</strong> Snappy-compressed protobuf{' '}
                 <code className="font-mono">WriteRequest</code> push covering CPU/RAM, per-NIC stats, XDP verdicts, conntrack, SD-WAN RTT/jitter/loss, and ZFS kstats.
               </li>
               <li>
-                • <strong className="text-slate-200">VictoriaLogs NDJSON/gzip:</strong> Native{' '}
+                • <strong className="text-[var(--theme-text)]">VictoriaLogs NDJSON/gzip:</strong> Native{' '}
                 <code className="font-mono">NETLINK_NETFILTER</code> NFLOG listener with token-bucket rate-limit guard (default{' '}
                 <code className="font-mono">50/s</code>), <code className="font-mono">journald</code>, Suricata EVE, CrowdSec alerts, Kea DHCP leases, and strictly opt-in Unbound queries.
               </li>
@@ -891,21 +891,21 @@ curl -N "https://192.168.1.1:2966/api/v1/events/packets?iface=eth0&proto=tcp"`}
             </ul>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
             <div className="font-bold text-sky-400 text-sm">IPFIX PEN 62999, Scoped Tokens &amp; Remote Mitigation</div>
-            <ul className="space-y-1.5 text-slate-400 leading-relaxed">
+            <ul className="space-y-1.5 text-[var(--theme-text-muted)] leading-relaxed">
               <li>
-                • <strong className="text-slate-200">Multi-Node Flow Attribution:</strong> IPFIX Enterprise PEN{' '}
+                • <strong className="text-[var(--theme-text)]">Multi-Node Flow Attribution:</strong> IPFIX Enterprise PEN{' '}
                 <code className="font-mono">62999</code> Options Templates <code className="font-mono">258</code>/<code className="font-mono">259</code> tag every remote flow with{' '}
                 <code className="font-mono">node_id</code>/<code className="font-mono">node_name</code> and resolved interface names for ClickHouse <code className="font-mono">node:</code> FQL queries.
               </li>
               <li>
-                • <strong className="text-slate-200">Scoped Service Tokens (<code className="font-mono">axw_svc_*</code>):</strong> Scrypt-hashed tokens minted in{' '}
+                • <strong className="text-[var(--theme-text)]">Scoped Service Tokens (<code className="font-mono">axw_svc_*</code>):</strong> Scrypt-hashed tokens minted in{' '}
                 <code className="font-mono">/reporting/observability</code> authenticate edge-to-hub ingest, metadata sync, and opt-in XDP blocks with{' '}
                 <code className="font-mono">protectedCidrs</code>.
               </li>
               <li>
-                • <strong className="text-slate-200">Decoupled Collector Mode:</strong> Run central hubs with{' '}
+                • <strong className="text-[var(--theme-text)]">Decoupled Collector Mode:</strong> Run central hubs with{' '}
                 <code className="font-mono">netflow.mode: collector</code> or deploy <code className="font-mono">deploy/k8s/helm/axonwall-analytics</code> (<code className="font-mono">homelab</code> / <code className="font-mono">standard</code> / <code className="font-mono">enterprise</code>).
               </li>
             </ul>

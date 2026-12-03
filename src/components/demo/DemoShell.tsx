@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import dynamic from 'next/dynamic';
+import { Menu, X } from 'lucide-react';
 import { DemoSidebar } from './DemoSidebar';
 import { DemoHeader } from './DemoHeader';
 import {
@@ -19,13 +21,17 @@ import { ThreatDefenseView } from './views/ThreatDefenseView';
 import { InterfacesView } from './views/InterfacesView';
 import { RoutingView } from './views/RoutingView';
 import { VpnView } from './views/VpnView';
-import { FleetView } from './views/FleetView';
-import { DiagnosticsView } from './views/DiagnosticsView';
-import { TerminalView } from './views/TerminalView';
-import { SystemView } from './views/SystemView';
-import { AiCopilotView } from './views/AiCopilotView';
-import { ConvergedPlatformView } from './views/ConvergedPlatformView';
 import { RELEASE_TAG } from '@/lib/release';
+
+// Code-split the heavier, less-visited views so the initial demo bundle stays lean.
+const FleetView = dynamic(() => import('./views/FleetView').then((m) => m.FleetView));
+const DiagnosticsView = dynamic(() => import('./views/DiagnosticsView').then((m) => m.DiagnosticsView));
+const TerminalView = dynamic(() => import('./views/TerminalView').then((m) => m.TerminalView));
+const SystemView = dynamic(() => import('./views/SystemView').then((m) => m.SystemView));
+const AiCopilotView = dynamic(() => import('./views/AiCopilotView').then((m) => m.AiCopilotView));
+const ConvergedPlatformView = dynamic(() =>
+  import('./views/ConvergedPlatformView').then((m) => m.ConvergedPlatformView)
+);
 
 export function DemoShell() {
   const searchParams = useSearchParams();
@@ -40,10 +46,12 @@ export function DemoShell() {
   const [isConfirmPending, setIsConfirmPending] = useState(false);
   const [confirmCountdown, setConfirmCountdown] = useState(60);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Synchronize active view with URL without reload
   const handleSelectView = (view: DemoViewKey) => {
     setActiveView(view);
+    setSidebarOpen(false);
     const url = new URL(window.location.href);
     url.searchParams.set('view', view);
     window.history.pushState({}, '', url.toString());
@@ -108,48 +116,70 @@ export function DemoShell() {
     setTimeout(() => setToastMessage(null), 3500);
   };
 
-  // Commit-Confirm Countdown Interval
+  // Commit-Confirm Countdown Interval — the updater only decrements; the
+  // rollback itself runs in the effect below, never inside setState.
   useEffect(() => {
     if (!isConfirmPending) return;
     const interval = setInterval(() => {
-      setConfirmCountdown((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          handleRollbackChanges();
-          return 60;
-        }
-        return prev - 1;
-      });
+      setConfirmCountdown((prev) => (prev <= 0 ? 0 : prev - 1));
     }, 1000);
     return () => clearInterval(interval);
   }, [isConfirmPending]);
 
+  useEffect(() => {
+    if (isConfirmPending && confirmCountdown === 0) {
+      handleRollbackChanges();
+      setConfirmCountdown(60);
+    }
+  }, [isConfirmPending, confirmCountdown]);
+
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-slate-950 text-slate-100 font-sans select-none">
+    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[var(--theme-bg)] text-[var(--theme-text)] font-sans select-none">
       {/* Discreet Sandbox Banner */}
-      <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 border-b border-emerald-500/20 px-4 py-1.5 flex items-center justify-between text-[11px] text-slate-300">
+      <div className="bg-[var(--theme-card)] border-b border-[color-mix(in_srgb,var(--theme-accent)_20%,transparent)] px-4 py-1.5 flex items-center justify-between text-[11px] text-[var(--theme-text)]">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-semibold text-emerald-300">LIVE INTERACTIVE SANDBOX</span>
-          <span className="text-slate-500">•</span>
+          <button
+            type="button"
+            onClick={() => setSidebarOpen((open) => !open)}
+            aria-expanded={sidebarOpen}
+            aria-label={sidebarOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="lg:hidden p-1 rounded text-[var(--theme-text)] hover:text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
+          >
+            {sidebarOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+          <span className="w-2 h-2 rounded-full bg-[var(--theme-accent)] motion-safe:animate-pulse" />
+          <span className="font-semibold text-[var(--theme-accent)]">LIVE INTERACTIVE SANDBOX</span>
+          <span className="text-[var(--theme-text-muted)]">•</span>
           <span className="hidden sm:inline">Simulated Axonwall {RELEASE_TAG} Appliance</span>
-          <span className="text-slate-500 hidden sm:inline">•</span>
-          <span className="font-mono text-slate-400">Web Console Port 2966</span>
+          <span className="text-[var(--theme-text-muted)] hidden sm:inline">•</span>
+          <span className="font-mono text-[var(--theme-text-muted)]">Web Console Port 2966</span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-slate-400 hidden md:inline">All changes run locally in your browser memory</span>
+          <span className="text-[var(--theme-text-muted)] hidden md:inline">All changes run locally in your browser memory</span>
         </div>
       </div>
 
       {/* Main Console Container */}
       <div className="flex-1 flex overflow-hidden">
-        {/* Sidebar */}
-        <DemoSidebar
-          activeView={activeView}
-          onSelectView={handleSelectView}
-          stagedChangesCount={stagedCount}
-          rulesCount={rules.length}
-        />
+        {/* Sidebar — overlay drawer below lg, static column at lg+ */}
+        {sidebarOpen && (
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setSidebarOpen(false)}
+            className="fixed inset-0 z-30 bg-black/50 lg:hidden focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
+          />
+        )}
+        <div
+          className={`${sidebarOpen ? 'fixed inset-y-0 left-0 z-40 flex' : 'hidden'} lg:static lg:z-auto lg:flex`}
+        >
+          <DemoSidebar
+            activeView={activeView}
+            onSelectView={handleSelectView}
+            stagedChangesCount={stagedCount}
+            rulesCount={rules.length}
+          />
+        </div>
 
         {/* Content Area */}
         <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
@@ -165,7 +195,7 @@ export function DemoShell() {
           />
 
           {/* Main Active View */}
-          <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
+          <main id="main-content" className="flex-1 p-4 sm:p-6 overflow-y-auto">
             {activeView === 'lobby' && <LobbyView services={services} onSelectView={handleSelectView} />}
             {activeView === 'firewall' && (
               <FirewallView
@@ -195,8 +225,11 @@ export function DemoShell() {
 
       {/* Toast Feedback Notification */}
       {toastMessage && (
-        <div className="fixed bottom-4 right-4 z-50 bg-slate-900 border border-emerald-500/40 text-emerald-300 px-4 py-2.5 rounded-xl shadow-2xl text-xs flex items-center gap-2 animate-bounce">
-          <span className="w-2 h-2 rounded-full bg-emerald-400" />
+        <div
+          role="status"
+          className="fixed bottom-4 right-4 z-50 bg-[var(--theme-card)] border border-[color-mix(in_srgb,var(--theme-accent)_40%,transparent)] text-[var(--theme-accent)] px-4 py-2.5 rounded-xl shadow-2xl text-xs flex items-center gap-2 motion-safe:animate-bounce"
+        >
+          <span className="w-2 h-2 rounded-full bg-[var(--theme-accent)]" />
           <span>{toastMessage}</span>
         </div>
       )}

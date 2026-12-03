@@ -302,22 +302,24 @@ export function DocsSidebar({ onClose }: DocsSidebarProps) {
   }, [search]);
 
   return (
-    <aside className="w-full h-full flex flex-col bg-[#080c14] border-r border-slate-800/80">
+    <aside className="w-full h-full flex flex-col bg-[var(--theme-bg)] border-r border-[var(--theme-border)]/80">
       {/* Search Header */}
-      <div className="p-4 border-b border-slate-800/80">
+      <div className="p-4 border-b border-[var(--theme-border)]/80">
         <div className="relative">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--theme-text-muted)]" />
           <input
             type="text"
             placeholder="Search documentation..."
+            aria-label="Search documentation"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-8 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+            className="w-full pl-9 pr-8 py-2 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] text-xs text-[var(--theme-text)] placeholder-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)]/50 focus:ring-1 focus:ring-[var(--theme-ring)]/50"
           />
           {search && (
             <button
               onClick={() => setSearch('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--theme-text-muted)] hover:text-[var(--theme-text)]"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -326,16 +328,16 @@ export function DocsSidebar({ onClose }: DocsSidebarProps) {
       </div>
 
       {/* Nav Link Tree */}
-      <nav className="flex-1 overflow-y-auto p-4 space-y-6 text-xs">
+      <nav aria-label="Documentation" className="flex-1 overflow-y-auto p-4 space-y-6 text-xs">
         {filteredNavigation.map((cat) => {
           const Icon = cat.icon;
           return (
             <div key={cat.title} className="space-y-1.5">
-              <div className="flex items-center gap-2 px-2 py-1 text-slate-400 font-semibold tracking-wider uppercase text-[11px]">
-                <Icon className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="flex items-center gap-2 px-2 py-1 text-[var(--theme-text-muted)] font-semibold tracking-wider uppercase text-[11px]">
+                <Icon className="w-3.5 h-3.5 text-[var(--theme-accent-hover)]" />
                 <span>{cat.title}</span>
               </div>
-              <ul className="space-y-0.5 ml-2 border-l border-slate-800/60 pl-2">
+              <ul className="space-y-0.5 ml-2 border-l border-[var(--theme-border)]/60 pl-2">
                 {cat.items.map((item) => {
                   const isActive = pathname === item.href.split('#')[0];
                   return (
@@ -343,15 +345,16 @@ export function DocsSidebar({ onClose }: DocsSidebarProps) {
                       <Link
                         href={item.href}
                         onClick={onClose}
+                        aria-current={isActive ? 'page' : undefined}
                         className={`flex items-center justify-between px-2.5 py-1.5 rounded-md transition ${
                           isActive
-                            ? 'bg-emerald-500/10 text-emerald-400 font-semibold border-l-2 border-emerald-400 rounded-l-none'
-                            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
+                            ? 'bg-[var(--theme-accent)]/10 text-[var(--theme-accent-hover)] font-semibold border-l-2 border-[var(--theme-accent)] rounded-l-none'
+                            : 'text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-card)]/60'
                         }`}
                       >
                         <span className="truncate">{item.title}</span>
                         {item.badge && (
-                          <span className="text-[9px] px-1 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono">
+                          <span className="text-[10px] px-1 py-0.5 rounded bg-[var(--theme-accent)]/20 text-[var(--theme-accent-hover)] font-mono">
                             {item.badge}
                           </span>
                         )}
@@ -366,9 +369,9 @@ export function DocsSidebar({ onClose }: DocsSidebarProps) {
       </nav>
 
       {/* Footer Status */}
-      <div className="p-3 border-t border-slate-800/80 text-[11px] text-slate-500 flex items-center justify-between">
+      <div className="p-3 border-t border-[var(--theme-border)]/80 text-[11px] text-[var(--theme-text-muted)] flex items-center justify-between">
         <span className="font-mono">Axonwall {RELEASE_TAG}</span>
-        <span className="text-emerald-400 font-medium">26 Guides</span>
+        <span className="text-[var(--theme-accent-hover)] font-medium">26 Guides</span>
       </div>
     </aside>
   );

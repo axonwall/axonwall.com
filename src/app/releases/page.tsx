@@ -23,6 +23,7 @@ import {
   GITHUB_RELEASE_URL,
   RELEASE_CHANGELOG,
   RELEASE_DATE,
+  RELEASE_DATE_LONG,
   RELEASE_TAG,
   RELEASE_VERSION,
   releaseAssetUrl,
@@ -37,7 +38,6 @@ interface ReleaseArtifact {
   badge: string;
   badgeColor: string;
   icon: any;
-  sha256?: string;
   downloadUrl: string;
   sha256Url: string;
   sigUrl: string;
@@ -45,7 +45,6 @@ interface ReleaseArtifact {
   extraAsset?: {
     filename: string;
     size?: string;
-    sha256?: string;
     downloadUrl: string;
   };
 }
@@ -57,8 +56,9 @@ const RELEASE_ARTIFACTS: ReleaseArtifact[] = [
     subtitle:
       'Bootable UEFI/BIOS Live/Installer ISO for bare-metal x86_64 servers, routers, and mini-PCs — select Standard NGFW, Minimal Reduced Attack Surface, Immutable Vault S3, or Barebones K3s + Storage Edition at boot or in the TUI installer',
     filename: 'axonwall-debian13-amd64.iso',
+    size: '~1.9 GiB',
     badge: 'RECOMMENDED • NGFW + MINIMAL + VAULT + K3S',
-    badgeColor: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    badgeColor: 'bg-[color-mix(in_srgb,var(--theme-accent)_15%,transparent)] text-[var(--theme-accent)] border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)]',
     icon: HardDrive,
     downloadUrl: releaseAssetUrl('axonwall-debian13-amd64.iso'),
     sha256Url: releaseAssetUrl('axonwall-debian13-amd64.iso.sha256'),
@@ -119,7 +119,7 @@ const RELEASE_ARTIFACTS: ReleaseArtifact[] = [
       'Install Lean Core Axonwall on existing Debian 12/13 or Ubuntu 24.04 x86_64 hosts, or apply verified OTA ZBM, Btrfs + Snapper & A/B upgrades (companion axonwall-minimal, axonwall-vault & axonwall-k3s-storage .debs + axonwall-docs tarball also published)',
     filename: `axonwall_${RELEASE_VERSION}_amd64.deb`,
     badge: 'DEBIAN 12/13 • UBUNTU 24.04',
-    badgeColor: 'bg-slate-800 text-slate-300 border-slate-700',
+    badgeColor: 'bg-[var(--theme-card)] text-[var(--theme-text)] border-[var(--theme-border)]',
     icon: Server,
     downloadUrl: releaseAssetUrl(`axonwall_${RELEASE_VERSION}_amd64.deb`),
     sha256Url: releaseAssetUrl(`axonwall_${RELEASE_VERSION}_amd64.deb.sha256`),
@@ -141,34 +141,43 @@ const RELEASE_ARTIFACTS: ReleaseArtifact[] = [
 
 export default function ReleasesPage() {
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
+  const [copyFailedId, setCopyFailedId] = useState<string | null>(null);
 
-  const copyToClipboard = (text: string, id: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedHash(id);
-    setTimeout(() => setCopiedHash(null), 2000);
+  // Clipboard write is async: only report "Copied" once it resolves.
+  const copyToClipboard = async (text: string, id: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedHash(id);
+      setCopyFailedId(null);
+      setTimeout(() => setCopiedHash(null), 2000);
+    } catch {
+      setCopiedHash(null);
+      setCopyFailedId(id);
+      setTimeout(() => setCopyFailedId(null), 3000);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-[#080c14] text-slate-100 selection:bg-emerald-500 selection:text-black">
+    <div className="min-h-screen bg-[var(--theme-bg)] text-[var(--theme-text)] selection:bg-[var(--theme-selection-bg)] selection:text-[var(--theme-selection-text)]">
       <Navbar />
 
-      <main className="max-w-7xl mx-auto px-6 py-16 space-y-20">
+      <main id="main-content" className="max-w-7xl mx-auto px-6 py-16 space-y-20">
         {/* Hero Header */}
         <section className="text-center max-w-4xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Latest Official Release: {RELEASE_TAG} ({RELEASE_DATE}) • Signed with RSA-4096 &amp; SHA-256
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[color-mix(in_srgb,var(--theme-accent)_15%,var(--theme-bg))] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)] text-[var(--theme-accent)] text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[var(--theme-accent)] motion-safe:animate-pulse" />
+            Latest Official Release: {RELEASE_TAG} ({RELEASE_DATE_LONG}) • Signed with RSA-4096 &amp; SHA-256
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight">
+          <h1 className="text-4xl sm:text-6xl font-extrabold text-[var(--theme-text)] tracking-tight">
             Releases &amp; Installation Media
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+          <p className="text-sm sm:text-base text-[var(--theme-text-muted)] leading-relaxed">
             Every Axonwall release is built deterministically via GitHub Actions and published with 64-character SHA-256
             checksums and detached RSA-4096 SHA-256 cryptographic signatures (
-            <code className="text-slate-200 font-mono">.sha256.sig</code>) verified against{' '}
-            <code className="text-emerald-400 font-mono">/etc/axonwall/release-signing.pub</code>. Standard NGFW (Lean Core),
+            <code className="text-[var(--theme-text)] font-mono">.sha256.sig</code>) verified against{' '}
+            <code className="text-[var(--theme-accent)] font-mono">/etc/axonwall/release-signing.pub</code>. Standard NGFW (Lean Core),
             Minimal Reduced Attack Surface, Immutable Vault S3, and Barebones K3s + Storage editions all ship inside the unified bare-metal ISO.
           </p>
 
@@ -177,7 +186,7 @@ export default function ReleasesPage() {
               href={GITHUB_RELEASE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-2 shadow-lg shadow-emerald-950/60"
+              className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-text)] transition flex items-center gap-2 shadow-lg shadow-[color-mix(in_srgb,var(--theme-accent)_25%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
             >
               <ExternalLink className="w-4 h-4" /> View {RELEASE_TAG} on GitHub Releases
             </a>
@@ -185,13 +194,13 @@ export default function ReleasesPage() {
               href="https://github.com/axonwall/axonwall/releases/tag/rolling-latest"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--theme-card)] hover:bg-[var(--theme-card)] text-[var(--theme-text)] border border-[var(--theme-border)] transition flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
             >
               <RefreshCw className="w-3.5 h-3.5 text-sky-400" /> Rolling Latest Channel (rolling-latest)
             </a>
             <Link
               href="/docs/installer-raid-zfs"
-              className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--theme-card)] hover:bg-[var(--theme-card)] text-[var(--theme-accent)] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)] transition flex items-center gap-2"
             >
               ZFSBootMenu, Btrfs + Snapper &amp; RAID Guide <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -200,16 +209,16 @@ export default function ReleasesPage() {
 
         {/* Artifact Cards */}
         <section className="space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--theme-border)] pb-4">
             <div>
-              <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[var(--theme-accent)] uppercase tracking-wider">
                 Official {RELEASE_TAG} Build Matrix • {RELEASE_DATE}
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)] mt-1">
                 Download Verified Appliance Images
               </h2>
             </div>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-xs text-[var(--theme-text-muted)] font-mono">
               Architecture: x86_64 (amd64) • Debian 13 Trixie • Linux 6.12 LTS
             </span>
           </div>
@@ -221,42 +230,42 @@ export default function ReleasesPage() {
               return (
                 <div
                   key={item.id}
-                  className="p-6 sm:p-8 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition space-y-6"
+                  className="p-6 sm:p-8 rounded-2xl bg-[color-mix(in_srgb,var(--theme-card)_90%,transparent)] border border-[var(--theme-border)] hover:border-[var(--theme-border)] transition space-y-6"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                        <div className="w-9 h-9 rounded-xl bg-[color-mix(in_srgb,var(--theme-accent)_10%,transparent)] border border-[color-mix(in_srgb,var(--theme-accent)_20%,transparent)] flex items-center justify-center text-[var(--theme-accent)]">
                           <Icon className="w-5 h-5" />
                         </div>
-                        <h3 className="text-xl font-bold text-white">{item.title}</h3>
+                        <h3 className="text-xl font-bold text-[var(--theme-text)]">{item.title}</h3>
                         <span className={`text-[10px] font-mono px-2.5 py-0.5 rounded border ${item.badgeColor}`}>
                           {item.badge}
                         </span>
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-400">{item.subtitle}</p>
+                      <p className="text-xs sm:text-sm text-[var(--theme-text-muted)]">{item.subtitle}</p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 shrink-0">
                       <a
                         href={item.downloadUrl}
-                        className="px-5 py-3 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-2 shadow-lg shadow-emerald-950/50"
+                        className="px-5 py-3 rounded-xl text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-text)] transition flex items-center gap-2 shadow-lg shadow-[color-mix(in_srgb,var(--theme-accent)_25%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                       >
                         <Download className="w-4 h-4" />
                         <span>Download {item.filename}</span>
                         {item.size && (
-                          <span className="text-emerald-200 font-mono text-[11px]">({item.size})</span>
+                          <span className="text-[var(--theme-accent)] font-mono text-[11px]">({item.size})</span>
                         )}
                       </a>
                       <a
                         href={item.sha256Url}
-                        className="px-3 py-3 rounded-xl text-xs font-mono bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 transition"
+                        className="px-3 py-3 rounded-xl text-xs font-mono bg-[var(--theme-bg)] hover:bg-[var(--theme-card)] text-[var(--theme-text)] border border-[var(--theme-border)] transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                       >
                         .sha256
                       </a>
                       <a
                         href={item.sigUrl}
-                        className="px-3 py-3 rounded-xl text-xs font-mono bg-slate-950 hover:bg-slate-800 text-emerald-300 border border-emerald-500/30 transition"
+                        className="px-3 py-3 rounded-xl text-xs font-mono bg-[var(--theme-bg)] hover:bg-[var(--theme-card)] text-[var(--theme-accent)] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)] transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                       >
                         .sha256.sig
                       </a>
@@ -264,39 +273,39 @@ export default function ReleasesPage() {
                   </div>
 
                   {/* Highlights */}
-                  <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300 pt-2 border-t border-slate-800/80">
+                  <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[var(--theme-text)] pt-2 border-t border-[var(--theme-border)]">
                     {item.highlights.map((h, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[var(--theme-accent)] shrink-0 mt-0.5" />
                         <span>{h}</span>
                       </li>
                     ))}
                   </ul>
 
                   {/* Verification Bar */}
-                  <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div className="p-3.5 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-2 overflow-x-auto">
-                      <span className="text-slate-500 font-semibold uppercase text-[10px] shrink-0">Verify:</span>
-                      <code className="font-mono text-emerald-400 text-[11px]">
-                        {item.sha256 || `Download .sha256 & .sha256.sig from GitHub ${RELEASE_TAG} release assets`}
+                      <span className="text-[var(--theme-text-muted)] font-semibold uppercase text-[10px] shrink-0">Verify:</span>
+                      <code className="font-mono text-[var(--theme-accent)] text-[11px]">
+                        Download .sha256 &amp; .sha256.sig from GitHub {RELEASE_TAG} release assets
                       </code>
                     </div>
                     <button
-                      onClick={() =>
-                        copyToClipboard(
-                          item.sha256 ? `${item.sha256}  ${item.filename}` : verifyCmd,
-                          item.id
-                        )
-                      }
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 text-[11px] shrink-0 self-start sm:self-auto"
+                      onClick={() => copyToClipboard(verifyCmd, item.id)}
+                      aria-live="polite"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[var(--theme-card)] hover:bg-[var(--theme-card)] text-[var(--theme-text)] border border-[var(--theme-border)] text-[11px] shrink-0 self-start sm:self-auto focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                     >
                       {copiedHash === item.id ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" /> Copied
+                          <Check className="w-3.5 h-3.5 text-[var(--theme-accent)]" /> Copied
+                        </>
+                      ) : copyFailedId === item.id ? (
+                        <>
+                          <Copy className="w-3.5 h-3.5" /> Copy failed
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3.5 h-3.5" /> {item.sha256 ? 'Copy Hash' : 'Copy Verify Cmd'}
+                          <Copy className="w-3.5 h-3.5" /> Copy Verify Cmd
                         </>
                       )}
                     </button>
@@ -304,26 +313,24 @@ export default function ReleasesPage() {
 
                   {/* Extra companion asset for Edge UKI */}
                   {item.extraAsset && (
-                    <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div className="p-3.5 rounded-xl bg-[color-mix(in_srgb,var(--theme-bg)_60%,transparent)] border border-[var(--theme-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-sky-400 font-semibold text-[11px]">
                             Companion Standalone Initramfs:
                           </span>
-                          <code className="font-mono text-white text-[11px]">{item.extraAsset.filename}</code>
+                          <code className="font-mono text-[var(--theme-text)] text-[11px]">{item.extraAsset.filename}</code>
                           {item.extraAsset.size && (
-                            <span className="text-slate-500 font-mono text-[11px]">({item.extraAsset.size})</span>
+                            <span className="text-[var(--theme-text-muted)] font-mono text-[11px]">({item.extraAsset.size})</span>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-400 font-mono break-all">
-                          {item.extraAsset.sha256
-                            ? `SHA-256: ${item.extraAsset.sha256}`
-                            : `Signed .sha256 and .sha256.sig attached to ${RELEASE_TAG} GitHub Release`}
+                        <div className="text-[11px] text-[var(--theme-text-muted)] font-mono break-all">
+                          Signed .sha256 and .sha256.sig attached to {RELEASE_TAG} GitHub Release
                         </div>
                       </div>
                       <a
                         href={item.extraAsset.downloadUrl}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-500/30 text-xs font-semibold shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--theme-card)] hover:bg-[var(--theme-card)] text-sky-300 border border-sky-500/30 text-xs font-semibold shrink-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                       >
                         <Download className="w-3.5 h-3.5" /> Download Initramfs
                       </a>
@@ -337,16 +344,16 @@ export default function ReleasesPage() {
 
         {/* Cryptographic Verification & Quick Deploy */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-            <div className="flex items-center gap-2 text-white font-bold text-base">
-              <Lock className="w-5 h-5 text-emerald-400" />
+          <div className="p-6 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-4">
+            <div className="flex items-center gap-2 text-[var(--theme-text)] font-bold text-base">
+              <Lock className="w-5 h-5 text-[var(--theme-accent)]" />
               <span>1. Verify {RELEASE_TAG} SHA-256 &amp; RSA-4096 Signature</span>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
               Every {RELEASE_TAG} release artifact is signed with the Axonwall Release Signing Key. Verify both the SHA-256
               digest and the detached RSA-4096 signature before flashing or booting:
             </p>
-            <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-300 overflow-x-auto leading-relaxed">
+            <pre className="p-4 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] text-[11px] font-mono text-[var(--theme-text)] overflow-x-auto leading-relaxed">
 {`# Download ${RELEASE_TAG} ISO + checksum + detached signature
 curl -LO https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso
 curl -LO https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall-debian13-amd64.iso.sha256
@@ -363,16 +370,16 @@ openssl dgst -sha256 \\
             </pre>
           </div>
 
-          <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-            <div className="flex items-center gap-2 text-white font-bold text-base">
+          <div className="p-6 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-4">
+            <div className="flex items-center gap-2 text-[var(--theme-text)] font-bold text-base">
               <Terminal className="w-5 h-5 text-sky-400" />
               <span>2. Instant Boot: Edge UKI, Proxmox QCOW2, or Debian .deb</span>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
               Boot the Zero-Shell Edge UKI directly into RAM via QEMU/KVM, import the Cloud-Init QCOW2 appliance
-              image into Proxmox VE, or install standard / Minimal <code className="text-slate-200 font-mono">.deb</code> packages:
+              image into Proxmox VE, or install standard / Minimal <code className="text-[var(--theme-text)] font-mono">.deb</code> packages:
             </p>
-            <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-300 overflow-x-auto leading-relaxed">
+            <pre className="p-4 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] text-[11px] font-mono text-[var(--theme-text)] overflow-x-auto leading-relaxed">
 {`# Boot Zero-Shell Edge UKI directly in RAM (<1.2s)
 qemu-system-x86_64 -enable-kvm -m 512M -smp 2 \\
   -kernel axonwall-edge-sku-vm-virtio.efi \\
@@ -389,38 +396,38 @@ sudo apt install ./axonwall_${RELEASE_VERSION}_amd64.deb`}
 
         {/* Release Changelog */}
         <section className="space-y-8">
-          <div className="border-b border-slate-800 pb-4">
-            <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Release History</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">What&apos;s New in Axonwall</h2>
+          <div className="border-b border-[var(--theme-border)] pb-4">
+            <span className="text-xs font-semibold text-[var(--theme-accent)] uppercase tracking-wider">Release History</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)] mt-1">What&apos;s New in Axonwall</h2>
           </div>
 
           <div className="space-y-6">
             {RELEASE_CHANGELOG.map((rel, relIdx) => (
               <div
                 key={rel.version}
-                className={`p-6 rounded-2xl bg-slate-900/70 border space-y-4 ${
-                  relIdx === 0 ? 'border-emerald-500/40 shadow-lg shadow-emerald-950/20' : 'border-slate-800'
+                className={`p-6 rounded-2xl bg-[color-mix(in_srgb,var(--theme-card)_70%,transparent)] border space-y-4 ${
+                  relIdx === 0 ? 'border-[color-mix(in_srgb,var(--theme-accent)_40%,transparent)] shadow-lg shadow-[color-mix(in_srgb,var(--theme-accent)_25%,transparent)]' : 'border-[var(--theme-border)]'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <span className="text-lg font-extrabold text-white font-mono">{rel.tagName}</span>
+                    <span className="text-lg font-extrabold text-[var(--theme-text)] font-mono">{rel.tagName}</span>
                     <span
                       className={`text-[11px] font-mono px-2.5 py-0.5 rounded border ${
                         relIdx === 0
-                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-semibold'
-                          : 'bg-slate-800 text-slate-300 border-slate-700'
+                          ? 'bg-[color-mix(in_srgb,var(--theme-accent)_20%,transparent)] text-[var(--theme-accent)] border-[color-mix(in_srgb,var(--theme-accent)_40%,transparent)] font-semibold'
+                          : 'bg-[var(--theme-card)] text-[var(--theme-text)] border-[var(--theme-border)]'
                       }`}
                     >
                       {rel.badge}
                     </span>
                   </div>
-                  <span className="text-xs text-slate-500 font-mono">{rel.displayDate}</span>
+                  <span className="text-xs text-[var(--theme-text-muted)] font-mono">{rel.displayDate}</span>
                 </div>
-                <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
+                <ul className="space-y-2 text-xs text-[var(--theme-text)] leading-relaxed">
                   {rel.highlights.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
-                      <span className="text-emerald-400 font-bold">•</span>
+                      <span className="text-[var(--theme-accent)] font-bold">•</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -432,19 +439,19 @@ sudo apt install ./axonwall_${RELEASE_VERSION}_amd64.deb`}
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800 py-12 bg-slate-950 text-xs text-slate-500">
+      <footer className="border-t border-[var(--theme-border)] py-12 bg-[var(--theme-bg)] text-xs text-[var(--theme-text-muted)]">
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <Logo size="sm" variant="icon" />
-            <span className="font-bold text-white text-sm">Axonwall</span>
+            <span className="font-bold text-[var(--theme-text)] text-sm">Axonwall</span>
             <span>— Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM &amp; Autonomous AI SOC.</span>
           </div>
           <div className="flex flex-wrap items-center gap-6">
-            <Link href="/" className="hover:text-slate-300 transition">Home</Link>
-            <Link href="/docs" className="hover:text-slate-300 transition">Docs</Link>
-            <Link href="/architecture" className="hover:text-slate-300 transition">Architecture</Link>
-            <Link href="/demo/" className="hover:text-slate-300 transition">Live Demo</Link>
-            <a href="https://github.com/axonwall/axonwall/releases" className="hover:text-slate-300 transition">
+            <Link href="/" className="hover:text-[var(--theme-text)] transition">Home</Link>
+            <Link href="/docs" className="hover:text-[var(--theme-text)] transition">Docs</Link>
+            <Link href="/architecture" className="hover:text-[var(--theme-text)] transition">Architecture</Link>
+            <Link href="/demo/" className="hover:text-[var(--theme-text)] transition">Live Demo</Link>
+            <a href="https://github.com/axonwall/axonwall/releases" className="hover:text-[var(--theme-text)] transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]">
               GitHub Releases
             </a>
           </div>

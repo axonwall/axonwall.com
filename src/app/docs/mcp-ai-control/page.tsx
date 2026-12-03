@@ -23,19 +23,19 @@ export default function McpAiControlDocPage() {
   return (
     <div className="space-y-12">
       {/* Page Header */}
-      <div className="space-y-4 border-b border-slate-800 pb-8">
+      <div className="space-y-4 border-b border-[var(--theme-border)] pb-8">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/60 border border-purple-500/30 text-purple-300 text-xs font-semibold">
           <Sparkles className="w-3.5 h-3.5" /> Model Context Protocol (MCP) • Guardrailed Kernel SecOps
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--theme-text)] tracking-tight">
           MCP Security AI Server &amp; Guardrailed Tactical Response
         </h1>
-        <p className="text-base text-slate-400 leading-relaxed max-w-3xl">
-          Axonwall embeds an opt-in <strong className="text-white">Model Context Protocol (MCP)</strong> server (<code className="text-emerald-400 font-mono">mcp-ai-control</code>, <code className="font-mono text-slate-200">defaultEnabled: false</code>; also included in the <code className="font-mono text-purple-300">ai-observability</code> Starter Pack)—available
-          both over JSON-RPC 2.0 <code className="text-emerald-400 font-mono">axonwall-mcp</code> stdio and HTTPS/SSE at{' '}
-          <code className="text-emerald-400 font-mono">/api/v1/mcp</code>—so autonomous SOC agents, Antigravity, Claude
+        <p className="text-base text-[var(--theme-text-muted)] leading-relaxed max-w-3xl">
+          Axonwall embeds an opt-in <strong className="text-[var(--theme-text)]">Model Context Protocol (MCP)</strong> server (<code className="text-[var(--theme-accent-hover)] font-mono">mcp-ai-control</code>, <code className="font-mono text-[var(--theme-text)]">defaultEnabled: false</code>; also included in the <code className="font-mono text-purple-300">ai-observability</code> Starter Pack)—available
+          both over JSON-RPC 2.0 <code className="text-[var(--theme-accent-hover)] font-mono">axonwall-mcp</code> stdio and HTTPS/SSE at{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">/api/v1/mcp</code>—so autonomous SOC agents, Antigravity, Claude
           Code, and the{' '}
-          <Link href="/docs/eluvix-ai-router#harnesses" className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">
+          <Link href="/docs/eluvix-ai-router#harnesses" className="text-[var(--theme-accent-hover)] hover:text-[var(--theme-accent-hover)] underline underline-offset-4">
             Eluvix Harness Mesh
           </Link>{' '}
           can inspect live telemetry and execute surgical threat containment without ever risking management lockout,
@@ -45,55 +45,55 @@ export default function McpAiControlDocPage() {
 
       {/* 1. Disabled-by-Default Kill Switch & Cryptographic Auth */}
       <section id="kill-switch-auth" className="space-y-6">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <KeyRound className="w-6 h-6 text-emerald-400" /> 1. Disabled-by-Default Master Kill Switch &amp; Scoped Auth
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <KeyRound className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 1. Disabled-by-Default Master Kill Switch &amp; Scoped Auth
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Giving an AI model access to a perimeter firewall demands fail-closed governance. Both the TypeScript
-          controller (<code className="text-slate-200 font-mono">getMcpServerStatus()</code>) and the Go kernel daemon (
-          <code className="text-slate-200 font-mono">IsMcpSubsystemEnabled()</code>) ship{' '}
-          <strong className="text-white">disabled by default (<code className="font-mono">false</code>)</strong> in{' '}
-          <code className="text-slate-200 font-mono">/var/lib/axonwall/mcp-settings.json</code>, with an unconditional
+          controller (<code className="text-[var(--theme-text)] font-mono">getMcpServerStatus()</code>) and the Go kernel daemon (
+          <code className="text-[var(--theme-text)] font-mono">IsMcpSubsystemEnabled()</code>) ship{' '}
+          <strong className="text-[var(--theme-text)]">disabled by default (<code className="font-mono">false</code>)</strong> in{' '}
+          <code className="text-[var(--theme-text)] font-mono">/var/lib/axonwall/mcp-settings.json</code>, with an unconditional
           process-level kill switch via <code className="text-rose-400 font-mono">AXONWALL_DISABLE_MCP=1</code>.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <div className="font-bold text-emerald-400 text-sm flex items-center gap-2">
+          <div className="p-5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
+            <div className="font-bold text-[var(--theme-accent-hover)] text-sm flex items-center gap-2">
               <Lock className="w-4 h-4" /> SHA-256 Hashed Bearer Keys &amp; mTLS Pinning
             </div>
-            <p className="text-slate-400 leading-relaxed">
-              API keys follow the format <code className="text-slate-200 font-mono">axw_mcp_&lt;id&gt;_&lt;64hex&gt;</code>.
-              Plaintext secrets are shown once at mint time; only <code className="text-slate-200 font-mono">secretHashSha256</code>{' '}
-              is persisted in <code className="text-slate-200 font-mono">/var/lib/axonwall/mcp-keys.json</code>. Each
-              key enforces optional <code className="text-slate-200 font-mono">allowedSourceCidrs</code>, client TLS
-              certificate SHA-256 pinning (<code className="text-slate-200 font-mono">mtlsCertFingerprintSha256</code>),
-              and sliding-window <code className="text-slate-200 font-mono">rateLimitPerMinute</code> /{' '}
-              <code className="text-slate-200 font-mono">maxActiveLeases</code> quotas.
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
+              API keys follow the format <code className="text-[var(--theme-text)] font-mono">axw_mcp_&lt;id&gt;_&lt;64hex&gt;</code>.
+              Plaintext secrets are shown once at mint time; only <code className="text-[var(--theme-text)] font-mono">secretHashSha256</code>{' '}
+              is persisted in <code className="text-[var(--theme-text)] font-mono">/var/lib/axonwall/mcp-keys.json</code>. Each
+              key enforces optional <code className="text-[var(--theme-text)] font-mono">allowedSourceCidrs</code>, client TLS
+              certificate SHA-256 pinning (<code className="text-[var(--theme-text)] font-mono">mtlsCertFingerprintSha256</code>),
+              and sliding-window <code className="text-[var(--theme-text)] font-mono">rateLimitPerMinute</code> /{' '}
+              <code className="text-[var(--theme-text)] font-mono">maxActiveLeases</code> quotas.
             </p>
           </div>
 
-          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <div className="p-5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-2">
             <div className="font-bold text-sky-400 text-sm flex items-center gap-2">
               <Shield className="w-4 h-4" /> 16 Granular Capability Scopes (5 Duties)
             </div>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-300 font-mono text-[11px] pt-1">
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-emerald-400">mcp:telemetry:read</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-sky-400">mcp:pcap:capture</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-sky-300">mcp:ebpf:read</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-sky-300">mcp:ebpf:manage</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-purple-300">mcp:virt:read</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-purple-300">mcp:virt:manage</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-emerald-300">mcp:k3s:read</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-emerald-300">mcp:k3s:manage</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-amber-300">mcp:nas:read</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-amber-300">mcp:nas:manage</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-rose-400">mcp:traffic:blackhole</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-amber-400">mcp:traffic:shape</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-purple-400">mcp:traffic:redirect</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-emerald-300">mcp:fleet:broadcast</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-amber-300">mcp:firewall:write</li>
-              <li className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-rose-300">mcp:firewall:apply</li>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[var(--theme-text)] font-mono text-[11px] pt-1">
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-[var(--theme-accent-hover)]">mcp:telemetry:read</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-sky-400">mcp:pcap:capture</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-sky-300">mcp:ebpf:read</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-sky-300">mcp:ebpf:manage</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-purple-300">mcp:virt:read</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-purple-300">mcp:virt:manage</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-[var(--theme-accent-hover)]">mcp:k3s:read</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-[var(--theme-accent-hover)]">mcp:k3s:manage</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-amber-300">mcp:nas:read</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-amber-300">mcp:nas:manage</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-rose-400">mcp:traffic:blackhole</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-amber-400">mcp:traffic:shape</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-purple-400">mcp:traffic:redirect</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-[var(--theme-accent-hover)]">mcp:fleet:broadcast</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-amber-300">mcp:firewall:write</li>
+              <li className="px-2 py-1 rounded bg-[var(--theme-bg)] border border-[var(--theme-border)] text-rose-300">mcp:firewall:apply</li>
             </ul>
           </div>
         </div>
@@ -116,95 +116,95 @@ axonwallctl mcp disable`}
       </section>
 
       {/* 2. Dual-Layer Blast-Radius & Anti-Lockout Guardrails */}
-      <section id="blast-radius" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+      <section id="blast-radius" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
           <ShieldAlert className="w-6 h-6 text-rose-400" /> 2. Dual-Layer Blast-Radius &amp; Anti-Lockout Guardrails
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
           Even if an AI agent suffers a prompt injection or hallucination, Axonwall enforces{' '}
-          <strong className="text-white">three independent safety layers</strong>: in TypeScript (
-          <code className="text-slate-200 font-mono">packages/axonwall_lib/src/mcp/index.ts</code>), in the privileged Go
-          daemon (<code className="text-slate-200 font-mono">apps/axonwalld/engine/mcp_guard.go</code>), and inside the
-          kernel via accept-first <code className="text-emerald-400 font-mono">@mcp_protected_v4</code> and{' '}
-          <code className="text-emerald-400 font-mono">@mcp_protected_v6</code> nftables sets:
+          <strong className="text-[var(--theme-text)]">three independent safety layers</strong>: in TypeScript (
+          <code className="text-[var(--theme-text)] font-mono">packages/axonwall_lib/src/mcp/index.ts</code>), in the privileged Go
+          daemon (<code className="text-[var(--theme-text)] font-mono">apps/axonwalld/engine/mcp_guard.go</code>), and inside the
+          kernel via accept-first <code className="text-[var(--theme-accent-hover)] font-mono">@mcp_protected_v4</code> and{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">@mcp_protected_v6</code> nftables sets:
         </p>
 
-        <ul className="space-y-2.5 text-xs text-slate-300">
-          <li className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-            <strong className="text-white">1. Default-Route &amp; Prefix Blast-Radius Cap:</strong> Rejects{' '}
+        <ul className="space-y-2.5 text-xs text-[var(--theme-text)]">
+          <li className="p-3.5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)]">
+            <strong className="text-[var(--theme-text)]">1. Default-Route &amp; Prefix Blast-Radius Cap:</strong> Rejects{' '}
             <code className="text-rose-400 font-mono">0.0.0.0/0</code> and <code className="text-rose-400 font-mono">::/0</code>{' '}
             unconditionally, normalizes IPv4-mapped IPv6 bypasses (<code className="font-mono">::ffff:0:0/96</code>), and
-            enforces per-key minimum CIDR prefix lengths (default <code className="text-emerald-400 font-mono">/24</code>{' '}
-            IPv4 and <code className="text-emerald-400 font-mono">/64</code> IPv6).
+            enforces per-key minimum CIDR prefix lengths (default <code className="text-[var(--theme-accent-hover)] font-mono">/24</code>{' '}
+            IPv4 and <code className="text-[var(--theme-accent-hover)] font-mono">/64</code> IPv6).
           </li>
-          <li className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-            <strong className="text-white">2. Protocol, Loopback, Multicast &amp; VRRP Immunity:</strong> Hard-protects{' '}
+          <li className="p-3.5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)]">
+            <strong className="text-[var(--theme-text)]">2. Protocol, Loopback, Multicast &amp; VRRP Immunity:</strong> Hard-protects{' '}
             <code className="font-mono">127.0.0.0/8</code>, <code className="font-mono">169.254.0.0/16</code>,{' '}
             <code className="font-mono">224.0.0.0/4</code> (preserving VRRP <code className="font-mono">224.0.0.18</code>),{' '}
             <code className="font-mono">::1/128</code>, <code className="font-mono">fe80::/10</code>, and{' '}
             <code className="font-mono">ff00::/8</code>.
           </li>
-          <li className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-            <strong className="text-white">3. Live Posture &amp; Self-Lockout Protection:</strong> Dynamically merges
+          <li className="p-3.5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)]">
+            <strong className="text-[var(--theme-text)]">3. Live Posture &amp; Self-Lockout Protection:</strong> Dynamically merges
             live OS NIC addresses with <code className="font-mono">/etc/axonwall/state.json</code> and{' '}
             <code className="font-mono">/var/lib/axonwall/state.json</code> interface IPs, CARP/VRRP VIPs, upstream
-            gateways, HA peers, and the <strong className="text-slate-200">MCP caller&apos;s own active source IP</strong>.
+            gateways, HA peers, and the <strong className="text-[var(--theme-text)]">MCP caller&apos;s own active source IP</strong>.
           </li>
-          <li className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-            <strong className="text-white">4. RFC 1918 Toggle &amp; Management Port Shield:</strong> Blocks private East-West
+          <li className="p-3.5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)]">
+            <strong className="text-[var(--theme-text)]">4. RFC 1918 Toggle &amp; Management Port Shield:</strong> Blocks private East-West
             ranges (<code className="font-mono">10/8</code>, <code className="font-mono">172.16/12</code>,{' '}
             <code className="font-mono">192.168/16</code>, <code className="font-mono">100.64/10</code>,{' '}
             <code className="font-mono">fc00::/7</code>) unless <code className="font-mono">allowInternalRFC1918Targets=true</code>,
-            and forbids blocking, shaping, or redirecting anti-lockout ports <code className="text-emerald-400 font-mono">2966</code>,{' '}
-            <code className="text-emerald-400 font-mono">22</code>, and <code className="text-emerald-400 font-mono">9876</code>.
+            and forbids blocking, shaping, or redirecting anti-lockout ports <code className="text-[var(--theme-accent-hover)] font-mono">2966</code>,{' '}
+            <code className="text-[var(--theme-accent-hover)] font-mono">22</code>, and <code className="text-[var(--theme-accent-hover)] font-mono">9876</code>.
           </li>
         </ul>
       </section>
 
       {/* 3. Ephemeral TTL-Bound Tactical Leases & Kernel Janitor */}
-      <section id="tactical-leases" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+      <section id="tactical-leases" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
           <Activity className="w-6 h-6 text-amber-400" /> 3. Ephemeral TTL-Bound Tactical Leases &amp; Self-Healing Janitor
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          Tactical AI interventions never mutate <code className="text-slate-200 font-mono">/etc/axonwall/firewall.yaml</code>{' '}
-          or the primary <code className="text-slate-200 font-mono">table inet axonwall</code> ruleset. Instead,{' '}
-          <code className="text-emerald-400 font-mono">McpTrafficManager</code> (<code className="text-slate-200 font-mono">engine/mcp_traffic.go</code>)
-          compiles an isolated <code className="text-emerald-400 font-mono">table inet axonwall_mcp</code> ruleset,
-          pre-validates every transaction via dry-run <code className="text-slate-200 font-mono">nft -c -f -</code>, and
-          runs a <strong className="text-white">10-second background Go janitor</strong> that automatically reaps expired
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          Tactical AI interventions never mutate <code className="text-[var(--theme-text)] font-mono">/etc/axonwall/firewall.yaml</code>{' '}
+          or the primary <code className="text-[var(--theme-text)] font-mono">table inet axonwall</code> ruleset. Instead,{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">McpTrafficManager</code> (<code className="text-[var(--theme-text)] font-mono">engine/mcp_traffic.go</code>)
+          compiles an isolated <code className="text-[var(--theme-accent-hover)] font-mono">table inet axonwall_mcp</code> ruleset,
+          pre-validates every transaction via dry-run <code className="text-[var(--theme-text)] font-mono">nft -c -f -</code>, and
+          runs a <strong className="text-[var(--theme-text)]">10-second background Go janitor</strong> that automatically reaps expired
           leases (with dirty-state retry if a kernel reload transiently fails):
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <div className="font-bold text-rose-400 font-mono">mcp_blackhole_traffic</div>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Drops/rejects L3/L4 traffic in <code className="font-mono">inet axonwall_mcp</code> or installs a kernel{' '}
               <code className="font-mono">route_blackhole</code>, immediately severs established C2 sockets via{' '}
-              <code className="text-slate-200 font-mono">conntrack -D</code>, and optionally broadcasts the block across
+              <code className="text-[var(--theme-text)] font-mono">conntrack -D</code>, and optionally broadcasts the block across
               all connected satellite/Edge nodes.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <div className="font-bold text-amber-400 font-mono">mcp_shape_traffic</div>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Allocates a collision-free <code className="font-mono">ClassID</code> (<code className="font-mono">500–9000</code>)
               to throttle suspected exfiltration bandwidth via Linux <code className="font-mono">tc</code> HTB, inject
               tarpit delay/jitter/loss via <code className="font-mono">netem</code>, and stamp DSCP codepoints.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <div className="font-bold text-purple-400 font-mono">mcp_redirect_traffic</div>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Steers only a specific attacker&apos;s flows via <code className="font-mono">dnat_honeypot</code> or{' '}
               <code className="font-mono">policy_route</code> toward isolated traps explicitly listed in the key&apos;s{' '}
-              <code className="text-slate-200 font-mono">allowedRedirectTargets</code> allowlist.
+              <code className="text-[var(--theme-text)] font-mono">allowedRedirectTargets</code> allowlist.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-1.5">
             <div className="font-bold text-sky-400 font-mono">mcp_sinkhole_dns &amp; mcp_capture_packet_sample</div>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Writes TTL-bounded Unbound RPZ overrides (<code className="font-mono">/etc/unbound/unbound.conf.d/mcp-sinkhole.conf</code>)
               while protecting internal appliance domains, plus strictly bounded BPF captures (max{' '}
               <code className="font-mono">100</code> packets / <code className="font-mono">15s</code>).
@@ -214,64 +214,64 @@ axonwallctl mcp disable`}
       </section>
 
       {/* 4. Persistent Firewall Rule Proposals with Mandatory Commit-Confirm */}
-      <section id="persistent-rules" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-          <CheckCircle2 className="w-6 h-6 text-emerald-400" /> 4. Persistent Rule Proposals &amp; Mandatory Commit-Confirm
+      <section id="persistent-rules" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
+          <CheckCircle2 className="w-6 h-6 text-[var(--theme-accent-hover)]" /> 4. Persistent Rule Proposals &amp; Mandatory Commit-Confirm
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          When permanent policy hardening is warranted, <code className="text-emerald-400 font-mono">mcp_propose_firewall_rule</code>{' '}
-          acquires an exclusive state lockfile, validates the rule against <code className="text-slate-200 font-mono">FirewallRuleSchema</code>,
-          and stages block/reject rules cleanly ahead of pass rules. If <code className="text-slate-200 font-mono">applyImmediately: true</code>{' '}
-          is requested (requiring <code className="text-slate-200 font-mono">mcp:firewall:apply</code>),{' '}
-          <code className="text-slate-200 font-mono">axonwalld</code> arms a mandatory{' '}
-          <strong className="text-white">60–600 second Commit-Confirm watchdog</strong> (<code className="text-slate-200 font-mono">confirmTimeoutSeconds</code>,
-          default <code className="text-slate-200 font-mono">120s</code>) and returns a unique{' '}
-          <code className="text-emerald-400 font-mono">jobId</code>. Unless the agent (or a human operator) confirms
-          reachability via <code className="text-emerald-400 font-mono">mcp_confirm_apply</code> before the timer expires,
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          When permanent policy hardening is warranted, <code className="text-[var(--theme-accent-hover)] font-mono">mcp_propose_firewall_rule</code>{' '}
+          acquires an exclusive state lockfile, validates the rule against <code className="text-[var(--theme-text)] font-mono">FirewallRuleSchema</code>,
+          and stages block/reject rules cleanly ahead of pass rules. If <code className="text-[var(--theme-text)] font-mono">applyImmediately: true</code>{' '}
+          is requested (requiring <code className="text-[var(--theme-text)] font-mono">mcp:firewall:apply</code>),{' '}
+          <code className="text-[var(--theme-text)] font-mono">axonwalld</code> arms a mandatory{' '}
+          <strong className="text-[var(--theme-text)]">60–600 second Commit-Confirm watchdog</strong> (<code className="text-[var(--theme-text)] font-mono">confirmTimeoutSeconds</code>,
+          default <code className="text-[var(--theme-text)] font-mono">120s</code>) and returns a unique{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">jobId</code>. Unless the agent (or a human operator) confirms
+          reachability via <code className="text-[var(--theme-accent-hover)] font-mono">mcp_confirm_apply</code> before the timer expires,
           the daemon automatically rolls the kernel ruleset and YAML state back to last-known-good.
         </p>
       </section>
 
       {/* 5. Complete Resource & Tool Catalog + Hash-Chained Audit Trail */}
-      <section id="catalog-audit" className="space-y-6 pt-6 border-t border-slate-800/80">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+      <section id="catalog-audit" className="space-y-6 pt-6 border-t border-[var(--theme-border)]/80">
+        <h2 className="text-2xl font-bold text-[var(--theme-text)] flex items-center gap-2">
           <Database className="w-6 h-6 text-sky-400" /> 5. Complete Catalog (18 Resources &amp; 29 Tools) &amp; Audit Chain
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          Every mutating tool requires structured <code className="text-slate-200 font-mono">audit</code> provenance (
-          <code className="text-slate-200 font-mono">reason</code> &ge; 10 chars, optional{' '}
-          <code className="text-slate-200 font-mono">incidentId</code>, MITRE ATT&amp;CK{' '}
-          <code className="text-slate-200 font-mono">mitreTechniqueId</code> e.g. <code className="font-mono">T1071.001</code>,
-          and <code className="text-slate-200 font-mono">confidence</code>). Every allowed, denied, or failed call is
-          appended under lockfile serialization into <code className="text-emerald-400 font-mono">/var/lib/axonwall/mcp-audit.jsonl</code>{' '}
-          with SHA-256 <code className="text-slate-200 font-mono">prevHash</code> &rarr;{' '}
-          <code className="text-slate-200 font-mono">entryHash</code> chaining verified continuously by{' '}
-          <code className="text-slate-200 font-mono">verifyMcpAuditChain()</code>.
+        <p className="text-sm text-[var(--theme-text)] leading-relaxed">
+          Every mutating tool requires structured <code className="text-[var(--theme-text)] font-mono">audit</code> provenance (
+          <code className="text-[var(--theme-text)] font-mono">reason</code> &ge; 10 chars, optional{' '}
+          <code className="text-[var(--theme-text)] font-mono">incidentId</code>, MITRE ATT&amp;CK{' '}
+          <code className="text-[var(--theme-text)] font-mono">mitreTechniqueId</code> e.g. <code className="font-mono">T1071.001</code>,
+          and <code className="text-[var(--theme-text)] font-mono">confidence</code>). Every allowed, denied, or failed call is
+          appended under lockfile serialization into <code className="text-[var(--theme-accent-hover)] font-mono">/var/lib/axonwall/mcp-audit.jsonl</code>{' '}
+          with SHA-256 <code className="text-[var(--theme-text)] font-mono">prevHash</code> &rarr;{' '}
+          <code className="text-[var(--theme-text)] font-mono">entryHash</code> chaining verified continuously by{' '}
+          <code className="text-[var(--theme-text)] font-mono">verifyMcpAuditChain()</code>.
         </p>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-800">
+        <div tabIndex={0} role="region" aria-label="Scrollable table" className="overflow-x-auto rounded-xl border border-[var(--theme-border)]">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-900/90 border-b border-slate-800 text-slate-300">
-                <th className="py-3 px-4 font-bold">MCP Resource URI (18 Total)</th>
-                <th className="py-3 px-4 font-bold">Payload Summary &amp; Read Scope</th>
+              <tr className="bg-[var(--theme-card)]/90 border-b border-[var(--theme-border)] text-[var(--theme-text)]">
+                <th scope="col" className="py-3 px-4 font-bold">MCP Resource URI (18 Total)</th>
+                <th scope="col" className="py-3 px-4 font-bold">Payload Summary &amp; Read Scope</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-slate-300">
+            <tbody className="divide-y divide-[var(--theme-border)]/60 text-[var(--theme-text)]">
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-400">axonwall://system/overview</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">axonwall://system/overview</td>
                 <td className="py-2.5 px-4">Appliance status, protected posture IPs/ports, and calling key policy limits (<code className="font-mono">mcp:telemetry:read</code>).</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-400">axonwall://telemetry/interfaces</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">axonwall://telemetry/interfaces</td>
                 <td className="py-2.5 px-4">Live RX/TX bytes, packets, drops, and errors across firewall interfaces (<code className="font-mono">mcp:telemetry:read</code>).</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-400">axonwall://telemetry/alerts/suricata</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">axonwall://telemetry/alerts/suricata</td>
                 <td className="py-2.5 px-4">Recent Suricata IDS/IPS EVE JSON alerts and protocol anomalies (<code className="font-mono">mcp:telemetry:read</code>).</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-400">axonwall://telemetry/flows/top</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">axonwall://telemetry/flows/top</td>
                 <td className="py-2.5 px-4">Top active Linux kernel conntrack sessions ranked by byte volume (<code className="font-mono">mcp:telemetry:read</code>).</td>
               </tr>
               <tr>
@@ -307,11 +307,11 @@ axonwallctl mcp disable`}
                 <td className="py-2.5 px-4">Rendered canonical Libvirt Domain XML definitions for all configured KVM/QEMU virtual machines (<code className="font-mono">mcp:virt:read</code>).</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-300">axonwall://k3s/cluster</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">axonwall://k3s/cluster</td>
                 <td className="py-2.5 px-4">K3s control plane status, nodes, pods, Flannel/Cilium eBPF CNI state, UserNS readiness, and OpenEBS PVCs (<code className="font-mono">mcp:k3s:read</code>).</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-300">axonwall://k3s/etcd-snapshots</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">axonwall://k3s/etcd-snapshots</td>
                 <td className="py-2.5 px-4">Embedded K3s etcd disaster-recovery snapshots (local &amp; S3) with timestamps and sizes (<code className="font-mono">mcp:k3s:read</code>).</td>
               </tr>
               <tr>
@@ -323,39 +323,39 @@ axonwallctl mcp disable`}
                 <td className="py-2.5 px-4">Ring-0 rootkit posture, <code className="font-mono">io_uring</code> rings, trampoline audit, and BPF-LSM denial ring buffer (<code className="font-mono">mcp:ebpf:read</code>).</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-300">axonwall://observability/offload-status</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">axonwall://observability/offload-status</td>
                 <td className="py-2.5 px-4">Live Prometheus Remote-Write, VictoriaLogs NFLOG/journald shipper, and RAM/zstd disk spool queue telemetry (<code className="font-mono">mcp:telemetry:read</code>).</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-300">axonwall://observability/nodes</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">axonwall://observability/nodes</td>
                 <td className="py-2.5 px-4">Multi-node central analytics directory listing reporting edge firewalls, IPFIX exporters, and Online/Stale heartbeats (<code className="font-mono">mcp:telemetry:read</code>).</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-800">
+        <div tabIndex={0} role="region" aria-label="Scrollable table" className="overflow-x-auto rounded-xl border border-[var(--theme-border)]">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-900/90 border-b border-slate-800 text-slate-300">
-                <th className="py-3 px-4 font-bold">MCP Tool Name (29 Total)</th>
-                <th className="py-3 px-4 font-bold">Required Scope</th>
-                <th className="py-3 px-4 font-bold">Operational Effect</th>
+              <tr className="bg-[var(--theme-card)]/90 border-b border-[var(--theme-border)] text-[var(--theme-text)]">
+                <th scope="col" className="py-3 px-4 font-bold">MCP Tool Name (29 Total)</th>
+                <th scope="col" className="py-3 px-4 font-bold">Required Scope</th>
+                <th scope="col" className="py-3 px-4 font-bold">Operational Effect</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-slate-300">
+            <tbody className="divide-y divide-[var(--theme-border)]/60 text-[var(--theme-text)]">
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-400">mcp_query_flows</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">mcp_query_flows</td>
                 <td className="py-2.5 px-4 font-mono">mcp:telemetry:read</td>
                 <td className="py-2.5 px-4">Filter live <code className="font-mono">/proc/net/nf_conntrack</code> sessions by IP, port, protocol, state, or minBytes.</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-400">mcp_query_threat_events</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">mcp_query_threat_events</td>
                 <td className="py-2.5 px-4 font-mono">mcp:telemetry:read</td>
                 <td className="py-2.5 px-4">Search Suricata EVE threat alerts and active SOAR/MCP blocklists.</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-400">mcp_inspect_host_context</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">mcp_inspect_host_context</td>
                 <td className="py-2.5 px-4 font-mono">mcp:telemetry:read</td>
                 <td className="py-2.5 px-4">360&deg; single-IP forensics: ARP MAC, DHCP hostname, flows, IDS alerts, and leases.</td>
               </tr>
@@ -385,7 +385,7 @@ axonwallctl mcp disable`}
                 <td className="py-2.5 px-4">TTL-bounded Unbound DNS local-zone C2/phishing domain sinkhole.</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-slate-200">mcp_revert_lease</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-text)]">mcp_revert_lease</td>
                 <td className="py-2.5 px-4 font-mono">matching lease scope</td>
                 <td className="py-2.5 px-4">Immediately remove a single tactical lease from kernel &amp; Unbound by <code className="font-mono">leaseId</code>.</td>
               </tr>
@@ -400,7 +400,7 @@ axonwallctl mcp disable`}
                 <td className="py-2.5 px-4">Stage persistent rule into DesiredState; optional Commit-Confirm apply returning <code className="font-mono">jobId</code>.</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-300">mcp_confirm_apply</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">mcp_confirm_apply</td>
                 <td className="py-2.5 px-4 font-mono">mcp:firewall:apply</td>
                 <td className="py-2.5 px-4">Confirm <code className="font-mono">jobId</code> within the 60–600s safety window to prevent auto-rollback.</td>
               </tr>
@@ -435,17 +435,17 @@ axonwallctl mcp disable`}
                 <td className="py-2.5 px-4">Declaratively bind or revoke safe <code className="font-mono">BPF_TOKEN</code> delegation on an unprivileged LXC container.</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-300">mcp_inspect_k3s_cluster</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">mcp_inspect_k3s_cluster</td>
                 <td className="py-2.5 px-4 font-mono">mcp:k3s:read</td>
                 <td className="py-2.5 px-4">Inspect K3s control plane, nodes, pods, Flannel/Cilium eBPF CNI state, UserNS readiness, and OpenEBS PVCs.</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-300">mcp_render_k3s_bpf_token_manifest</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">mcp_render_k3s_bpf_token_manifest</td>
                 <td className="py-2.5 px-4 font-mono">mcp:k3s:read / manage</td>
                 <td className="py-2.5 px-4">Render (and optionally mount) K3s <code className="font-mono">hostUsers: false</code> Pod/DaemonSet YAML with <code className="font-mono">LIBBPF_BPF_TOKEN_PATH</code>.</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-300">mcp_manage_k3s_cluster</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">mcp_manage_k3s_cluster</td>
                 <td className="py-2.5 px-4 font-mono">mcp:k3s:read / manage</td>
                 <td className="py-2.5 px-4">List, create (<code className="font-mono">etcd_snapshot_save</code>), or restore (<code className="font-mono">etcd_snapshot_restore</code>) embedded K3s etcd snapshots, or switch CNI mode (<code className="font-mono">flannel</code> vs <code className="font-mono">cilium-ebpf</code>) via Commit-Confirm.</td>
               </tr>
@@ -470,12 +470,12 @@ axonwallctl mcp disable`}
                 <td className="py-2.5 px-4">Dry-run parse or non-destructively stage configs from all 9 vendors (<code className="font-mono">pfSense</code>, <code className="font-mono">OPNsense</code>, <code className="font-mono">Proxmox VE</code>, <code className="font-mono">TrueNAS SCALE</code>, <code className="font-mono">Cisco ASA</code>, <code className="font-mono">VyOS</code>, <code className="font-mono">MikroTik</code>, <code className="font-mono">iptables</code>, <code className="font-mono">firewalld</code>) with cross-role RBAC checks &amp; Commit-Confirm.</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-300">mcp_query_metrics</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">mcp_query_metrics</td>
                 <td className="py-2.5 px-4 font-mono">mcp:telemetry:read</td>
                 <td className="py-2.5 px-4">Execute instant or range PromQL queries against VictoriaMetrics across local or offloaded edge nodes.</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-mono text-emerald-300">mcp_query_logs</td>
+                <td className="py-2.5 px-4 font-mono text-[var(--theme-accent-hover)]">mcp_query_logs</td>
                 <td className="py-2.5 px-4 font-mono">mcp:telemetry:read</td>
                 <td className="py-2.5 px-4">Query centralized VictoriaLogs streams via LogsQL with bounded result limits.</td>
               </tr>
@@ -519,9 +519,9 @@ axonwallctl mcp disable`}
         />
 
         <Callout type="tip" title="Manage Scoped Keys, Live Leases & Hash-Chained Audit Logs">
-          Mint scoped <code className="font-mono text-emerald-300">axw_mcp_*</code> keys, configure honeypot redirect
+          Mint scoped <code className="font-mono text-[var(--theme-accent-hover)]">axw_mcp_*</code> keys, configure honeypot redirect
           allowlists, inspect countdown timers on active leases, and verify the SHA-256 audit chain in the Web Console
-          at <code className="font-mono text-emerald-300">/system/mcp</code>.
+          at <code className="font-mono text-[var(--theme-accent-hover)]">/system/mcp</code>.
         </Callout>
       </section>
     </div>

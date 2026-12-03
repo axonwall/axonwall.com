@@ -241,12 +241,18 @@ const EXPLORE_ITEMS: DropdownItem[] = [
   },
 ];
 
+type MenuId = 'product' | 'docs' | 'explore';
+
 export function Navbar() {
-  const [openMenu, setOpenMenu] = useState<'product' | 'docs' | 'explore' | null>(null);
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
+  const triggerRefs = useRef<Partial<Record<MenuId, HTMLButtonElement | null>>>({});
+  const panelRefs = useRef<Partial<Record<MenuId, HTMLDivElement | null>>>({});
+  const openMenuRef = useRef<MenuId | null>(null);
+  openMenuRef.current = openMenu;
 
-  // Close dropdown on outside click or Escape key
+  // Close dropdown on outside click or Escape key (Escape returns focus to the trigger)
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
@@ -255,8 +261,12 @@ export function Navbar() {
     }
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
+        const wasOpen = openMenuRef.current;
         setOpenMenu(null);
         setMobileMenuOpen(false);
+        if (wasOpen) {
+          triggerRefs.current[wasOpen]?.focus();
+        }
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
@@ -267,21 +277,53 @@ export function Navbar() {
     };
   }, []);
 
-  const toggleDropdown = (menu: 'product' | 'docs' | 'explore') => {
+  const toggleDropdown = (menu: MenuId) => {
     setOpenMenu((prev) => (prev === menu ? null : menu));
   };
 
+  // Arrow-key navigation between the links inside an open dropdown panel.
+  const handlePanelKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href]'));
+    if (items.length === 0) return;
+    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowDown') {
+      nextIndex = currentIndex + 1 >= items.length ? 0 : currentIndex + 1;
+    } else if (event.key === 'ArrowUp') {
+      nextIndex = currentIndex - 1 < 0 ? items.length - 1 : currentIndex - 1;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = items.length - 1;
+    }
+    if (nextIndex === null) return;
+    event.preventDefault();
+    items[nextIndex].focus();
+  };
+
+  // ArrowDown on a trigger opens its menu and moves focus to the first item.
+  const handleTriggerKeyDown = (menu: MenuId) => (event: React.KeyboardEvent) => {
+    if (event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    if (openMenu !== menu) {
+      setOpenMenu(menu);
+    }
+    requestAnimationFrame(() => {
+      panelRefs.current[menu]?.querySelector<HTMLElement>('a[href]')?.focus();
+    });
+  };
+
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-[#080c14]/85 border-b border-slate-800/80">
+    <header className="sticky top-0 z-50 bg-[var(--theme-bg)]/95 border-b border-[var(--theme-border)]/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between" ref={navRef}>
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 group">
           <Logo variant="badge" size="sm" showSubtext={false} />
           <div className="flex items-baseline gap-1.5">
-            <span className="font-bold text-lg text-white tracking-tight group-hover:text-emerald-400 transition-colors">
+            <span className="font-bold text-lg text-[var(--theme-text)] tracking-tight group-hover:text-[var(--theme-accent-hover)] transition-colors">
               Axonwall
             </span>
-            <span className="text-[10px] text-emerald-400 font-mono uppercase px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 font-semibold">
+            <span className="hidden sm:inline text-[10px] text-[var(--theme-accent-hover)] font-mono uppercase px-1.5 py-0.5 rounded bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20 font-semibold">
               Linux + nftables
             </span>
           </div>
@@ -292,23 +334,40 @@ export function Navbar() {
           {/* Dropdown 1: Product / Platform */}
           <div className="relative">
             <button
+              id="nav-trigger-product"
+              ref={(el) => {
+                triggerRefs.current.product = el;
+              }}
               onClick={() => toggleDropdown('product')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              onKeyDown={handleTriggerKeyDown('product')}
+              aria-expanded={openMenu === 'product'}
+              aria-haspopup="true"
+              aria-controls="nav-menu-product"
+              className={`flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium transition-colors ${
                 openMenu === 'product'
-                  ? 'text-emerald-400 bg-slate-800/60'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-850/60'
+                  ? 'text-[var(--theme-accent-hover)] bg-[var(--theme-border)]/60'
+                  : 'text-[var(--theme-text)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)]/60'
               }`}
             >
               <span>Platform</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  openMenu === 'product' ? 'rotate-180 text-emerald-400' : 'text-slate-500'
+                  openMenu === 'product' ? 'rotate-180 text-[var(--theme-accent-hover)]' : 'text-[var(--theme-text-muted)]'
                 }`}
               />
             </button>
 
             {openMenu === 'product' && (
-              <div className="absolute left-0 mt-2 w-96 max-h-[80vh] overflow-y-auto p-2 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl space-y-1 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+              <div
+                id="nav-menu-product"
+                ref={(el) => {
+                  panelRefs.current.product = el;
+                }}
+                role="menu"
+                aria-labelledby="nav-trigger-product"
+                onKeyDown={handlePanelKeyDown}
+                className="absolute left-0 mt-2 w-96 max-h-[80vh] overflow-y-auto p-2 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] shadow-2xl space-y-1 z-50 duration-150"
+              >
                 {PRODUCT_ITEMS.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -316,23 +375,24 @@ export function Navbar() {
                       key={item.title}
                       href={item.href}
                       onClick={() => setOpenMenu(null)}
-                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-800/70 transition-colors group"
+                      role="menuitem"
+                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[var(--theme-border)]/70 transition-colors group"
                     >
-                      <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-colors mt-0.5 shrink-0">
+                      <div className="p-2 rounded-lg bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20 text-[var(--theme-accent-hover)] group-hover:bg-[var(--theme-accent)] group-hover:text-[var(--theme-bg)] transition-colors mt-0.5 shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-xs font-semibold text-white group-hover:text-emerald-300 transition-colors">
+                          <span className="text-xs font-semibold text-[var(--theme-text)] group-hover:text-[var(--theme-accent-hover)] transition-colors">
                             {item.title}
                           </span>
                           {item.badge && (
-                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">
                               {item.badge}
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-400 leading-snug mt-0.5">
+                        <div className="text-[11px] text-[var(--theme-text-muted)] leading-snug mt-0.5">
                           {item.desc}
                         </div>
                       </div>
@@ -346,23 +406,40 @@ export function Navbar() {
           {/* Dropdown 2: Documentation */}
           <div className="relative">
             <button
+              id="nav-trigger-docs"
+              ref={(el) => {
+                triggerRefs.current.docs = el;
+              }}
               onClick={() => toggleDropdown('docs')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              onKeyDown={handleTriggerKeyDown('docs')}
+              aria-expanded={openMenu === 'docs'}
+              aria-haspopup="true"
+              aria-controls="nav-menu-docs"
+              className={`flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium transition-colors ${
                 openMenu === 'docs'
-                  ? 'text-emerald-400 bg-slate-800/60'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-850/60'
+                  ? 'text-[var(--theme-accent-hover)] bg-[var(--theme-border)]/60'
+                  : 'text-[var(--theme-text)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)]/60'
               }`}
             >
               <span>Documentation</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  openMenu === 'docs' ? 'rotate-180 text-emerald-400' : 'text-slate-500'
+                  openMenu === 'docs' ? 'rotate-180 text-[var(--theme-accent-hover)]' : 'text-[var(--theme-text-muted)]'
                 }`}
               />
             </button>
 
             {openMenu === 'docs' && (
-              <div className="absolute left-0 mt-2 w-96 max-h-[80vh] overflow-y-auto p-2 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl space-y-1 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+              <div
+                id="nav-menu-docs"
+                ref={(el) => {
+                  panelRefs.current.docs = el;
+                }}
+                role="menu"
+                aria-labelledby="nav-trigger-docs"
+                onKeyDown={handlePanelKeyDown}
+                className="absolute left-0 mt-2 w-96 max-h-[80vh] overflow-y-auto p-2 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] shadow-2xl space-y-1 z-50 duration-150"
+              >
                 {DOCS_ITEMS.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -370,14 +447,15 @@ export function Navbar() {
                       key={item.title}
                       href={item.href}
                       onClick={() => setOpenMenu(null)}
-                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-800/70 transition-colors group"
+                      role="menuitem"
+                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[var(--theme-border)]/70 transition-colors group"
                     >
-                      <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-colors mt-0.5 shrink-0">
+                      <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 group-hover:bg-cyan-500 group-hover:text-[var(--theme-bg)] transition-colors mt-0.5 shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-xs font-semibold text-white group-hover:text-cyan-300 transition-colors">
+                          <span className="text-xs font-semibold text-[var(--theme-text)] group-hover:text-cyan-300 transition-colors">
                             {item.title}
                           </span>
                           {item.badge && (
@@ -386,7 +464,7 @@ export function Navbar() {
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-400 leading-snug mt-0.5">
+                        <div className="text-[11px] text-[var(--theme-text-muted)] leading-snug mt-0.5">
                           {item.desc}
                         </div>
                       </div>
@@ -400,23 +478,40 @@ export function Navbar() {
           {/* Dropdown 3: Explore & Demo */}
           <div className="relative">
             <button
+              id="nav-trigger-explore"
+              ref={(el) => {
+                triggerRefs.current.explore = el;
+              }}
               onClick={() => toggleDropdown('explore')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              onKeyDown={handleTriggerKeyDown('explore')}
+              aria-expanded={openMenu === 'explore'}
+              aria-haspopup="true"
+              aria-controls="nav-menu-explore"
+              className={`flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium transition-colors ${
                 openMenu === 'explore'
-                  ? 'text-emerald-400 bg-slate-800/60'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-850/60'
+                  ? 'text-[var(--theme-accent-hover)] bg-[var(--theme-border)]/60'
+                  : 'text-[var(--theme-text)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)]/60'
               }`}
             >
               <span>Explore</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  openMenu === 'explore' ? 'rotate-180 text-emerald-400' : 'text-slate-500'
+                  openMenu === 'explore' ? 'rotate-180 text-[var(--theme-accent-hover)]' : 'text-[var(--theme-text-muted)]'
                 }`}
               />
             </button>
 
             {openMenu === 'explore' && (
-              <div className="absolute left-0 mt-2 w-80 p-2 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl space-y-1 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+              <div
+                id="nav-menu-explore"
+                ref={(el) => {
+                  panelRefs.current.explore = el;
+                }}
+                role="menu"
+                aria-labelledby="nav-trigger-explore"
+                onKeyDown={handlePanelKeyDown}
+                className="absolute left-0 mt-2 w-80 p-2 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] shadow-2xl space-y-1 z-50 duration-150"
+              >
                 {EXPLORE_ITEMS.map((item) => {
                   const Icon = item.icon;
                   const isExternal = item.external;
@@ -427,24 +522,25 @@ export function Navbar() {
                       key={item.title}
                       href={item.href}
                       onClick={() => setOpenMenu(null)}
+                      role="menuitem"
                       {...(extraProps as any)}
-                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-800/70 transition-colors group"
+                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[var(--theme-border)]/70 transition-colors group"
                     >
-                      <div className="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 group-hover:bg-indigo-500 group-hover:text-slate-950 transition-colors mt-0.5 shrink-0">
+                      <div className="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 group-hover:bg-indigo-500 group-hover:text-[var(--theme-bg)] transition-colors mt-0.5 shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-xs font-semibold text-white group-hover:text-indigo-300 transition-colors">
+                          <span className="text-xs font-semibold text-[var(--theme-text)] group-hover:text-indigo-300 transition-colors">
                             {item.title}
                           </span>
                           {item.badge && (
-                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--theme-accent)]/20 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">
                               {item.badge}
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-400 leading-snug mt-0.5">
+                        <div className="text-[11px] text-[var(--theme-text-muted)] leading-snug mt-0.5">
                           {item.desc}
                         </div>
                       </div>
@@ -458,11 +554,11 @@ export function Navbar() {
           {/* Direct link: Releases */}
           <Link
             href="/releases"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-850/60 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--theme-text)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)]/60 transition-colors"
           >
-            <Download className="w-3.5 h-3.5 text-emerald-400" />
+            <Download className="w-3.5 h-3.5 text-[var(--theme-accent-hover)]" />
             <span>Releases</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">
               {RELEASE_TAG}
             </span>
           </Link>
@@ -475,7 +571,7 @@ export function Navbar() {
           {/* Order Button at the end */}
           <Link
             href="/#appliances"
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-lg shadow-emerald-950/60 flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-bg)] transition shadow-lg shadow-black/60 flex items-center gap-1.5"
           >
             <Server className="w-3.5 h-3.5" />
             <span>Order</span>
@@ -484,8 +580,10 @@ export function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="md:hidden p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)] transition-colors"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -494,9 +592,9 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-xl px-4 py-4 max-h-[82vh] overflow-y-auto space-y-4 animate-in fade-in duration-150">
+        <div id="mobile-nav-drawer" className="md:hidden border-t border-[var(--theme-border)] bg-[var(--theme-card)]/95 backdrop-blur-xl px-4 py-4 max-h-[82vh] overflow-y-auto space-y-4 duration-150">
           <div className="space-y-1">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block px-2">
+            <span className="text-[11px] font-semibold text-[var(--theme-text-muted)] uppercase tracking-wider block px-2">
               Platform
             </span>
             {PRODUCT_ITEMS.map((item) => (
@@ -504,11 +602,11 @@ export function Navbar() {
                 key={item.title}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:bg-slate-800"
+                className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--theme-text)] hover:bg-[var(--theme-border)]"
               >
                 <span>{item.title}</span>
                 {item.badge && (
-                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">
                     {item.badge}
                   </span>
                 )}
@@ -516,8 +614,8 @@ export function Navbar() {
             ))}
           </div>
 
-          <div className="space-y-1 border-t border-slate-800/60 pt-3">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block px-2">
+          <div className="space-y-1 border-t border-[var(--theme-border)]/60 pt-3">
+            <span className="text-[11px] font-semibold text-[var(--theme-text-muted)] uppercase tracking-wider block px-2">
               Documentation
             </span>
             {DOCS_ITEMS.map((item) => (
@@ -525,7 +623,7 @@ export function Navbar() {
                 key={item.title}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:bg-slate-800"
+                className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--theme-text)] hover:bg-[var(--theme-border)]"
               >
                 <span>{item.title}</span>
                 {item.badge && (
@@ -537,8 +635,8 @@ export function Navbar() {
             ))}
           </div>
 
-          <div className="space-y-1 border-t border-slate-800/60 pt-3">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block px-2">
+          <div className="space-y-1 border-t border-[var(--theme-border)]/60 pt-3">
+            <span className="text-[11px] font-semibold text-[var(--theme-text-muted)] uppercase tracking-wider block px-2">
               Explore &amp; Demo
             </span>
             {EXPLORE_ITEMS.map((item) => {
@@ -550,11 +648,11 @@ export function Navbar() {
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   {...(extra as any)}
-                  className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:bg-slate-800"
+                  className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--theme-text)] hover:bg-[var(--theme-border)]"
                 >
                   <span>{item.title}</span>
                   {item.badge && (
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--theme-accent)]/15 text-[var(--theme-accent-hover)] border border-[var(--theme-accent)]/30">
                       {item.badge}
                     </span>
                   )}
@@ -563,11 +661,11 @@ export function Navbar() {
             })}
           </div>
 
-          <div className="pt-2 border-t border-slate-800">
+          <div className="pt-2 border-t border-[var(--theme-border)]">
             <Link
               href="/#appliances"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/60"
+              className="w-full py-2.5 rounded-xl text-xs font-semibold bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-bg)] flex items-center justify-center gap-2 shadow-lg shadow-black/60"
             >
               <Server className="w-4 h-4" />
               <span>Order Appliance</span>

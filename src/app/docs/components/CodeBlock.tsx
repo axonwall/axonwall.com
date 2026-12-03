@@ -24,32 +24,32 @@ export function CodeBlock({ title, language = 'bash', code }: CodeBlockProps) {
   };
 
   return (
-    <div className="my-5 rounded-xl border border-slate-800 bg-[#0d1322] overflow-hidden text-xs sm:text-sm font-mono shadow-xl">
-      <div className="flex items-center justify-between px-4 py-2 border-b border-slate-800/80 bg-slate-900/60 text-slate-400">
-        <div className="flex items-center gap-2">
+    <div className="my-5 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-card)] overflow-hidden text-xs sm:text-sm font-mono shadow-xl">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--theme-border)]/80 bg-[var(--theme-card)]/60 text-[var(--theme-text-muted)]">
+        <div className="flex items-center gap-2 min-w-0">
           <div className="flex gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-slate-700/60" />
-            <span className="w-2.5 h-2.5 rounded-full bg-slate-700/60" />
-            <span className="w-2.5 h-2.5 rounded-full bg-slate-700/60" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--theme-border)]/60" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--theme-border)]/60" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--theme-border)]/60" />
           </div>
-          {title && <span className="text-slate-300 font-medium text-xs ml-2">{title}</span>}
+          {title && <span className="min-w-0 truncate text-[var(--theme-text)] font-medium text-xs ml-2">{title}</span>}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           {language && (
-            <span className="text-[10px] uppercase font-semibold text-slate-500 tracking-wider">
+            <span className="text-[10px] uppercase font-semibold text-[var(--theme-text-muted)] tracking-wider">
               {language}
             </span>
           )}
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-2 py-1 rounded text-xs text-slate-400 hover:text-white hover:bg-slate-800/80 transition cursor-pointer"
+            className="flex items-center gap-1.5 px-2 py-1 rounded text-xs text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-border)]/80 transition cursor-pointer"
             title="Copy code"
             type="button"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="text-emerald-400 text-[11px]">Copied</span>
+                <Check className="w-3.5 h-3.5 text-[var(--theme-accent-hover)]" />
+                <span className="text-[var(--theme-accent-hover)] text-[11px]">Copied</span>
               </>
             ) : (
               <>
@@ -60,7 +60,7 @@ export function CodeBlock({ title, language = 'bash', code }: CodeBlockProps) {
           </button>
         </div>
       </div>
-      <div className="p-4 overflow-x-auto text-slate-200 leading-relaxed font-mono">
+      <div tabIndex={0} role="region" aria-label="Code block, scrollable" className="p-4 overflow-x-auto text-[var(--theme-text)] leading-relaxed font-mono">
         <pre>{code.trim()}</pre>
       </div>
     </div>
