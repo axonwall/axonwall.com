@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.16.6",
+    "date": "2026-12-03",
+    "tag": "Patch Release",
+    "highlights": [
+      "Signed kexec_file_load Fast Reboots: Added signed kexec_file_load fast reboot support across Edge UKI and full appliances, bypassing firmware POST/BIOS delays while preserving cryptographic boot integrity.",
+      "74-Finding Security Audit Remediation: Completed full-stack security hardening across axonwalld, axonwall-controller, axonwall-console, and the Web UI—enforcing IMDS opt-in and wss-only hub URLs, atomic canonical config writes, hardened login authentication, secret redaction, and strict TypeScript/Go build hygiene.",
+      "Directory, OpenLDAP & Vigilante Sync: Added slapd_bootstrap.go, vigil_sync.go, vigil-sync.js, and the vigil CLI for automated OpenLDAP directory synchronization, HA PKI integration, and LDAP-backed Vigilante authorization.",
+      "OPNsense Importer & Compiler Enhancements: Expanded the OPNsense XML importer (HAProxy, virtual IPs, aliases, firewall/NAT rules) with comprehensive unit tests, and enhanced nftables, HAProxy, Vigilante, and virtualization compilers."
+    ]
+  },
+  {
     "version": "0.16.5",
     "date": "2026-11-30",
     "tag": "Patch Release",
