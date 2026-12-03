@@ -253,18 +253,19 @@ rtt min/avg/max/mdev = 3.980/4.040/4.120/0.052 ms`;
     <div className="space-y-4 max-w-7xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <TerminalIcon className="w-6 h-6 text-emerald-400" />
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--theme-text)] flex items-center gap-2">
+            <TerminalIcon className="w-6 h-6 text-[var(--theme-accent)]" />
             <span>Interactive Web Shell & Sensor Console</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Direct authenticated CLI access to the underlying Debian 13 appliance and nftables engine.
+          <p className="text-xs sm:text-sm text-[var(--theme-text-muted)] mt-1">
+            Simulated shell — commands run against canned demo data, not a live appliance. No real
+            authenticated CLI access is granted here.
           </p>
         </div>
 
         <button
           onClick={() => setHistory([])}
-          className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs flex items-center gap-1.5 transition-colors border border-slate-700 self-start sm:self-auto"
+          className="px-3 py-1.5 rounded-lg bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] text-xs flex items-center gap-1.5 transition-colors border border-[var(--theme-border)] self-start sm:self-auto focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
         >
           <Trash2 className="w-3.5 h-3.5" />
           <span>Clear Buffer</span>
@@ -273,7 +274,7 @@ rtt min/avg/max/mdev = 3.980/4.040/4.120/0.052 ms`;
 
       {/* Suggestion Chips */}
       <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-        <span className="text-slate-500 font-sans text-[11px]">Quick Commands:</span>
+        <span className="text-[var(--theme-text-muted)] font-sans text-[11px]">Quick Commands:</span>
         {[
           'nft list ruleset',
           'axonwallctl status',
@@ -288,7 +289,7 @@ rtt min/avg/max/mdev = 3.980/4.040/4.120/0.052 ms`;
           <button
             key={c}
             onClick={() => executeCommand(c)}
-            className="px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-400 transition-colors"
+            className="px-2.5 py-1 rounded-md bg-[var(--theme-card)] hover:bg-[var(--theme-card)] border border-[var(--theme-border)] hover:border-[color-mix(in_srgb,var(--theme-accent)_40%,transparent)] text-[var(--theme-text)] hover:text-[var(--theme-accent)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
           >
             {c}
           </button>
@@ -296,44 +297,44 @@ rtt min/avg/max/mdev = 3.980/4.040/4.120/0.052 ms`;
       </div>
 
       {/* Terminal Window */}
-      <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-2xl font-mono text-xs">
+      <div className="bg-[var(--theme-bg)] border border-[var(--theme-border)] rounded-xl overflow-hidden shadow-2xl font-mono text-xs">
         {/* Terminal Header */}
-        <div className="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between">
+        <div className="bg-[var(--theme-card)] border-b border-[var(--theme-border)] px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-red-500/80" />
             <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-            <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
-            <span className="ml-2 text-slate-400 text-[11px]">admin@axonwall-core:~ (ttyS0 / web-pty)</span>
+            <div className="w-3 h-3 rounded-full bg-[color-mix(in_srgb,var(--theme-accent)_80%,transparent)]" />
+            <span className="ml-2 text-[var(--theme-text-muted)] text-[11px]">admin@axonwall-core:~ (ttyS0 / web-pty)</span>
           </div>
-          <span className="text-emerald-400 text-[10px]">CONNECTED • TLS 1.3</span>
+          <span className="text-[var(--theme-accent)] text-[10px]">SIMULATED • TLS 1.3</span>
         </div>
 
         {/* Terminal Output */}
         <div className="p-4 space-y-3 min-h-[380px] max-h-[500px] overflow-y-auto">
           {history.map((h, i) => (
             <div key={i} className="space-y-1">
-              <div className="flex items-center gap-2 text-slate-300">
-                <span className="text-emerald-400 font-bold">admin@axonwall-core:~$</span>
-                <span className="text-white">{h.command}</span>
+              <div className="flex items-center gap-2 text-[var(--theme-text)]">
+                <span className="text-[var(--theme-accent)] font-bold">admin@axonwall-core:~$</span>
+                <span className="text-[var(--theme-text)]">{h.command}</span>
               </div>
-              <pre className="text-slate-300 whitespace-pre-wrap leading-relaxed text-[11px] pl-4 border-l border-slate-800">
+              <pre className="text-[var(--theme-text)] whitespace-pre-wrap leading-relaxed text-[11px] pl-4 border-l border-[var(--theme-border)]">
                 {h.output}
               </pre>
             </div>
           ))}
 
           {/* Active Input Line */}
-          <form onSubmit={handleSubmit} className="flex items-center gap-2 text-slate-300 pt-1">
-            <span className="text-emerald-400 font-bold">admin@axonwall-core:~$</span>
+          <form onSubmit={handleSubmit} className="flex items-center gap-2 text-[var(--theme-text)] pt-1">
+            <span className="text-[var(--theme-accent)] font-bold">admin@axonwall-core:~$</span>
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type command ('help', 'nft list ruleset', 'axonwall status')..."
-              className="flex-1 bg-transparent text-white focus:outline-none placeholder:text-slate-600 font-mono text-xs"
-              autoFocus
+              aria-label="Terminal command input"
+              className="flex-1 bg-transparent text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)] placeholder:text-[var(--theme-text-muted)] font-mono text-xs"
             />
-            <button type="submit" className="text-slate-500 hover:text-slate-300">
+            <button type="submit" aria-label="Run command" className="text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]">
               <CornerDownLeft className="w-3.5 h-3.5" />
             </button>
           </form>

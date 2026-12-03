@@ -12,7 +12,7 @@ export default function DemoPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen w-screen items-center justify-center bg-slate-950 text-slate-400 font-mono text-xs">
+        <div className="flex h-screen w-screen items-center justify-center bg-[var(--theme-bg)] text-[var(--theme-text-muted)] font-mono text-xs">
           Loading Axonwall Sandbox...
         </div>
       }

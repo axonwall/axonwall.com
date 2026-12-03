@@ -72,29 +72,30 @@ export function DiagnosticsView() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-          <Layers className="w-6 h-6 text-emerald-400" />
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--theme-text)] flex items-center gap-2">
+          <Layers className="w-6 h-6 text-[var(--theme-accent)]" />
           <span>nftables Packet Tracer Simulation</span>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-400 mt-1">
+        <p className="text-xs sm:text-sm text-[var(--theme-text-muted)] mt-1">
           Trace hypothetical network packets through the kernel data plane to diagnose rule matching, NAT, and filtering.
         </p>
       </div>
 
       {/* Simulator Form */}
-      <form onSubmit={handleTrace} className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
-        <h3 className="font-semibold text-sm text-white flex items-center gap-2">
-          <Zap className="w-4 h-4 text-emerald-400" />
+      <form onSubmit={handleTrace} className="p-5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-4">
+        <h3 className="font-semibold text-sm text-[var(--theme-text)] flex items-center gap-2">
+          <Zap className="w-4 h-4 text-[var(--theme-accent)]" />
           <span>Configure Test Packet</span>
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
           <div>
-            <label className="block text-slate-400 font-medium mb-1">Ingress Interface</label>
+            <label htmlFor="diag-iface" className="block text-[var(--theme-text-muted)] font-medium mb-1">Ingress Interface</label>
             <select
+              id="diag-iface"
               value={iface}
               onChange={(e) => setIface(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-emerald-500 font-mono"
+              className="w-full bg-[var(--theme-bg)] border border-[var(--theme-border)] rounded-lg p-2 text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)] focus:border-[var(--theme-accent)] font-mono"
             >
               <option value="lan">lan (eth1 - 192.168.100.1)</option>
               <option value="wan">wan (eth0 - 198.51.100.22)</option>
@@ -105,11 +106,12 @@ export function DiagnosticsView() {
           </div>
 
           <div>
-            <label className="block text-slate-400 font-medium mb-1">Protocol</label>
+            <label htmlFor="diag-proto" className="block text-[var(--theme-text-muted)] font-medium mb-1">Protocol</label>
             <select
+              id="diag-proto"
               value={proto}
               onChange={(e) => setProto(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-emerald-500 font-mono uppercase"
+              className="w-full bg-[var(--theme-bg)] border border-[var(--theme-border)] rounded-lg p-2 text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)] focus:border-[var(--theme-accent)] font-mono uppercase"
             >
               <option value="tcp">TCP</option>
               <option value="udp">UDP</option>
@@ -118,40 +120,43 @@ export function DiagnosticsView() {
           </div>
 
           <div>
-            <label className="block text-slate-400 font-medium mb-1">Source IP</label>
+            <label htmlFor="diag-src" className="block text-[var(--theme-text-muted)] font-medium mb-1">Source IP</label>
             <input
+              id="diag-src"
               type="text"
               value={srcIp}
               onChange={(e) => setSrcIp(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-emerald-500 font-mono"
+              className="w-full bg-[var(--theme-bg)] border border-[var(--theme-border)] rounded-lg p-2 text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)] focus:border-[var(--theme-accent)] font-mono"
             />
           </div>
 
           <div>
-            <label className="block text-slate-400 font-medium mb-1">Destination IP</label>
+            <label htmlFor="diag-dst" className="block text-[var(--theme-text-muted)] font-medium mb-1">Destination IP</label>
             <input
+              id="diag-dst"
               type="text"
               value={dstIp}
               onChange={(e) => setDstIp(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-emerald-500 font-mono"
+              className="w-full bg-[var(--theme-bg)] border border-[var(--theme-border)] rounded-lg p-2 text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)] focus:border-[var(--theme-accent)] font-mono"
             />
           </div>
 
           <div>
-            <label className="block text-slate-400 font-medium mb-1">Destination Port</label>
+            <label htmlFor="diag-port" className="block text-[var(--theme-text-muted)] font-medium mb-1">Destination Port</label>
             <input
+              id="diag-port"
               type="text"
               value={dstPort}
               onChange={(e) => setDstPort(e.target.value)}
               placeholder="e.g. 2966"
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-emerald-500 font-mono font-bold text-emerald-400"
+              className="w-full bg-[var(--theme-bg)] border border-[var(--theme-border)] rounded-lg p-2 text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)] focus:border-[var(--theme-accent)] font-mono font-bold text-[var(--theme-accent)]"
             />
           </div>
         </div>
 
         <div className="flex items-center justify-between pt-2">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <span className="text-slate-500">Quick Tests:</span>
+          <div className="flex items-center gap-2 text-xs text-[var(--theme-text-muted)]">
+            <span className="text-[var(--theme-text-muted)]">Quick Tests:</span>
             <button
               type="button"
               onClick={() => {
@@ -160,7 +165,7 @@ export function DiagnosticsView() {
                 setDstIp('192.168.100.1');
                 setDstPort('2966');
               }}
-              className="underline hover:text-emerald-400"
+              className="underline hover:text-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
             >
               LAN to Admin Port 2966
             </button>
@@ -173,7 +178,7 @@ export function DiagnosticsView() {
                 setDstIp('198.51.100.22');
                 setDstPort('22');
               }}
-              className="underline hover:text-red-400"
+              className="underline hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
             >
               WAN SSH Probe
             </button>
@@ -186,7 +191,7 @@ export function DiagnosticsView() {
                 setDstIp('1.1.1.1');
                 setDstPort('443');
               }}
-              className="underline hover:text-cyan-400"
+              className="underline hover:text-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
             >
               Outbound Internet HTTPS
             </button>
@@ -195,7 +200,7 @@ export function DiagnosticsView() {
           <button
             type="submit"
             disabled={isTracing}
-            className="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center gap-2 shadow-sm transition-colors disabled:opacity-50"
+            className="px-5 py-2 rounded-lg bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-text)] font-semibold text-xs flex items-center gap-2 shadow-sm transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
           >
             <Play className="w-3.5 h-3.5" />
             <span>{isTracing ? 'Evaluating Pipeline...' : 'Simulate Packet Flow'}</span>
@@ -205,56 +210,56 @@ export function DiagnosticsView() {
 
       {/* Trace Evaluation Results */}
       {traceResult && (
-        <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="p-5 rounded-xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-4">
+          <div className="flex items-center justify-between border-b border-[var(--theme-border)] pb-3">
             <div className="flex items-center gap-3">
               <span
                 className={`px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider font-mono flex items-center gap-1.5 ${
                   traceResult.verdict === 'PASS'
-                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                    ? 'bg-[color-mix(in_srgb,var(--theme-accent)_20%,transparent)] text-[var(--theme-accent)] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)]'
                     : 'bg-red-500/20 text-red-400 border border-red-500/30'
                 }`}
               >
                 {traceResult.verdict === 'PASS' ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <CheckCircle2 className="w-4 h-4 text-[var(--theme-accent)]" />
                 ) : (
                   <XCircle className="w-4 h-4 text-red-400" />
                 )}
                 <span>VERDICT: {traceResult.verdict}</span>
               </span>
-              <span className="text-xs font-mono text-slate-300">
+              <span className="text-xs font-mono text-[var(--theme-text)]">
                 {srcIp} &rarr; {dstIp}:{dstPort} ({proto.toUpperCase()})
               </span>
             </div>
-            <span className="text-xs text-slate-400 font-mono truncate max-w-sm">
+            <span className="text-xs text-[var(--theme-text-muted)] font-mono truncate max-w-sm">
               Matched: {traceResult.matchedRule}
             </span>
           </div>
 
           {/* 4 Pipeline Stages */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-            <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Stage 1</span>
-              <span className="font-semibold text-white block">PREROUTING Hook</span>
-              <p className="text-slate-400 text-[11px] mt-1">{traceResult.stage1}</p>
+            <div className="p-3.5 rounded-lg bg-[var(--theme-bg)] border border-[var(--theme-border)] space-y-1">
+              <span className="text-[10px] font-bold text-[var(--theme-text-muted)] uppercase tracking-wider block">Stage 1</span>
+              <span className="font-semibold text-[var(--theme-text)] block">PREROUTING Hook</span>
+              <p className="text-[var(--theme-text-muted)] text-[11px] mt-1">{traceResult.stage1}</p>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Stage 2</span>
-              <span className="font-semibold text-white block">FIB Routing Decision</span>
-              <p className="text-slate-400 text-[11px] mt-1">{traceResult.stage2}</p>
+            <div className="p-3.5 rounded-lg bg-[var(--theme-bg)] border border-[var(--theme-border)] space-y-1">
+              <span className="text-[10px] font-bold text-[var(--theme-text-muted)] uppercase tracking-wider block">Stage 2</span>
+              <span className="font-semibold text-[var(--theme-text)] block">FIB Routing Decision</span>
+              <p className="text-[var(--theme-text-muted)] text-[11px] mt-1">{traceResult.stage2}</p>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Stage 3</span>
-              <span className="font-semibold text-white block">FILTER Ruleset</span>
-              <p className="text-slate-400 text-[11px] mt-1">{traceResult.stage3}</p>
+            <div className="p-3.5 rounded-lg bg-[var(--theme-bg)] border border-[var(--theme-border)] space-y-1">
+              <span className="text-[10px] font-bold text-[var(--theme-text-muted)] uppercase tracking-wider block">Stage 3</span>
+              <span className="font-semibold text-[var(--theme-text)] block">FILTER Ruleset</span>
+              <p className="text-[var(--theme-text-muted)] text-[11px] mt-1">{traceResult.stage3}</p>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Stage 4</span>
-              <span className="font-semibold text-white block">POSTROUTING / Egress</span>
-              <p className="text-slate-400 text-[11px] mt-1">{traceResult.stage4}</p>
+            <div className="p-3.5 rounded-lg bg-[var(--theme-bg)] border border-[var(--theme-border)] space-y-1">
+              <span className="text-[10px] font-bold text-[var(--theme-text-muted)] uppercase tracking-wider block">Stage 4</span>
+              <span className="font-semibold text-[var(--theme-text)] block">POSTROUTING / Egress</span>
+              <p className="text-[var(--theme-text-muted)] text-[11px] mt-1">{traceResult.stage4}</p>
             </div>
           </div>
         </div>

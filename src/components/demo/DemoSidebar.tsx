@@ -126,38 +126,40 @@ export function DemoSidebar({
   }, [search]);
 
   return (
-    <aside className="w-64 flex-shrink-0 bg-slate-900 border-r border-slate-800 flex flex-col h-full select-none">
+    <aside className="w-64 flex-shrink-0 bg-[var(--theme-card)] border-r border-[var(--theme-border)] flex flex-col h-full select-none">
       {/* Brand Header */}
-      <div className="p-4 border-b border-slate-800 flex items-center justify-between">
+      <div className="p-4 border-b border-[var(--theme-border)] flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <Logo className="w-8 h-8" />
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-sm tracking-tight text-white">Axonwall</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              <span className="font-bold text-sm tracking-tight text-[var(--theme-text)]">Axonwall</span>
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[color-mix(in_srgb,var(--theme-accent)_20%,transparent)] text-[var(--theme-accent)] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)]">
                 SANDBOX
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 font-mono">Port 2966 • Appliance</p>
+            <p className="text-[11px] text-[var(--theme-text-muted)] font-mono">Port 2966 • Appliance</p>
           </div>
         </div>
       </div>
 
       {/* Quick Search */}
-      <div className="p-3 border-b border-slate-800/60">
+      <div className="p-3 border-b border-[var(--theme-border)]">
         <div className="relative">
-          <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-500" />
+          <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-[var(--theme-text-muted)]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search console..."
-            className="w-full bg-slate-950/80 border border-slate-800 rounded-md pl-8 pr-7 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-emerald-500/50"
+            aria-label="Search console"
+            className="w-full bg-[color-mix(in_srgb,var(--theme-bg)_80%,transparent)] border border-[var(--theme-border)] rounded-md pl-8 pr-7 py-1.5 text-xs text-[var(--theme-text)] placeholder:text-[var(--theme-text-muted)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)] focus:border-[color-mix(in_srgb,var(--theme-accent)_50%,transparent)]"
           />
           {search && (
             <button
               onClick={() => setSearch('')}
-              className="absolute right-2 top-2 text-slate-500 hover:text-slate-300"
+              aria-label="Clear search"
+              className="absolute right-1 top-1 w-6 h-6 flex items-center justify-center text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -173,13 +175,14 @@ export function DemoSidebar({
             <div key={group.id} className="space-y-1">
               <button
                 onClick={() => toggleGroup(group.id)}
-                className="w-full flex items-center justify-between px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200"
+                aria-expanded={!isCollapsed}
+                className="w-full flex items-center justify-between px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
               >
                 <span>{group.name}</span>
                 {isCollapsed ? (
-                  <ChevronRight className="w-3 h-3 text-slate-500" />
+                  <ChevronRight className="w-3 h-3 text-[var(--theme-text-muted)]" />
                 ) : (
-                  <ChevronDown className="w-3 h-3 text-slate-500" />
+                  <ChevronDown className="w-3 h-3 text-[var(--theme-text-muted)]" />
                 )}
               </button>
 
@@ -192,26 +195,27 @@ export function DemoSidebar({
                       <button
                         key={item.id}
                         onClick={() => onSelectView(item.id)}
+                        aria-current={isActive ? 'page' : undefined}
                         className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg font-medium transition-all ${
                           isActive
-                            ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shadow-sm'
-                            : 'text-slate-300 hover:bg-slate-800/60 hover:text-white'
-                        }`}
+                            ? 'bg-[color-mix(in_srgb,var(--theme-accent)_15%,transparent)] text-[var(--theme-accent)] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)] shadow-sm'
+                            : 'text-[var(--theme-text)] hover:bg-[color-mix(in_srgb,var(--theme-text)_8%,transparent)] hover:text-[var(--theme-text)]'
+                        } focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]`}
                       >
                         <div className="flex items-center gap-2.5 truncate">
-                          <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-emerald-400' : 'text-slate-400'}`} />
+                          <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-[var(--theme-accent)]' : 'text-[var(--theme-text-muted)]'}`} />
                           <span className="truncate">{item.name}</span>
                         </div>
                         {item.id === 'firewall' && stagedChangesCount > 0 ? (
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse">
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 motion-safe:animate-pulse">
                             +{stagedChangesCount} staged
                           </span>
                         ) : item.badge ? (
                           <span
                             className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
                               isActive
-                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                                : 'bg-slate-800 text-slate-400 border border-slate-700/60'
+                                ? 'bg-[color-mix(in_srgb,var(--theme-accent)_20%,transparent)] text-[var(--theme-accent)] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)]'
+                                : 'bg-[var(--theme-card)] text-[var(--theme-text-muted)] border border-[var(--theme-border)]'
                             }`}
                           >
                             {item.id === 'firewall' ? String(rulesCount) : item.badge}
@@ -228,17 +232,17 @@ export function DemoSidebar({
       </div>
 
       {/* Footer Info */}
-      <div className="p-3 border-t border-slate-800 bg-slate-950/40 text-[11px] text-slate-400 space-y-1">
+      <div className="p-3 border-t border-[var(--theme-border)] bg-[color-mix(in_srgb,var(--theme-bg)_40%,transparent)] text-[11px] text-[var(--theme-text-muted)] space-y-1">
         <div className="flex items-center justify-between">
-          <span className="text-slate-500">Appliance Release:</span>
-          <span className="text-emerald-400 font-mono flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-[var(--theme-text-muted)]">Appliance Release:</span>
+          <span className="text-[var(--theme-accent)] font-mono flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)] motion-safe:animate-pulse" />
             {RELEASE_TAG} (6.12 LTS)
           </span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-slate-500">Dual-Root Slot:</span>
-          <span className="text-slate-300 font-mono">Slot A [axon_root_a]</span>
+          <span className="text-[var(--theme-text-muted)]">Dual-Root Slot:</span>
+          <span className="text-[var(--theme-text)] font-mono">Slot A [axon_root_a]</span>
         </div>
       </div>
     </aside>

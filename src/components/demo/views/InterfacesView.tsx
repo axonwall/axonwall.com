@@ -17,57 +17,58 @@ export function InterfacesView() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-          <Network className="w-6 h-6 text-emerald-400" />
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--theme-text)] flex items-center gap-2">
+          <Network className="w-6 h-6 text-[var(--theme-accent)]" />
           <span>Interfaces & Gateway Topologies</span>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-400 mt-1">
+        <p className="text-xs sm:text-sm text-[var(--theme-text-muted)] mt-1">
           Hardware NIC binding, 802.1Q VLAN trunking, and Multi-WAN failover routing groups.
         </p>
       </div>
 
       {/* Interface Assignments Table */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
-        <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-          <h3 className="font-semibold text-sm text-white flex items-center gap-2">
-            <Layers className="w-4 h-4 text-emerald-400" />
+      <div className="bg-[var(--theme-card)] border border-[var(--theme-border)] rounded-xl overflow-hidden">
+        <div className="p-4 border-b border-[var(--theme-border)] flex items-center justify-between">
+          <h3 className="font-semibold text-sm text-[var(--theme-text)] flex items-center gap-2">
+            <Layers className="w-4 h-4 text-[var(--theme-accent)]" />
             <span>Assigned Network Interfaces</span>
           </h3>
-          <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+          <span className="text-xs font-mono text-[var(--theme-accent)] bg-[color-mix(in_srgb,var(--theme-accent)_10%,transparent)] px-2.5 py-1 rounded-md border border-[color-mix(in_srgb,var(--theme-accent)_20%,transparent)]">
             {upCount} / {ASSIGNED_INTERFACES.length} Link Up
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Assigned network interfaces table">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-950/70 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
+            <caption className="sr-only">Assigned network interfaces</caption>
+            <thead className="bg-[color-mix(in_srgb,var(--theme-bg)_70%,transparent)] border-b border-[var(--theme-border)] text-[var(--theme-text-muted)] font-semibold uppercase tracking-wider text-[11px]">
               <tr>
-                <th className="p-3 pl-4">Logical Interface</th>
-                <th className="p-3">Physical Device</th>
-                <th className="p-3">IP Assignment</th>
-                <th className="p-3">MAC Address</th>
-                <th className="p-3">Link Speed</th>
-                <th className="p-3">MTU</th>
-                <th className="p-3 pr-4">Carrier</th>
+                <th scope="col" className="p-3 pl-4">Logical Interface</th>
+                <th scope="col" className="p-3">Physical Device</th>
+                <th scope="col" className="p-3">IP Assignment</th>
+                <th scope="col" className="p-3">MAC Address</th>
+                <th scope="col" className="p-3">Link Speed</th>
+                <th scope="col" className="p-3">MTU</th>
+                <th scope="col" className="p-3 pr-4">Carrier</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800 font-mono text-slate-200">
+            <tbody className="divide-y divide-[var(--theme-border)] font-mono text-[var(--theme-text)]">
               {ASSIGNED_INTERFACES.map((nic) => (
-                <tr key={nic.name} className="hover:bg-slate-800/40">
-                  <td className="p-3 pl-4 font-bold text-white font-sans flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <tr key={nic.name} className="hover:bg-[color-mix(in_srgb,var(--theme-text)_8%,transparent)]">
+                  <td className="p-3 pl-4 font-bold text-[var(--theme-text)] font-sans flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[var(--theme-accent)]" />
                     {nic.name}
                   </td>
                   <td className="p-3 text-cyan-400">{nic.dev}</td>
-                  <td className="p-3 font-semibold text-slate-200">
+                  <td className="p-3 font-semibold text-[var(--theme-text)]">
                     <div>{nic.ip}</div>
-                    <div className="text-[10px] text-slate-400 font-sans">{nic.role}</div>
+                    <div className="text-[10px] text-[var(--theme-text-muted)] font-sans">{nic.role}</div>
                   </td>
-                  <td className="p-3 text-slate-400">{nic.mac}</td>
-                  <td className="p-3 text-slate-300 font-sans">{nic.speed}</td>
-                  <td className="p-3 text-slate-400">{nic.mtu}</td>
+                  <td className="p-3 text-[var(--theme-text-muted)]">{nic.mac}</td>
+                  <td className="p-3 text-[var(--theme-text)] font-sans">{nic.speed}</td>
+                  <td className="p-3 text-[var(--theme-text-muted)]">{nic.mtu}</td>
                   <td className="p-3 pr-4">
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-sans font-bold border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded-full bg-[color-mix(in_srgb,var(--theme-accent)_15%,transparent)] text-[var(--theme-accent)] text-[10px] font-sans font-bold border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)]">
                       {nic.status}
                     </span>
                   </td>
@@ -79,60 +80,60 @@ export function InterfacesView() {
       </div>
 
       {/* Multi-WAN Gateway Failover Monitor */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+      <div className="bg-[var(--theme-card)] border border-[var(--theme-border)] rounded-xl p-5 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Compass className="w-5 h-5 text-emerald-400" />
-            <h3 className="font-semibold text-sm text-white">Multi-WAN Tier Failover Engine (dpinger)</h3>
+            <Compass className="w-5 h-5 text-[var(--theme-accent)]" />
+            <h3 className="font-semibold text-sm text-[var(--theme-text)]">Multi-WAN Tier Failover Engine (dpinger)</h3>
           </div>
-          <span className="text-xs font-mono text-slate-400">Policy Group: GATEWAY_FAILOVER_GROUP</span>
+          <span className="text-xs font-mono text-[var(--theme-text-muted)]">Policy Group: GATEWAY_FAILOVER_GROUP</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl bg-slate-950/80 border border-emerald-500/30 space-y-2">
+          <div className="p-4 rounded-xl bg-[color-mix(in_srgb,var(--theme-bg)_80%,transparent)] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)] space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-sm text-white">Tier 1: Primary Fiber WAN</span>
-              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold uppercase">
+              <span className="font-bold text-sm text-[var(--theme-text)]">Tier 1: Primary Fiber WAN</span>
+              <span className="px-2 py-0.5 rounded bg-[color-mix(in_srgb,var(--theme-accent)_20%,transparent)] text-[var(--theme-accent)] text-[10px] font-mono font-bold uppercase">
                 Active Master
               </span>
             </div>
-            <div className="text-xs text-slate-400 font-mono">Gateway: 198.51.100.1 • Interface: eth0</div>
+            <div className="text-xs text-[var(--theme-text-muted)] font-mono">Gateway: 198.51.100.1 • Interface: eth0</div>
             <div className="grid grid-cols-3 gap-2 pt-2 text-center text-xs font-mono">
-              <div className="bg-slate-900 p-2 rounded">
-                <span className="text-slate-500 block text-[10px]">RTT</span>
-                <span className="text-emerald-400 font-bold">4.2 ms</span>
+              <div className="bg-[var(--theme-card)] p-2 rounded">
+                <span className="text-[var(--theme-text-muted)] block text-[10px]">RTT</span>
+                <span className="text-[var(--theme-accent)] font-bold">4.2 ms</span>
               </div>
-              <div className="bg-slate-900 p-2 rounded">
-                <span className="text-slate-500 block text-[10px]">RTTD</span>
-                <span className="text-white font-bold">0.8 ms</span>
+              <div className="bg-[var(--theme-card)] p-2 rounded">
+                <span className="text-[var(--theme-text-muted)] block text-[10px]">RTTD</span>
+                <span className="text-[var(--theme-text)] font-bold">0.8 ms</span>
               </div>
-              <div className="bg-slate-900 p-2 rounded">
-                <span className="text-slate-500 block text-[10px]">Loss</span>
-                <span className="text-emerald-400 font-bold">0.0%</span>
+              <div className="bg-[var(--theme-card)] p-2 rounded">
+                <span className="text-[var(--theme-text-muted)] block text-[10px]">Loss</span>
+                <span className="text-[var(--theme-accent)] font-bold">0.0%</span>
               </div>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-xl bg-[color-mix(in_srgb,var(--theme-bg)_80%,transparent)] border border-[var(--theme-border)] space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-sm text-white">Tier 2: Cellular 5G Backup</span>
-              <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-mono font-bold uppercase">
+              <span className="font-bold text-sm text-[var(--theme-text)]">Tier 2: Cellular 5G Backup</span>
+              <span className="px-2 py-0.5 rounded bg-[var(--theme-card)] text-[var(--theme-text-muted)] text-[10px] font-mono font-bold uppercase">
                 Hot Standby
               </span>
             </div>
-            <div className="text-xs text-slate-400 font-mono">Gateway: 192.0.2.1 • Interface: wwan0</div>
+            <div className="text-xs text-[var(--theme-text-muted)] font-mono">Gateway: 192.0.2.1 • Interface: wwan0</div>
             <div className="grid grid-cols-3 gap-2 pt-2 text-center text-xs font-mono">
-              <div className="bg-slate-900 p-2 rounded">
-                <span className="text-slate-500 block text-[10px]">RTT</span>
+              <div className="bg-[var(--theme-card)] p-2 rounded">
+                <span className="text-[var(--theme-text-muted)] block text-[10px]">RTT</span>
                 <span className="text-cyan-400 font-bold">24.1 ms</span>
               </div>
-              <div className="bg-slate-900 p-2 rounded">
-                <span className="text-slate-500 block text-[10px]">RTTD</span>
-                <span className="text-white font-bold">3.2 ms</span>
+              <div className="bg-[var(--theme-card)] p-2 rounded">
+                <span className="text-[var(--theme-text-muted)] block text-[10px]">RTTD</span>
+                <span className="text-[var(--theme-text)] font-bold">3.2 ms</span>
               </div>
-              <div className="bg-slate-900 p-2 rounded">
-                <span className="text-slate-500 block text-[10px]">Loss</span>
-                <span className="text-emerald-400 font-bold">0.0%</span>
+              <div className="bg-[var(--theme-card)] p-2 rounded">
+                <span className="text-[var(--theme-text-muted)] block text-[10px]">Loss</span>
+                <span className="text-[var(--theme-accent)] font-bold">0.0%</span>
               </div>
             </div>
           </div>

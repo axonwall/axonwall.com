@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Database,
   Cpu,
@@ -28,6 +28,21 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
   const [showLibvirtXml, setShowLibvirtXml] = useState(false);
   const [selectedVendor, setSelectedVendor] = useState<'proxmox' | 'truenas' | 'opnsense' | 'pfsense'>('proxmox');
 
+  const SECTION_TABS = ['storage', 'compute', 'migration'] as const;
+  const sectionTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const handleSectionTabKeyDown = (e: React.KeyboardEvent, index: number) => {
+    let next: number | null = null;
+    if (e.key === 'ArrowRight') next = (index + 1) % SECTION_TABS.length;
+    else if (e.key === 'ArrowLeft') next = (index - 1 + SECTION_TABS.length) % SECTION_TABS.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = SECTION_TABS.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    setSection(SECTION_TABS[next]);
+    sectionTabRefs.current[next]?.focus();
+  };
+
   const notify = (msg: string) => {
     setBanner(msg);
   };
@@ -36,86 +51,101 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
     <div className="space-y-6 max-w-7xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <Database className="w-6 h-6 text-emerald-400" />
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--theme-text)] flex items-center gap-2">
+            <Database className="w-6 h-6 text-[var(--theme-accent)]" />
             <span>Converged OpenZFS 2.3 NAS, KVM/Libvirt, Cilium K3s &amp; Migration Studio</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-[var(--theme-text-muted)] mt-1">
             Single bare-metal Linux 6.12 LTS platform replacing OPNsense, TrueNAS SCALE, Proxmox VE, and standalone K8s nodes.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs font-semibold">
-          <button
-            onClick={() => setSection('storage')}
-            className={`px-3 py-1.5 rounded-lg transition ${
-              section === 'storage' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            OpenZFS 2.3 NAS
-          </button>
-          <button
-            onClick={() => setSection('compute')}
-            className={`px-3 py-1.5 rounded-lg transition ${
-              section === 'compute' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            KVM / LXC / Cilium K3s
-          </button>
-          <button
-            onClick={() => setSection('migration')}
-            className={`px-3 py-1.5 rounded-lg transition ${
-              section === 'migration' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            9-Vendor Migration
-          </button>
+        <div
+          role="tablist"
+          aria-label="Converged platform sections"
+          className="flex items-center gap-2 bg-[var(--theme-card)] p-1 rounded-xl border border-[var(--theme-border)] text-xs font-semibold"
+        >
+          {(
+            [
+              { key: 'storage', label: 'OpenZFS 2.3 NAS', active: 'bg-[var(--theme-accent)] text-[var(--theme-text)]' },
+              { key: 'compute', label: 'KVM / LXC / Cilium K3s', active: 'bg-cyan-600 text-[var(--theme-text)]' },
+              { key: 'migration', label: '9-Vendor Migration', active: 'bg-purple-600 text-[var(--theme-text)]' },
+            ] as const
+          ).map(({ key, label, active }, i) => (
+            <button
+              key={key}
+              ref={(el) => {
+                sectionTabRefs.current[i] = el;
+              }}
+              role="tab"
+              id={`converged-tab-${key}`}
+              aria-selected={section === key}
+              aria-controls={`converged-panel-${key}`}
+              tabIndex={section === key ? 0 : -1}
+              onClick={() => setSection(key)}
+              onKeyDown={(e) => handleSectionTabKeyDown(e, i)}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                section === key ? active : 'text-[var(--theme-text-muted)] hover:text-[var(--theme-text)]'
+              } focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 
       {banner && (
-        <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 flex items-center justify-between gap-2">
+        <div
+          role="status"
+          className="p-3.5 rounded-xl bg-[color-mix(in_srgb,var(--theme-accent)_10%,transparent)] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)] text-xs text-[var(--theme-accent)] flex items-center justify-between gap-2"
+        >
           <span className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
             {banner}
           </span>
-          <button onClick={() => setBanner(null)}>✕</button>
+          <button
+            onClick={() => setBanner(null)}
+            aria-label="Dismiss notification"
+            className="min-w-6 min-h-6 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
+          >
+            ✕
+          </button>
         </div>
       )}
 
       {section === 'storage' && (
-        <div className="space-y-6">
+        <div role="tabpanel" id="converged-panel-storage" aria-labelledby="converged-tab-storage" tabIndex={0} className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+            <div className="p-5 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-bold text-white font-mono">tank (RAID-Z2 + Special &amp; Dedup NVMe)</h3>
-                  <p className="text-xs text-slate-400">6x 16TB SAS HDD + 2x Gen4 NVMe Special VDEV + 2x NVMe Fast Dedup</p>
+                  <h3 className="text-base font-bold text-[var(--theme-text)] font-mono">tank (RAID-Z2 + Special &amp; Dedup NVMe)</h3>
+                  <p className="text-xs text-[var(--theme-text-muted)]">6x 16TB SAS HDD + 2x Gen4 NVMe Special VDEV + 2x NVMe Fast Dedup</p>
                 </div>
-                <span className="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold">
+                <span className="px-2.5 py-1 rounded-md bg-[color-mix(in_srgb,var(--theme-accent)_15%,transparent)] text-[var(--theme-accent)] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)] text-xs font-mono font-bold">
                   ONLINE • 99.4% ARC HIT
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <span className="text-slate-500 block">Special Small-Blocks</span>
+                <div className="p-3 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)]">
+                  <span className="text-[var(--theme-text-muted)] block">Special Small-Blocks</span>
                   <span className="text-cyan-300">≤ 32K pinned to NVMe mirror</span>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <span className="text-slate-500 block">Pool Checkpoint</span>
-                  <span className={checkpointActive ? 'text-emerald-400' : 'text-slate-400'}>
+                <div className="p-3 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)]">
+                  <span className="text-[var(--theme-text-muted)] block">Pool Checkpoint</span>
+                  <span className={checkpointActive ? 'text-[var(--theme-accent)]' : 'text-[var(--theme-text-muted)]'}>
                     {checkpointActive ? 'Armed (Rewind Ready)' : 'None'}
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-800 text-xs">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-[var(--theme-border)] text-xs">
                 <button
                   onClick={() => notify('Started OpenZFS scrub + NVMe TRIM across pool tank (0 checksum errors).')}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                 >
-                  <RefreshCw className="w-3.5 h-3.5 text-emerald-400" /> Scrub &amp; TRIM
+                  <RefreshCw className="w-3.5 h-3.5 text-[var(--theme-accent)]" /> Scrub &amp; TRIM
                 </button>
                 <button
                   onClick={() => {
@@ -126,30 +156,30 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
                         : 'Discarded ZFS checkpoint on tank; space reclaimed.'
                     );
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300"
+                  className="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                 >
                   {checkpointActive ? 'Discard Checkpoint' : 'Create Checkpoint'}
                 </button>
                 <button
                   onClick={() => notify('Initiated non-blocking smartctl -t short self-test across /dev/nvme0n1..nvme3n1.')}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300"
+                  className="px-3 py-1.5 rounded-lg bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                 >
                   <HardDrive className="w-3.5 h-3.5 inline mr-1" /> S.M.A.R.T. Short Test
                 </button>
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+            <div className="p-5 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-white">Native Encrypted Datasets, SAN &amp; Rclone Cloud Sync</h3>
+                <h3 className="text-base font-bold text-[var(--theme-text)]">Native Encrypted Datasets, SAN &amp; Rclone Cloud Sync</h3>
                 <span className="text-xs font-mono text-amber-300">AES-256-GCM</span>
               </div>
 
               <div className="space-y-2 text-xs font-mono">
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] flex items-center justify-between">
                   <div>
-                    <div className="text-white font-bold">tank/vault-finance</div>
-                    <div className="text-slate-400 text-[11px]">SMB3 Multichannel + VSS + Recycle • sec=krb5p NFSv4</div>
+                    <div className="text-[var(--theme-text)] font-bold">tank/vault-finance</div>
+                    <div className="text-[var(--theme-text-muted)] text-[11px]">SMB3 Multichannel + VSS + Recycle • sec=krb5p NFSv4</div>
                   </div>
                   <button
                     onClick={() => {
@@ -163,30 +193,30 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
                     className={`px-2.5 py-1 rounded border flex items-center gap-1 ${
                       vaultLocked
                         ? 'bg-amber-500/15 border-amber-500/30 text-amber-300'
-                        : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
-                    }`}
+                        : 'bg-[color-mix(in_srgb,var(--theme-accent)_15%,transparent)] border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)] text-[var(--theme-accent)]'
+                    } focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]`}
                   >
                     {vaultLocked ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
                     {vaultLocked ? 'Unlock Key' : 'Lock Key'}
                   </button>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] flex items-center justify-between">
                   <div>
                     <div className="text-cyan-300 font-bold">iqn.2026-10.io.axonwall:san.lun0</div>
-                    <div className="text-slate-400 text-[11px]">ZVOL /dev/zvol/tank/vm-lun0 (4K block, CHAP ACL)</div>
+                    <div className="text-[var(--theme-text-muted)] text-[11px]">ZVOL /dev/zvol/tank/vm-lun0 (4K block, CHAP ACL)</div>
                   </div>
-                  <span className="text-emerald-400">3260/TCP ACTIVE</span>
+                  <span className="text-[var(--theme-accent)]">3260/TCP ACTIVE</span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] flex items-center justify-between">
                   <div>
-                    <div className="text-white font-bold">rclone: nightly-b2-crypt</div>
-                    <div className="text-slate-400 text-[11px]">/mnt/tank/shares → b2://axonwall-dr (Client-Side Crypt)</div>
+                    <div className="text-[var(--theme-text)] font-bold">rclone: nightly-b2-crypt</div>
+                    <div className="text-[var(--theme-text-muted)] text-[11px]">/mnt/tank/shares → b2://axonwall-dr (Client-Side Crypt)</div>
                   </div>
                   <button
                     onClick={() => notify('Executed encrypted rclone sync nightly-b2-crypt (delta 142.8 MB pushed in 1.9s).')}
-                    className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-sans font-semibold flex items-center gap-1"
+                    className="px-2.5 py-1 rounded bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-text)] font-sans font-semibold flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                   >
                     <CloudUpload className="w-3.5 h-3.5" /> Sync Now
                   </button>
@@ -198,59 +228,59 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
       )}
 
       {section === 'compute' && (
-        <div className="space-y-6">
+        <div role="tabpanel" id="converged-panel-compute" aria-labelledby="converged-tab-compute" tabIndex={0} className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+            <div className="p-5 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-[var(--theme-text)] flex items-center gap-2">
                   <Cpu className="w-4 h-4 text-cyan-400" /> KVM/QEMU Hypervisor &amp; Libvirt Domain XML
                 </h3>
                 <button
                   onClick={() => setShowLibvirtXml(!showLibvirtXml)}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-amber-300 font-mono flex items-center gap-1"
+                  className="px-2.5 py-1 rounded-lg bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-xs text-amber-300 font-mono flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                 >
                   <FileCode className="w-3.5 h-3.5" /> {showLibvirtXml ? 'Hide XML' : 'Export Libvirt XML'}
                 </button>
               </div>
 
               <div className="space-y-2 text-xs font-mono">
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <div className="p-3 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-cyan-300 font-bold">VM 101 • win11-secops-vdi</span>
-                    <span className="text-emerald-400">RUNNING • QGA 10.0.20.41</span>
+                    <span className="text-[var(--theme-accent)]">RUNNING • QGA 10.0.20.41</span>
                   </div>
-                  <div className="text-slate-400 text-[11px]">
+                  <div className="text-[var(--theme-text-muted)] text-[11px]">
                     OVMF SecureBoot + swtpm v2.0 • 8 vCPU (pinned 0-7) • 16GB 2M Hugepages • VirtioFS /mnt/tank/shared • VNIC SG: sg-workstation
                   </div>
                   <div className="flex flex-wrap gap-2 pt-1 font-sans">
                     <button
                       onClick={() => notify('Created instant zero-copy ZFS linked clone VM 201 (tank/vm-101-disk0@clone -> tank/vm-201-disk0) in 42ms.')}
-                      className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300"
+                      className="px-2.5 py-1 rounded bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                     >
                       Zero-Copy Clone
                     </button>
                     <button
                       onClick={() => notify('Completed incremental ZFS ZVOL send/recv + QEMU QMP live migration of VM 101 to ha-peer-02 (downtime 18ms).')}
-                      className="px-2.5 py-1 rounded bg-indigo-500/20 border border-indigo-500/30 text-indigo-300"
+                      className="px-2.5 py-1 rounded bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
                     >
                       QMP Live Migrate
                     </button>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div className="p-3 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)]">
                   <div className="flex items-center justify-between">
                     <span className="text-purple-300 font-bold">LXC 204 • cilium-sensor-ct (Unprivileged UserNS)</span>
-                    <span className="text-emerald-400">BPF_TOKEN: network-dataplane</span>
+                    <span className="text-[var(--theme-accent)]">BPF_TOKEN: network-dataplane</span>
                   </div>
-                  <div className="text-slate-400 text-[11px] mt-1">
+                  <div className="text-[var(--theme-text-muted)] text-[11px] mt-1">
                     Linux 6.9+ bpffs token mounted • XDP/TC allowed • kprobe/tracepoint/lsm blocked by CO-RE BPF-LSM
                   </div>
                 </div>
               </div>
 
               {showLibvirtXml && (
-                <pre className="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] font-mono text-cyan-200 overflow-x-auto">{`<domain type="kvm">
+                <pre className="bg-[var(--theme-bg)] border border-[var(--theme-border)] rounded-xl p-3 text-[11px] font-mono text-cyan-200 overflow-x-auto">{`<domain type="kvm">
   <name>vm-101-win11-secops-vdi</name>
   <memory unit="MiB">16384</memory>
   <memoryBacking><hugepages/><source type="memfd"/><access mode="shared"/></memoryBacking>
@@ -263,16 +293,16 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
               )}
             </div>
 
-            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+            <div className="p-5 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <Boxes className="w-4 h-4 text-emerald-400" /> Embedded HA K3s + Cilium eBPF &amp; Converged Ingress
+                <h3 className="text-base font-bold text-[var(--theme-text)] flex items-center gap-2">
+                  <Boxes className="w-4 h-4 text-[var(--theme-accent)]" /> Embedded HA K3s + Cilium eBPF &amp; Converged Ingress
                 </h3>
                 <span className="text-xs font-mono text-sky-300">{cniMode}</span>
               </div>
 
-              <p className="text-xs text-slate-400">
-                Workloads with <code className="text-emerald-300 font-mono">ingressHostname</code> auto-synthesize split-horizon Unbound DNS records, HAProxy TLS SNI backends, and FRR BGP ServiceLB VIP routes.
+              <p className="text-xs text-[var(--theme-text-muted)]">
+                Workloads with <code className="text-[var(--theme-accent)] font-mono">ingressHostname</code> auto-synthesize split-horizon Unbound DNS records, HAProxy TLS SNI backends, and FRR BGP ServiceLB VIP routes.
               </p>
 
               <div className="flex gap-2 text-xs">
@@ -281,11 +311,12 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
                     setCniMode('cilium-ebpf');
                     notify('Switched K3s CNI to Cilium eBPF (--flannel-backend=none --disable-kube-proxy + Hubble + FRR BGP peering).');
                   }}
+                  aria-pressed={cniMode === 'cilium-ebpf'}
                   className={`px-3 py-1.5 rounded-lg border font-mono ${
                     cniMode === 'cilium-ebpf'
                       ? 'bg-sky-500/20 border-sky-500/40 text-sky-300'
-                      : 'bg-slate-950 border-slate-800 text-slate-400'
-                  }`}
+                      : 'bg-[var(--theme-bg)] border-[var(--theme-border)] text-[var(--theme-text-muted)]'
+                  } focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]`}
                 >
                   Cilium eBPF (Kube-Proxy-Less)
                 </button>
@@ -294,29 +325,30 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
                     setCniMode('flannel');
                     notify('Switched K3s CNI to Flannel WireGuard-Native mesh.');
                   }}
+                  aria-pressed={cniMode === 'flannel'}
                   className={`px-3 py-1.5 rounded-lg border font-mono ${
                     cniMode === 'flannel'
-                      ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
-                      : 'bg-slate-950 border-slate-800 text-slate-400'
-                  }`}
+                      ? 'bg-[color-mix(in_srgb,var(--theme-accent)_20%,transparent)] border-[color-mix(in_srgb,var(--theme-accent)_40%,transparent)] text-[var(--theme-accent)]'
+                      : 'bg-[var(--theme-bg)] border-[var(--theme-border)] text-[var(--theme-text-muted)]'
+                  } focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]`}
                 >
                   Flannel WireGuard
                 </button>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono space-y-1.5">
+              <div className="p-3 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] text-xs font-mono space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-white font-bold">immich-photos (axonwall-replicated-ha 200Gi)</span>
+                  <span className="text-[var(--theme-text)] font-bold">immich-photos (axonwall-replicated-ha 200Gi)</span>
                   <span className="text-cyan-300">https://photos.axonwall.local</span>
                 </div>
-                <div className="text-slate-400 text-[11px]">
+                <div className="text-[var(--theme-text-muted)] text-[11px]">
                   Auto-provisioned: Unbound A/AAAA → 192.168.1.1 • HAProxy fe_converged_tls SNI ACL • ServiceLB BGP 192.168.1.241/32
                 </div>
               </div>
 
               <button
                 onClick={() => notify('Saved embedded K3s etcd snapshot etcd-snap-2026-11-11 and replicated encrypted copy to S3 vault.')}
-                className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white"
+                className="px-3 py-1.5 rounded-lg bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-xs font-semibold text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
               >
                 Save Etcd Snapshot (Local + S3)
               </button>
@@ -326,13 +358,13 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
       )}
 
       {section === 'migration' && (
-        <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5">
+        <div role="tabpanel" id="converged-panel-migration" aria-labelledby="converged-tab-migration" tabIndex={0} className="p-6 rounded-2xl bg-[var(--theme-card)] border border-[var(--theme-border)] space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
+              <h3 className="text-base font-bold text-[var(--theme-text)] flex items-center gap-2">
                 <ArrowRightLeft className="w-4 h-4 text-purple-400" /> 9-Vendor Unified Appliance Migration Studio
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--theme-text-muted)]">
                 Non-destructively merge OPNsense/pfSense firewalls, Proxmox VE 8.x hypervisors, and TrueNAS SCALE storage appliances into one DesiredState YAML bundle.
               </p>
             </div>
@@ -341,11 +373,12 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
                 <button
                   key={v}
                   onClick={() => setSelectedVendor(v)}
+                  aria-pressed={selectedVendor === v}
                   className={`px-2.5 py-1 rounded-lg border uppercase ${
                     selectedVendor === v
                       ? 'bg-purple-500/20 border-purple-500/40 text-purple-300'
-                      : 'bg-slate-950 border-slate-800 text-slate-400'
-                  }`}
+                      : 'bg-[var(--theme-bg)] border-[var(--theme-border)] text-[var(--theme-text-muted)]'
+                  } focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]`}
                 >
                   {v}
                 </button>
@@ -353,7 +386,7 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
             </div>
           </div>
 
-          <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 overflow-x-auto">
+          <pre className="p-4 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] text-xs font-mono text-[var(--theme-text)] overflow-x-auto">
             {selectedVendor === 'proxmox'
               ? `# Parsed Proxmox VE 8.x Cluster Bundle (/etc/pve/qemu-server/*.conf + lxc/*.conf + firewall/cluster.fw)
 ✓ Imported 4 KVM Virtual Machines (OVMF UEFI, swtpm v2.0, VirtIO ZVOLs, PCIe VFIO passthrough)
@@ -379,7 +412,7 @@ export function ConvergedPlatformView({ initialSection = 'storage' }: ConvergedP
                 `Merged ${selectedVendor.toUpperCase()} configuration non-destructively into DesiredState buffer with 60s Commit-Confirm protection.`
               )
             }
-            className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white"
+            className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-[var(--theme-text)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
           >
             Stage Non-Destructive Multi-Appliance Merge
           </button>
