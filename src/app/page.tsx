@@ -1120,7 +1120,7 @@ export default function HomePage() {
                   <code className="text-[var(--theme-text)]">axonwall-vault</code>, <code className="text-[var(--theme-text)]">axonwall-k3s-storage</code>, and <code className="text-[var(--theme-text)]">axonwall-docs</code> assets also published).
                 </p>
                 <div className="p-2.5 rounded-lg bg-[var(--theme-card)] border border-[var(--theme-border)] font-mono text-[10px] text-[var(--theme-text-muted)] break-all">
-                  Verification: <span className="text-[var(--theme-accent-hover)]">SHA-256 &amp; RSA-4096 signature published in official {RELEASE_TAG} .sha256 / .sha256.sig assets</span>
+                  APT Repo: <a href="https://apt.axonwall.com" className="text-[var(--theme-accent-hover)] hover:underline">apt.axonwall.com</a> (<code className="text-[var(--theme-text)]">trixie</code> / <code className="text-[var(--theme-text)]">rolling</code>) · SHA-256 &amp; RSA-4096 signatures in {RELEASE_TAG}
                 </div>
               </div>
               <div className="flex items-center gap-2">

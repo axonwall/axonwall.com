@@ -556,26 +556,38 @@ qm importdisk 9000 axonwall-debian13-amd64-cloud.qcow2 local-zfs
 qm set 9000 --scsihw virtio-scsi-single --scsi0 local-zfs:vm-9000-disk-0,discard=on --ide2 local-zfs:cloudinit --boot c --bootdisk scsi0`}
           />
 
-          <h3 className="text-base font-semibold text-[var(--theme-text)] pt-4">Option 3: Debian / Ubuntu Packages (.deb)</h3>
+          <h3 className="text-base font-semibold text-[var(--theme-text)] pt-4">Option 3: Official APT Repository &amp; Debian Packages (.deb)</h3>
           <p className="text-xs text-[var(--theme-text-muted)]">
-            For existing Debian 12 (Bookworm) / 13 (Trixie) or Ubuntu 24.04 LTS servers, install Axonwall directly using
-            the official standalone package (edition packages <code className="font-mono text-[var(--theme-text)]">axonwall-minimal</code>,{' '}
-            <code className="font-mono text-[var(--theme-text)]">axonwall-vault</code>, and <code className="font-mono text-[var(--theme-text)]">axonwall-k3s-storage</code> are also published per release):
+            For existing Debian 12 (Bookworm) / 13 (Trixie) or Ubuntu 24.04 LTS servers, install and keep Axonwall updated
+            from the GPG-signed <code className="font-mono text-[var(--theme-text)]">apt.axonwall.com</code> repository
+            (<code className="font-mono text-[var(--theme-text)]">trixie</code> / <code className="font-mono text-[var(--theme-text)]">stable</code> for tagged releases, or{' '}
+            <code className="font-mono text-[var(--theme-text)]">rolling</code>; companions <code className="font-mono text-[var(--theme-text)]">axonwall-minimal</code>,{' '}
+            <code className="font-mono text-[var(--theme-text)]">axonwall-vault</code>, and <code className="font-mono text-[var(--theme-text)]">axonwall-k3s-storage</code> are all published).
+            Do not add <code className="font-mono text-[var(--theme-text)]">axonwall.sources</code> on Dual-Root ZFS A/B ISO appliances—continue using <code className="font-mono text-[var(--theme-text)]">axonwall-update</code> there.
           </p>
           <CodeBlock
-            title="Install Debian Package"
+            title="Install via Official APT Repository (apt.axonwall.com)"
             language="bash"
-            code={`# Download the latest .deb release artifact from GitHub Releases
-wget https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb
-wget https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb.sha256
-sha256sum -c axonwall_${RELEASE_VERSION}_amd64.deb.sha256
+            code={`# Import the Axonwall APT archive keyring and add the DEB822 source (stable: trixie, or swap to axonwall-rolling.sources)
+sudo install -m 0755 -d /usr/share/keyrings
+curl -fsSL https://apt.axonwall.com/axonwall-archive-keyring.gpg | sudo tee /usr/share/keyrings/axonwall-archive-keyring.gpg >/dev/null
+curl -fsSL https://apt.axonwall.com/axonwall.sources | sudo tee /etc/apt/sources.list.d/axonwall.sources >/dev/null
 
-# Install package with dependencies
+# Install Axonwall (or axonwall-minimal / axonwall-vault / axonwall-k3s-storage)
 sudo apt-get update
-sudo apt-get install -y ./axonwall_${RELEASE_VERSION}_amd64.deb
+sudo apt-get install -y axonwall
 
 # Verify running services
 sudo systemctl status axonwalld axonwall-ui axonwall-controller`}
+          />
+          <CodeBlock
+            title="Alternative: Offline Direct .deb Download"
+            language="bash"
+            code={`# Download and verify standalone ${RELEASE_TAG} package from GitHub Releases
+wget https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb
+wget https://github.com/axonwall/axonwall/releases/download/${RELEASE_TAG}/axonwall_${RELEASE_VERSION}_amd64.deb.sha256
+sha256sum -c axonwall_${RELEASE_VERSION}_amd64.deb.sha256
+sudo apt-get install -y ./axonwall_${RELEASE_VERSION}_amd64.deb`}
           />
 
           <h3 className="text-base font-semibold text-[var(--theme-text)] pt-4">Option 4: Docker Compose Testing Container</h3>

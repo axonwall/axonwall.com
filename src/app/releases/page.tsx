@@ -388,8 +388,10 @@ qemu-system-x86_64 -enable-kvm -m 512M -smp 2 \\
 # Import Cloud QCOW2 into Proxmox VE (Slot-B syncs on first boot)
 qm importdisk 9000 axonwall-debian13-amd64-cloud.qcow2 local-zfs
 
-# Install standalone ${RELEASE_TAG} package (or minimal / vault / k3s-storage edition)
-sudo apt install ./axonwall_${RELEASE_VERSION}_amd64.deb`}
+# Install via official GPG-signed APT repository (Suites: trixie | rolling)
+curl -fsSL https://apt.axonwall.com/axonwall-archive-keyring.gpg | sudo tee /usr/share/keyrings/axonwall-archive-keyring.gpg >/dev/null
+curl -fsSL https://apt.axonwall.com/axonwall.sources | sudo tee /etc/apt/sources.list.d/axonwall.sources >/dev/null
+sudo apt-get update && sudo apt-get install -y axonwall`}
             </pre>
           </div>
         </section>
