@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.16.9",
+    "date": "2026-12-04",
+    "tag": "Patch Release",
+    "highlights": [
+      "CrowdSec Bouncer Debian 13 Packaging Fix: Updated the crowdsec-bouncer plugin's Debian package list from crowdsec-firewall-bouncer-nftables to crowdsec-firewall-bouncer in both @axonwall/lib and axonwalld so Debian 13 (trixie) plugin and Enterprise NGFW Starter Pack installations resolve cleanly without apt exit status 100."
+    ]
+  },
+  {
     "version": "0.16.8",
     "date": "2026-12-04",
     "tag": "Patch Release",
