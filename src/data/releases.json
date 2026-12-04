@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.16.7",
+    "date": "2026-12-03",
+    "tag": "Patch Release",
+    "highlights": [
+      "Signed kexec_file_load & Multi-Arch Hardening: Fixed Edge UKI -ETXTBSY by reopening the temporary UKI read-only before kexec_file_load(2), hardened BuildEdgeKexecCmdline against lockdown/IMDS downgrades, fixed A/B slot detection from /proc/cmdline, added Btrfs subvol=@ rollback staging, natural kernel version sorting, and linux !amd64/!arm64 ENOSYS fallback for mipsle satellites. Fixed Edge UKI Kconfig signature verification (CONFIG_KEYS, SYSTEM_TRUSTED_KEYRING, FS_VERITY_BUILTIN_SIGNATURES) and release-signing.pub packaging.",
+      "Round 6 Full-Stack Security & Reliability Remediation: Fixed Web Console per-IP login lockout bypass/erasure, bijective MFA storage keys, sourceless LDAP session revocation, and GitOps rollback secret restoration (restoreRedactedSecrets). Fixed controller /metrics mTLS hang, MCP audit exception/redaction ordering, and axonwallctl TTY passphrase/ownership handling.",
+      "Vigilante, NastyMap, Compilers & Importers: Fixed Vigilante SCIM pagination, CronJob BER framing/timeouts, --remint secret sync, ReadableStream cancel() race in ssrf.js, and helm chart subchart-less CI rendering. Fixed KVM fwCfgFiles truncation, HAProxy TLS ca-file/quoting/0640 permissions, and OPNsense <network>/DNAT/'0'/DoT importer edge cases.",
+      "Alpine 3.23.8, Vault & CI/CD Pipeline: Restored executable bits on build-deb.sh and build-alpine-iso.sh, pinned verified Alpine 3.23.8 builder/ISO checksums, fixed 4 Alpine Vault BusyBox/Python/CA provisioning issues, added axonwall-k3s-sync-staged activation, and provisioned dedicated AXONWALL_FLEET_ADMIN_TOKEN."
+    ]
+  },
+  {
     "version": "0.16.6",
     "date": "2026-12-03",
     "tag": "Patch Release",
