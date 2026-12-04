@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.16.8",
+    "date": "2026-12-04",
+    "tag": "Patch Release",
+    "highlights": [
+      "Firstboot agent.token & /v1/apply Reliability: Fixed readAgentToken and readAgentTokenValidated in axonwall-controller to accept 0640 root:axonwall-api token files owned by trusted API groups while still rejecting 0660/0644/0700, untrusted GIDs, and symlinks (O_NOFOLLOW). Fixed duplicate fileMode/file_mode keys in axonwallctl and axonwall-tui payloads and added req.Reset() + camelCase backfill in axonwalld unmarshalApplyBundleHTTP so reloadServices and confirmTimeoutSeconds are never dropped.",
+      "DHCP & DNS Boot Enablement: Updated reloadOrRestartService in axonwalld to automatically enable kea-dhcp4-server, kea-dhcp6-server, and unbound when active (and disable kea-dhcp4-server/kea-dhcp6-server when no interfaces are configured), and extended --boot-apply to reconcile kea-dhcp6-server and unbound alongside kea-dhcp4-server.",
+      "SSH Host-Key Startup & Firstboot Hardening: Added /etc/systemd/system/ssh.service.d/10-axonwall-hostkeys.conf (packaged in build-deb.sh) and Before=ssh.service sshd.service ordering on all firstboot units so missing SSH host keys are generated before sshd -t runs. Hardened axonwall-firstboot, axonwall-vault-firstboot, axonwall-k3s-firstboot, and postinst with early ssh-keygen -A, /etc/hosts initialization, systemctl reset-failed ssh, optional sysstat unit checks, and agent-api.sock + agent.token readiness polling before axonwallctl apply."
+    ]
+  },
+  {
     "version": "0.16.7",
     "date": "2026-12-03",
     "tag": "Patch Release",
