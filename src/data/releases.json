@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.17.1",
+    "date": "2026-12-05",
+    "tag": "Patch Release",
+    "highlights": [
+      "HA Conntrack Interface Validation Fix: Updated HAEngine.Apply in axonwalld to include ConntrackSync.Interface in the unconfigured-HA guard so invalid conntrack sync interfaces (such as 'auto') are always validated and rejected, and updated TestR2Batch6HAUnsetInterfaceKeepsEth0Default to supply a VRRP instance."
+    ]
+  },
+  {
     "version": "0.17.0",
     "date": "2026-12-05",
     "tag": "Minor Release",
