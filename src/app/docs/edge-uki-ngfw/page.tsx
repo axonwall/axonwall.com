@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { Callout } from '../components/Callout';
 import { CodeBlock } from '../components/CodeBlock';
 import {
@@ -383,7 +384,11 @@ curl -X POST https://hub.local:2966/api/v1/fleet/kexec \\
           <code className="font-mono text-[var(--theme-accent-hover)]">/etc/axonwall/virt.yaml</code> (<code className="font-mono text-[var(--theme-accent-hover)]">axonwall-config virt</code>),
           and manage remote/dedicated Edge UKI satellites under <code className="font-mono text-[var(--theme-accent-hover)]">fleet.nodes</code> in{' '}
           <code className="font-mono text-[var(--theme-accent-hover)]">/etc/axonwall/ha.yaml</code> or the Web Console at{' '}
-          <code className="font-mono text-[var(--theme-accent-hover)]">/fleet</code>.
+          <code className="font-mono text-[var(--theme-accent-hover)]">/fleet</code>. For complete turnkey topology walkthroughs (including Home-Lab{' '}
+          <code className="font-mono">zeus</code> + <code className="font-mono">ichabod</code>, Midrange Vault + K3s, and Production Dual Bare-Metal HA), see{' '}
+          <Link href="/docs/deployment-guides" className="text-sky-300 underline hover:text-sky-200">
+            Deployment Topologies &amp; Step-by-Step Guides
+          </Link>.
         </Callout>
       </section>
     </div>

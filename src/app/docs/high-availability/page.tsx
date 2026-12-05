@@ -1055,7 +1055,10 @@ General {
           Axonwall automatically tunes{' '}
           <code className="font-mono text-[var(--theme-accent-hover)]">net.netfilter.nf_conntrack_tcp_timeout_established = 86400</code>{' '}
           and expands <code className="font-mono text-[var(--theme-accent-hover)]">nf_conntrack_max = 2097152</code> to handle enterprise
-          connection tables up to 2 million concurrent flows without memory thrashing.
+          connection tables up to 2 million concurrent flows without memory thrashing. For full topology blueprints pairing dual HA masters with bare-metal Edge UKIs (<code className="font-mono">zeus-01/02</code>), a dedicated Vault, and multi-rack K3s storage, see{' '}
+          <Link href="/docs/deployment-guides/production-datacenter" className="text-amber-300 underline hover:text-amber-200">
+            Production Data Center HA Architecture
+          </Link>.
         </Callout>
       </section>
     </div>

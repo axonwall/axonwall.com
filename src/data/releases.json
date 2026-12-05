@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.17.0",
+    "date": "2026-12-05",
+    "tag": "Minor Release",
+    "highlights": [
+      "Hosted Edge UKI Subordinate Self-Heal & A/B ESP Slot Updates: Added encrypted mTLS DIAGNOSE_EDGE, REPAIR_EDGE, and COMMIT_UKI_SLOT commands in axonwall-satellite and axonwall-controller, Netlink ip6 hoplimit/ip ttl support, DHCPv4 T1/T2 renewal + Gratuitous ARP, RAM-proportional nf_conntrack_max caps, and Keepalived single-node VI_LAN_EDGE_FAILOVER recovery.",
+      "OPT1/OPT2 Bidirectional Forwarding & Kea Socket Healer: Added Kea DHCPv4/v6 async socket retry (re-detect, service-sockets-max-retries: 30) plus a hot-plug/link-up :67 socket watcher in axonwalld, explicit kea-dhcp4-server input rules, symmetric hosted-edge-opt-to-lan-snat masquerading, and allow-lan-subordinate-transit on Hosted Edge UKIs.",
+      "Rosenpass WireGuard Isolation & Archive Verification Fix: Added dedicated WireGuard interface selection and 1-click + Isolate WG (wg6) provisioning in the Web GUI and [w] Isolate/Cycle WG in axonwall-tui, scoped Rosenpass PostUp strictly to enabled rosenpass.peers, and fixed verifyBundledBinaryFile for archive-extracted binaries.",
+      "DNS, DDNS, Boot & WireGuard Reliability: Added Unbound interface-automatic: yes for multi-homed UDP replies, Kea Option 6 DNS defaulting to the subnet interface IP, wg-quick@* boot enablement, and Cloudflare DDNS support for wan-delegated interfaces."
+    ]
+  },
+  {
     "version": "0.16.9",
     "date": "2026-12-04",
     "tag": "Patch Release",

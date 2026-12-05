@@ -118,7 +118,7 @@ export default function PostQuantumRosenpassDocPage() {
               <code className="font-mono text-[var(--theme-accent-hover)]">axonwall-config vpn</code> to edit{' '}
               <code className="font-mono text-[var(--theme-accent-hover)]">/etc/axonwall/vpn.yaml</code>, or launch{' '}
               <code className="font-mono text-[var(--theme-accent-hover)]">axonwall-tui</code> and open Tab{' '}
-              <code className="font-mono text-[var(--theme-accent-hover)]">[5] Services &amp; PQ</code> (press <code className="font-mono text-[var(--theme-accent-hover)]">[g]</code> for PQ keypair generation).
+              <code className="font-mono text-[var(--theme-accent-hover)]">[5] Services &amp; PQ</code> (press <code className="font-mono text-[var(--theme-accent-hover)]">[g]</code> for PQ keypair generation, or <code className="font-mono text-[var(--theme-accent-hover)]">[w]</code> to isolate/cycle the target WireGuard interface such as <code className="font-mono">wg6</code>). In the Web Console (<strong>VPN → Rosenpass</strong>), use <strong>+ Isolate WG</strong> to create a dedicated WireGuard interface so <code className="font-mono">wg0</code> remains an untouched recovery path.
             </li>
             <li>
               <strong>CLI Verification:</strong> Run{' '}

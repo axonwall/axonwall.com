@@ -59,6 +59,22 @@ export default function DocsOverviewPage() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Link
+            href="/docs/deployment-guides"
+            className="p-5 rounded-xl bg-[var(--theme-card)]/80 border border-sky-500/40 hover:border-sky-400 hover:bg-[var(--theme-card)] transition group block md:col-span-2"
+          >
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2.5 font-bold text-[var(--theme-text)] text-base">
+                <Server className="w-4 h-4 text-sky-400" />
+                <span>Deployment Topologies: Home-Lab All-in-One, Midrange Vault Cluster &amp; Production Data Center HA</span>
+              </div>
+              <ArrowRight className="w-4 h-4 text-[var(--theme-text-muted)] group-hover:text-sky-400 transition transform group-hover:translate-x-1" />
+            </div>
+            <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
+              Step-by-step architecture guides with illustrated diagrams and sizing charts covering Single-Host All-in-One (<code className="font-mono">zeus</code> vUKI + <code className="font-mono">ichabod</code>), Midrange (<code className="font-mono">ichabod</code> + <code className="font-mono">zeus</code> + Vault + K3s/Storage), and Production Data Center (2x bare-metal UKIs + 2x HA Masters + isolated Vault + K3s/NVMe-oF).
+            </p>
+          </Link>
+
+          <Link
             href="/docs/edge-uki-ngfw"
             className="p-5 rounded-xl bg-[var(--theme-card)]/60 border border-[var(--theme-accent)]/40 hover:border-[var(--theme-accent)] hover:bg-[var(--theme-card)] transition group block"
           >

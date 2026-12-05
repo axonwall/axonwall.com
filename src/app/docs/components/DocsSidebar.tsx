@@ -57,6 +57,16 @@ export const DOCS_NAVIGATION: DocCategory[] = [
     ],
   },
   {
+    title: 'Deployment Topologies',
+    icon: Layers,
+    items: [
+      { title: 'Architecture & Tier Comparison', href: '/docs/deployment-guides', badge: 'Charts' },
+      { title: '1. Home-Lab All-in-One (vUKI)', href: '/docs/deployment-guides/homelab-all-in-one', badge: 'zeus' },
+      { title: '2. Midrange + Vault + K3s Fleet', href: '/docs/deployment-guides/midrange-cluster', badge: 'Vault' },
+      { title: '3. Production Data Center HA', href: '/docs/deployment-guides/production-datacenter', badge: 'DC-HA' },
+    ],
+  },
+  {
     title: 'Architecture & Engine',
     icon: Cpu,
     items: [
@@ -371,7 +381,7 @@ export function DocsSidebar({ onClose }: DocsSidebarProps) {
       {/* Footer Status */}
       <div className="p-3 border-t border-[var(--theme-border)]/80 text-[11px] text-[var(--theme-text-muted)] flex items-center justify-between">
         <span className="font-mono">Axonwall {RELEASE_TAG}</span>
-        <span className="text-[var(--theme-accent-hover)] font-medium">26 Guides</span>
+        <span className="text-[var(--theme-accent-hover)] font-medium">30 Guides</span>
       </div>
     </aside>
   );
