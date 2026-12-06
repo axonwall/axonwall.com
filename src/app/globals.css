@@ -107,3 +107,100 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* MDX guide content (rendered from the docs submodule).              */
+/* Adapted from the docs repo's .mdx-content block, with the docs     */
+/* site's zinc/sky palette swapped for the site's --theme-* vars so   */
+/* the rendered guides follow the active theme.                       */
+/* ------------------------------------------------------------------ */
+
+.mdx-content {
+  line-height: 1.7;
+}
+
+.mdx-content h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0 0 1rem;
+}
+
+.mdx-content h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 2rem 0 0.75rem;
+}
+
+.mdx-content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.mdx-content p {
+  margin: 0.75rem 0;
+  color: var(--theme-text-muted);
+}
+
+.mdx-content a {
+  color: var(--theme-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mdx-content a:hover {
+  color: var(--theme-accent);
+}
+
+.mdx-content ul,
+.mdx-content ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+  color: var(--theme-text-muted);
+}
+
+.mdx-content ul {
+  list-style: disc;
+}
+
+.mdx-content ol {
+  list-style: decimal;
+}
+
+.mdx-content li {
+  margin: 0.25rem 0;
+}
+
+.mdx-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875em;
+  background: var(--theme-card);
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.375rem;
+}
+
+.mdx-content pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.mdx-content table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.mdx-content th,
+.mdx-content td {
+  border: 1px solid var(--theme-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.mdx-content th {
+  background: var(--theme-card);
+  font-weight: 600;
+}

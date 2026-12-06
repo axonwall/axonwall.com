@@ -7,12 +7,9 @@ import {
   BookOpen,
   Cpu,
   Layers,
-  Shield,
-  ShieldAlert,
   ArrowRightLeft,
   FileCode,
   Activity,
-  Terminal,
   GitBranch,
   Code2,
   Search,
@@ -26,290 +23,82 @@ import {
   Crosshair,
   Users,
   Sparkles,
+  ShieldAlert,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { RELEASE_TAG } from '@/lib/release';
+import type { NavEntry, NavManifest, NavSection } from './navTypes';
+import { siteEntryHref } from './navTypes';
 
-export interface DocItem {
-  title: string;
-  href: string;
-  badge?: string;
-}
-
-export interface DocCategory {
-  title: string;
-  icon: any;
-  items: DocItem[];
-}
-
-export const DOCS_NAVIGATION: DocCategory[] = [
-  {
-    title: 'Getting Started',
-    icon: BookOpen,
-    items: [
-      { title: 'Overview & Introduction', href: '/docs' },
-      { title: 'Installation Guide (ISO, UKI, Cloud)', href: '/docs#installation' },
-      { title: 'Multi-Disk RAID & ZFSBootMenu', href: '/docs/installer-raid-zfs', badge: 'ZBM' },
-      { title: 'Btrfs + Snapper Root', href: '/docs/installer-raid-zfs#btrfs-snapper', badge: 'Btrfs' },
-      { title: 'Minimal Edition (Low Surface)', href: '/docs/installer-raid-zfs#minimal-edition', badge: 'Min' },
-      { title: 'Barebones K3s + Storage Edition', href: '/docs/installer-raid-zfs#k3s-storage-edition', badge: 'K3s' },
-      { title: 'Quickstart & First Boot', href: '/docs#quickstart' },
-      { title: 'Hardware Compatibility List', href: '/docs#hardware' },
-    ],
-  },
-  {
-    title: 'Deployment Topologies',
-    icon: Layers,
-    items: [
-      { title: 'Architecture & Tier Comparison', href: '/docs/deployment-guides', badge: 'Charts' },
-      { title: '1. Home-Lab All-in-One (vUKI)', href: '/docs/deployment-guides/homelab-all-in-one', badge: 'zeus' },
-      { title: '2. Midrange + Vault + K3s Fleet', href: '/docs/deployment-guides/midrange-cluster', badge: 'Vault' },
-      { title: '3. Production Data Center HA', href: '/docs/deployment-guides/production-datacenter', badge: 'DC-HA' },
-    ],
-  },
-  {
-    title: 'Architecture & Engine',
-    icon: Cpu,
-    items: [
-      { title: 'Linux nftables Architecture', href: '/docs/architecture' },
-      { title: 'Super-Slim Edge NGFW (UEFI UKI)', href: '/docs/edge-uki-ngfw', badge: 'PID-1' },
-      { title: 'Custom Hardened Kernels & Studio', href: '/docs/custom-kernel', badge: 'KSPP' },
-      { title: 'Modular Core Roles (5 Roles)', href: '/docs/modular-architecture', badge: 'Core' },
-      { title: 'Multi-Core vs FreeBSD pf', href: '/docs/architecture#comparison' },
-      { title: 'Junos Commit-Confirm Rollback', href: '/docs/architecture#commit-confirm' },
-      { title: 'A/B Dual-Root & ZFSBootMenu Modes', href: '/docs/architecture#ab-dual-root' },
-      { title: 'Privileged Go Daemon (axonwalld)', href: '/docs/architecture#daemon' },
-    ],
-  },
-  {
-    title: 'High Availability (HA)',
-    icon: ArrowRightLeft,
-    items: [
-      { title: 'Cluster Overview & 6-Plane Sync', href: '/docs/high-availability' },
-      { title: '2-Host Setup Walkthrough', href: '/docs/high-availability#two-host-setup', badge: 'Guide' },
-      { title: 'HA PKI & mTLS Security', href: '/docs/high-availability#pki-mtls' },
-      { title: 'Keepalived VRRP v2/v3', href: '/docs/high-availability#keepalived' },
-      { title: 'conntrackd Stateful Sync', href: '/docs/high-availability#conntrackd' },
-      { title: 'ZFS, OpenLDAP, SQLite & K3s Sync', href: '/docs/high-availability#zfs-k3s-sync', badge: 'HA' },
-      { title: 'Zero-Drop TCP & VoIP Failover', href: '/docs/high-availability#failover' },
-    ],
-  },
-  {
-    title: 'Ring-0 & Host Defense',
-    icon: Bug,
-    items: [
-      { title: 'Ghost-in-the-Ring & rkhunter', href: '/docs/ghost-in-the-ring-rootkits', badge: 'Ring-0' },
-      { title: 'Blackbox Threat-LLM Harvester', href: '/docs/threat-harvester', badge: 'eBPF+LLM' },
-      { title: 'Dual-Track SFT & Parquet Export', href: '/docs/threat-harvester#dataset-format' },
-      { title: 'Host Malware & Integrity Suite', href: '/docs/ghost-in-the-ring-rootkits#host-scanners' },
-      { title: 'io_uring Syscall-Less Implants', href: '/docs/ghost-in-the-ring-rootkits#io-uring' },
-      { title: 'eBPF Rootkits & /proc/kcore Audit', href: '/docs/ghost-in-the-ring-rootkits#ebpf-pmu' },
-      { title: 'CO-RE BPF-LSM & CVE-2026-31431', href: '/docs/ghost-in-the-ring-rootkits#lsm-bpf', badge: 'LSM' },
-    ],
-  },
-  {
-    title: 'Post-Quantum & VPN',
-    icon: KeyRound,
-    items: [
-      { title: 'Rosenpass Dual-KEM VPN', href: '/docs/post-quantum-rosenpass', badge: 'PQ-KEM' },
-      { title: 'McEliece 460896 + ML-KEM-512', href: '/docs/post-quantum-rosenpass#architecture' },
-      { title: 'Peer & PSK Rotation (vpn.yaml)', href: '/docs/post-quantum-rosenpass#configuration' },
-      { title: 'Headscale WAN Invites & Knock', href: '/docs/post-quantum-rosenpass#headscale-wan-invites', badge: 'New' },
-    ],
-  },
-  {
-    title: 'Identity, OpenLDAP & SSO',
-    icon: Users,
-    items: [
-      { title: 'Unified Identity Overview', href: '/docs/identity-openldap-sso', badge: 'LDAP' },
-      { title: 'Embedded OpenLDAP & SSSD', href: '/docs/identity-openldap-sso#openldap-sssd' },
-      { title: 'RBAC Roles & axonwall-opshell', href: '/docs/identity-openldap-sso#roles-opshell' },
-      { title: 'Zero-Touch Plugin Federation', href: '/docs/identity-openldap-sso#plugin-federation' },
-      { title: 'Multi-Provider LDAPS HA Sync', href: '/docs/identity-openldap-sso#ha-syncrepl' },
-      { title: 'Enterprise OIDC SSO & IAP', href: '/docs/identity-openldap-sso#enterprise-sso' },
-    ],
-  },
-  {
-    title: 'ZFS NAS & Vault Storage',
-    icon: Database,
-    items: [
-      { title: 'ZFS Storage & Vault Overview', href: '/docs/zfs-nas-storage' },
-      { title: 'ZFS Pools, Special VDEV & TRIM', href: '/docs/zfs-nas-storage#pools' },
-      { title: 'Datasets, AES-256 & Zvols', href: '/docs/zfs-nas-storage#datasets', badge: 'AES' },
-      { title: 'SMB3, Time Machine & WSDD2', href: '/docs/zfs-nas-storage#smb' },
-      { title: 'NFSv4 Exports & iSCSI Targets', href: '/docs/zfs-nas-storage#nfs-iscsi' },
-      { title: 'Snapshots, Rollback & Cloud Sync', href: '/docs/zfs-nas-storage#snapshots' },
-      { title: 'ARC/L2ARC/ZIL Kstats & MCP', href: '/docs/zfs-nas-storage#arc-zil-telemetry', badge: 'Kstat' },
-    ],
-  },
-  {
-    title: 'Kubernetes (K3s) & VOW',
-    icon: Layers,
-    items: [
-      { title: 'K3s & OpenEBS Overview', href: '/docs/k3s-kubernetes' },
-      { title: 'Browser K9s & Node Taints', href: '/docs/k3s-kubernetes#browser-k9s', badge: 'K9s' },
-      { title: 'Cilium eBPF CNI & Etcd Snapshots', href: '/docs/k3s-kubernetes#cilium-etcd', badge: 'eBPF' },
-      { title: 'Vigilant Octo Waffle GitOps PaaS', href: '/docs/vigilant-octo-waffle', badge: 'GitOps' },
-      { title: 'WireGuard Flannel Mesh', href: '/docs/k3s-kubernetes#wireguard' },
-      { title: 'Automated 2-Node HA Join', href: '/docs/k3s-kubernetes#ha-join', badge: 'HA' },
-      { title: 'Kubeconfig Sync (axonwall-kubeconfig)', href: '/docs/k3s-kubernetes#kubeconfig', badge: 'CLI' },
-      { title: 'UserNS & BPF_TOKEN Pods (6.9+)', href: '/docs/k3s-kubernetes#userns-bpf-tokens', badge: 'BPF' },
-      { title: 'OpenEBS ZFS-LocalPV CSI', href: '/docs/k3s-kubernetes#zfs-localpv' },
-      { title: 'OpenEBS Mayastor NVMe-oF HA', href: '/docs/k3s-kubernetes#mayastor' },
-    ],
-  },
-  {
-    title: 'KVM & LXC Hypervisor',
-    icon: Boxes,
-    items: [
-      { title: 'Hypervisor Overview (core-virt)', href: '/docs/kvm-lxc-hypervisor', badge: 'KVM' },
-      { title: 'KVM/QEMU VMs, TPM2 & noVNC', href: '/docs/kvm-lxc-hypervisor#kvm-vms' },
-      { title: 'VirtioFS, Clones, Migrate & XML', href: '/docs/kvm-lxc-hypervisor#clones-migration-xml', badge: 'Libvirt' },
-      { title: 'LXC System Containers', href: '/docs/kvm-lxc-hypervisor#lxc-containers' },
-      { title: 'Unprivileged LXC BPF_TOKEN', href: '/docs/kvm-lxc-hypervisor#lxc-bpf-token', badge: '6.9+' },
-      { title: 'PCIe VFIO, SR-IOV & VXLAN SDN', href: '/docs/kvm-lxc-hypervisor#vfio-sriov' },
-      { title: 'Hosted Virtual Edge NGFW UKI', href: '/docs/kvm-lxc-hypervisor#hosted-edge' },
-      { title: 'Cloud-Init Export & ZFS Backups', href: '/docs/kvm-lxc-hypervisor#cloud-init-backups' },
-    ],
-  },
-  {
-    title: 'Vigilante Autonomous SOC',
-    icon: Crosshair,
-    items: [
-      { title: 'Vigilante Cyber Ops (core-vigilante)', href: '/docs/vigilante-cyber-ops', badge: 'SOC' },
-      { title: 'BattleStation & 12 K3s Modules', href: '/docs/vigilante-cyber-ops#battlestation' },
-      { title: 'Kernel SOAR & Ransomware Freeze', href: '/docs/vigilante-cyber-ops#soar-containment' },
-      { title: 'Deception Mesh & Honeytokens', href: '/docs/vigilante-cyber-ops#deception-mesh' },
-      { title: 'Merkle ZFS Evidence Vault & Lake', href: '/docs/vigilante-cyber-ops#evidence-vault' },
-      { title: 'Threat Federation & 106-Tool MCP', href: '/docs/vigilante-cyber-ops#federation-mcp' },
-    ],
-  },
-  {
-    title: 'Sovereign AI, MCP & CLI',
-    icon: Sparkles,
-    items: [
-      { title: 'MCP Security AI Control & Leases', href: '/docs/mcp-ai-control', badge: 'MCP' },
-      { title: 'Kill Switch, Scopes & Blast Radius', href: '/docs/mcp-ai-control#blast-radius' },
-      { title: 'Tactical Leases & Hash Audit Chain', href: '/docs/mcp-ai-control#tactical-leases' },
-      { title: 'Eluvix Sovereign AI Router & DLP', href: '/docs/eluvix-ai-router', badge: 'DLP' },
-      { title: 'Neovim Super Configurator & TUI', href: '/docs/cli-super-configurator', badge: 'TUI' },
-      { title: 'NastyMap Topology Simulator', href: '/docs/cli-super-configurator#nastymap-tui' },
-      { title: 'ZSH Power-User Workstation', href: '/docs/cli-super-configurator#zsh-workstation' },
-    ],
-  },
-  {
-    title: 'Threat Defense & DNS',
-    icon: ShieldAlert,
-    items: [
-      { title: 'Threat Defense Suite', href: '/docs/threat-defense' },
-      { title: 'Dynamic Threat Feeds', href: '/docs/threat-defense#threat-feeds' },
-      { title: 'CIDR Minimization & Sets', href: '/docs/threat-defense#cidr-optimization' },
-      { title: 'DNS Sinkhole (Unbound RPZ)', href: '/docs/threat-defense#dns-sinkhole' },
-      { title: 'Subdomain Pruning & Overrides', href: '/docs/threat-defense#subdomain-pruning' },
-      { title: 'Suricata 7+, XDP & CrowdSec', href: '/docs/threat-defense#suricata-crowdsec' },
-    ],
-  },
-  {
-    title: 'Migration Studio',
-    icon: FileCode,
-    items: [
-      { title: '9-Vendor Appliance Importer', href: '/docs/migration', badge: '9x' },
-      { title: 'Proxmox VE & TrueNAS SCALE', href: '/docs/migration#proxmox-truenas', badge: 'New' },
-      { title: 'pfSense & OPNsense XML', href: '/docs/migration#pfsense-opnsense' },
-      { title: 'Cisco, VyOS, MikroTik & Linux', href: '/docs/migration#cisco-asa' },
-      { title: 'Rule Shadowing & Dead Rules', href: '/docs/migration#shadowing-algorithm' },
-      { title: 'Subnet Collision Detection', href: '/docs/migration#subnet-collisions' },
-      { title: 'Cherry-Pick Selective Merge', href: '/docs/migration#selective-merge' },
-    ],
-  },
-  {
-    title: 'Live Observability',
-    icon: Activity,
-    items: [
-      { title: 'Observability & Tracing', href: '/docs/observability', badge: 'eBPF' },
-      { title: 'Central Analytics Offload', href: '/docs/observability#central-analytics', badge: 'New' },
-      { title: 'NetFlow / IPFIX / sFlow Studio', href: '/docs/observability#netflow-collector' },
-      { title: 'Metrics, Logs & Traces', href: '/docs/observability#metrics-logs-traces' },
-      { title: 'Container Network & FS I/O', href: '/docs/observability#container-tracking' },
-      { title: 'K3s Cluster Troubleshooting', href: '/docs/observability#kubernetes-troubleshooting' },
-      { title: 'Coroot eBPF APM & RCA', href: '/docs/observability#coroot-apm', badge: 'APM' },
-      { title: 'Live eBPF Visuals & Inventory', href: '/docs/observability#ebpf-visualizations', badge: 'New' },
-      { title: 'Linux 6.9+ BPF_TOKEN & Dual XDP', href: '/docs/observability#bpf-token-delegation', badge: '6.9+' },
-      { title: 'eBPF & NFLOG Kernel Tap', href: '/docs/observability#kernel-tap' },
-      { title: 'Real-Time Protocol Dissectors', href: '/docs/observability#dissectors' },
-      { title: 'SSE Packet Stream Endpoint', href: '/docs/observability#sse-streaming' },
-      { title: 'VictoriaMetrics & ClickHouse Flows', href: '/docs/observability#victoriametrics' },
-    ],
-  },
-  {
-    title: 'Appliance & Telemetry',
-    icon: HardDrive,
-    items: [
-      { title: 'Hardware Monitoring Overview', href: '/docs/hardware-telemetry' },
-      { title: 'HWMON Sensors (Temp/Fan/Volt)', href: '/docs/hardware-telemetry#hwmon' },
-      { title: 'SFP+/QSFP Optical DOM (ethtool)', href: '/docs/hardware-telemetry#optical-dom' },
-      { title: 'Diagnostic Shell & Serial Console', href: '/docs/hardware-telemetry#web-terminal' },
-    ],
-  },
-  {
-    title: 'GitOps & /etc Audit',
-    icon: GitBranch,
-    items: [
-      { title: 'GitOps Architecture', href: '/docs/gitops-audit' },
-      { title: 'Automated Git Versioning', href: '/docs/gitops-audit#versioning' },
-      { title: 'Etckeeper (/etc Git Audit & Diffs)', href: '/docs/gitops-audit#etckeeper', badge: 'Git' },
-      { title: 'Unified Diff Inspection', href: '/docs/gitops-audit#diff-inspection' },
-      { title: '1-Click Rollback Lifecycle', href: '/docs/gitops-audit#rollback' },
-    ],
-  },
-  {
-    title: 'API & Terraform',
-    icon: Code2,
-    items: [
-      { title: 'REST, SSE & IPC Reference', href: '/docs/api-reference' },
-      { title: 'Live Packet Stream (/events/packets)', href: '/docs/api-reference#packets' },
-      { title: 'Fleet ZTP & MCP Endpoints', href: '/docs/api-reference#fleet-mcp' },
-      { title: 'Privileged Agent Socket IPC', href: '/docs/api-reference#agent-socket' },
-      { title: 'Terraform / OpenTofu Provider', href: '/docs/api-reference#terraform', badge: 'IaC' },
-    ],
-  },
-  {
-    title: 'Theming & Ecosystem',
-    icon: Palette,
-    items: [
-      { title: 'Theme Architecture & Engine', href: '/docs/themes' },
-      { title: 'Creating Custom Themes', href: '/docs/themes#creating-themes' },
-      { title: 'Building a Theme Repository', href: '/docs/themes#theme-repositories' },
-      { title: 'Importing via Repo URL / File', href: '/docs/themes#importing' },
-      { title: 'Winnegans Compatibility', href: '/docs/themes#winnegans-compatibility' },
-    ],
-  },
-];
+/**
+ * Section icons, keyed by nav.yaml section title. nav.yaml carries no
+ * icon field; this map keeps the sidebar's look. Unknown sections fall
+ * back to BookOpen.
+ */
+const SECTION_ICONS: Record<string, LucideIcon> = {
+  'Getting Started': BookOpen,
+  'Deployment Topologies': Layers,
+  'Architecture & Engine': Cpu,
+  'High Availability (HA)': ArrowRightLeft,
+  'Ring-0 & Host Defense': Bug,
+  'Post-Quantum & VPN': KeyRound,
+  'Identity, OpenLDAP & SSO': Users,
+  'ZFS NAS & Vault Storage': Database,
+  'Kubernetes (K3s) & VOW': Layers,
+  'KVM & LXC Hypervisor': Boxes,
+  'Vigilante Autonomous SOC': Crosshair,
+  'Sovereign AI, MCP & CLI': Sparkles,
+  'Threat Defense & DNS': ShieldAlert,
+  'Migration Studio': FileCode,
+  'Live Observability': Activity,
+  'Appliance & Telemetry': HardDrive,
+  'GitOps & /etc Audit': GitBranch,
+  'API & Terraform': Code2,
+  'Theming & Ecosystem': Palette,
+};
 
 interface DocsSidebarProps {
+  nav: NavManifest;
   onClose?: () => void;
 }
 
-export function DocsSidebar({ onClose }: DocsSidebarProps) {
+export function DocsSidebar({ nav, onClose }: DocsSidebarProps) {
   const pathname = usePathname();
   const [search, setSearch] = useState('');
 
+  const guideCount = useMemo(() => {
+    const slugs = new Set<string>();
+    for (const section of nav.sections) {
+      for (const entry of section.entries) {
+        if (entry.status === 'live') slugs.add(entry.slug);
+      }
+    }
+    return slugs.size;
+  }, [nav]);
+
   const filteredNavigation = useMemo(() => {
-    if (!search.trim()) return DOCS_NAVIGATION;
+    if (!search.trim()) return nav.sections;
     const q = search.toLowerCase();
 
-    return DOCS_NAVIGATION.map((cat) => {
-      const matchingItems = cat.items.filter((item) =>
-        item.title.toLowerCase().includes(q)
-      );
-      if (matchingItems.length > 0 || cat.title.toLowerCase().includes(q)) {
-        return {
-          ...cat,
-          items: matchingItems.length > 0 ? matchingItems : cat.items,
-        };
-      }
-      return null;
-    }).filter(Boolean) as DocCategory[];
-  }, [search]);
+    return nav.sections
+      .map((section) => {
+        const matchingEntries = section.entries.filter((entry) =>
+          entry.title.toLowerCase().includes(q),
+        );
+        if (
+          matchingEntries.length > 0 ||
+          section.title.toLowerCase().includes(q)
+        ) {
+          return {
+            ...section,
+            entries:
+              matchingEntries.length > 0 ? matchingEntries : section.entries,
+          };
+        }
+        return null;
+      })
+      .filter(Boolean) as NavSection[];
+  }, [search, nav]);
 
   return (
     <aside className="w-full h-full flex flex-col bg-[var(--theme-bg)] border-r border-[var(--theme-border)]/80">
@@ -339,36 +128,51 @@ export function DocsSidebar({ onClose }: DocsSidebarProps) {
 
       {/* Nav Link Tree */}
       <nav aria-label="Documentation" className="flex-1 overflow-y-auto p-4 space-y-6 text-xs">
-        {filteredNavigation.map((cat) => {
-          const Icon = cat.icon;
+        {filteredNavigation.map((section) => {
+          const Icon = SECTION_ICONS[section.title] ?? BookOpen;
           return (
-            <div key={cat.title} className="space-y-1.5">
+            <div key={section.title} className="space-y-1.5">
               <div className="flex items-center gap-2 px-2 py-1 text-[var(--theme-text-muted)] font-semibold tracking-wider uppercase text-[11px]">
                 <Icon className="w-3.5 h-3.5 text-[var(--theme-accent-hover)]" />
-                <span>{cat.title}</span>
+                <span>{section.title}</span>
               </div>
               <ul className="space-y-0.5 ml-2 border-l border-[var(--theme-border)]/60 pl-2">
-                {cat.items.map((item) => {
-                  const isActive = pathname === item.href.split('#')[0];
+                {section.entries.map((entry: NavEntry) => {
+                  const href = siteEntryHref(entry);
+                  const isActive = pathname === href.split('#')[0];
                   return (
-                    <li key={item.title}>
-                      <Link
-                        href={item.href}
-                        onClick={onClose}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={`flex items-center justify-between px-2.5 py-1.5 rounded-md transition ${
-                          isActive
-                            ? 'bg-[var(--theme-accent)]/10 text-[var(--theme-accent-hover)] font-semibold border-l-2 border-[var(--theme-accent)] rounded-l-none'
-                            : 'text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-card)]/60'
-                        }`}
-                      >
-                        <span className="truncate">{item.title}</span>
-                        {item.badge && (
-                          <span className="text-[10px] px-1 py-0.5 rounded bg-[var(--theme-accent)]/20 text-[var(--theme-accent-hover)] font-mono">
-                            {item.badge}
-                          </span>
-                        )}
-                      </Link>
+                    <li key={`${entry.slug}#${entry.anchor ?? ''}:${entry.title}`}>
+                      {entry.status === 'live' ? (
+                        <Link
+                          href={href}
+                          onClick={onClose}
+                          aria-current={isActive ? 'page' : undefined}
+                          className={`flex items-center justify-between px-2.5 py-1.5 rounded-md transition ${
+                            isActive
+                              ? 'bg-[var(--theme-accent)]/10 text-[var(--theme-accent-hover)] font-semibold border-l-2 border-[var(--theme-accent)] rounded-l-none'
+                              : 'text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-card)]/60'
+                          }`}
+                        >
+                          <span className="truncate">{entry.title}</span>
+                          {entry.badge && (
+                            <span className="text-[10px] px-1 py-0.5 rounded bg-[var(--theme-accent)]/20 text-[var(--theme-accent-hover)] font-mono">
+                              {entry.badge}
+                            </span>
+                          )}
+                        </Link>
+                      ) : (
+                        <span
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded-md text-[var(--theme-text-muted)]/50"
+                          title="Guide not migrated yet"
+                        >
+                          <span className="truncate">{entry.title}</span>
+                          {entry.badge && (
+                            <span className="text-[10px] px-1 py-0.5 rounded bg-[var(--theme-accent)]/10 text-[var(--theme-text-muted)] font-mono">
+                              {entry.badge}
+                            </span>
+                          )}
+                        </span>
+                      )}
                     </li>
                   );
                 })}
@@ -381,7 +185,7 @@ export function DocsSidebar({ onClose }: DocsSidebarProps) {
       {/* Footer Status */}
       <div className="p-3 border-t border-[var(--theme-border)]/80 text-[11px] text-[var(--theme-text-muted)] flex items-center justify-between">
         <span className="font-mono">Axonwall {RELEASE_TAG}</span>
-        <span className="text-[var(--theme-accent-hover)] font-medium">30 Guides</span>
+        <span className="text-[var(--theme-accent-hover)] font-medium">{guideCount} Guides</span>
       </div>
     </aside>
   );
