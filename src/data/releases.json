@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.17.2",
+    "date": "2026-12-05",
+    "tag": "Patch Release",
+    "highlights": [
+      "Kea DHCPv4/v6 Stale PID Recovery, Socket Watcher & Unbound Hardening: Automatically removes empty or stale /var/lib/kea/kea-leases{4,6}.csv.pid files before restarting Kea (preventing DHCPSRV_MEMFILE_FAILED_TO_OPEN boot failures), scopes the 00000000:0043 wildcard bypass in keaMissingRunningInterfaceSockets strictly to interfaces: [\"*\"] so third-party dnsmasq sockets cannot blind the healer, and runs systemctl reset-failed unbound before reload-or-restart.",
+      "Debian 13 SSSD Responder Socket & Suricata Logrotate Fixes: Automatically disables and resets conflicting socket-activated SSSD responder units (sssd-{nss,pam,ssh,sudo,autofs,pac}.socket) in restartSSSD() so SSSD starts cleanly with services = nss, pam, ssh, and hardens Debian's /etc/logrotate.d/suricata postrotate script on startup to guard [ -s /var/run/suricata.pid ].",
+      "Users & Groups Edit Preservation & Web UI Filtering: Updated UserManager.UpdateUser and validateRequestedUserGroups in axonwalld to preserve a user's existing privileged/system POSIX groups during edits while continuing to block newly added ones, and filtered system, role (axonwall-*), and primary groups from the Web Console Supplementary POSIX Groups picker.",
+      "Kea-Backed lxc Extension Plugin Parity: Added the optional lxc extension plugin (Kea DHCPv4 on lxcbr0 10.0.3.0/24 instead of dnsmasq) with full TypeScript (@axonwall/lib) and Go (axonwalld) manifest parity and managedServices allowlist support."
+    ]
+  },
+  {
     "version": "0.17.1",
     "date": "2026-12-05",
     "tag": "Patch Release",

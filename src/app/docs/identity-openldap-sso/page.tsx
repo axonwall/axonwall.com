@@ -87,10 +87,10 @@ export default function IdentityOpenLdapSsoDocPage() {
             <p className="text-[var(--theme-text-muted)] leading-relaxed">
               Configures <code className="text-[var(--theme-text)] font-mono">/etc/sssd/sssd.conf</code> (<code className="font-mono">files sss</code>{' '}
               in <code className="font-mono">nsswitch.conf</code> + <code className="font-mono">pam_mkhomedir.so</code>,
-              with automatic 15s NSS mirroring on musl/Alpine) and installs{' '}
+              with automatic 15s NSS mirroring on musl/Alpine) and automatically disables conflicting Debian 13 socket-activated SSSD responder units (<code className="font-mono">sssd-nss.socket</code>, <code className="font-mono">sssd-pam.socket</code>, <code className="font-mono">sssd-ssh.socket</code>) when managing <code className="font-mono">services = nss, pam, ssh</code>. Also installs{' '}
               <code className="text-[var(--theme-text)] font-mono">/usr/local/bin/axonwall-ssh-authorizedkeys</code> so{' '}
               <code className="text-[var(--theme-text)] font-mono">sshd</code> resolves <code className="text-[var(--theme-text)] font-mono">sshPublicKey</code>{' '}
-              attributes directly from LDAP. Once an unlocked <code className="font-mono">admin</code> exists,{' '}
+              attributes directly from LDAP. User edits preserve existing privileged/system POSIX groups while filtering system, role (<code className="font-mono">axonwall-*</code>), and primary groups out of the Web Console Supplementary POSIX Groups picker. Once an unlocked <code className="font-mono">admin</code> exists,{' '}
               <code className="text-[var(--theme-text)] font-mono">disableRootSshWhenAdminExists: true</code> automatically
               disables direct <code className="font-mono">PermitRootLogin</code> while preserving emergency{' '}
               <code className="font-mono">scrypt</code> break-glass recovery.

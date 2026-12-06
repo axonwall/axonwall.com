@@ -198,7 +198,9 @@ export default function KvmLxcHypervisorDocPage() {
           For near-zero overhead Linux system services that share the hardened Axonwall kernel while retaining full{' '}
           <code className="text-[var(--theme-text)] font-mono">systemd</code> / OpenRC init userlands,{' '}
           <code className="text-[var(--theme-accent-hover)] font-mono">LxcContainerSchema</code> provisions isolated containers (<code className="text-[var(--theme-text)] font-mono">ctid</code>{' '}
-          <code className="text-[var(--theme-text)] font-mono">100–99999</code>) directly onto native OpenZFS filesystem datasets:
+          <code className="text-[var(--theme-text)] font-mono">100–99999</code>) directly onto native OpenZFS filesystem datasets. The optional{' '}
+          <code className="text-[var(--theme-accent-hover)] font-mono">lxc</code> extension plugin backs <code className="font-mono">lxcbr0</code> (<code className="font-mono">10.0.3.0/24</code>) with Kea DHCPv4 instead of{' '}
+          <code className="font-mono">lxc-net</code> <code className="font-mono">dnsmasq</code> to avoid UDP/67 (DHCP) and UDP/53 (Unbound DNS) port conflicts:
         </p>
 
         <div tabIndex={0} role="region" aria-label="Scrollable table" className="overflow-x-auto rounded-xl border border-[var(--theme-border)]">
