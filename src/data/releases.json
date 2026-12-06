@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.17.3",
+    "date": "2026-12-06",
+    "tag": "Patch Release",
+    "highlights": [
+      "BPF-LSM Container Runtime Allowlist & K3s MEMLOCK Fix: Added K3s bundled runc (/var/lib/rancher/k3s/data/current/bin/runc and dynamic data/*/bin/runc discovery), k3s, lxc-start, lxc-execute, crun, and tc to LsmGuardManager's trusted BPF loader allowlist with live RefreshAllowlist() around K3s restarts, and added LimitMEMLOCK=infinity to k3s.service and k3s-agent.service so K3s pods never hit cgroup BPF load EPERM.",
+      "Single-Node K3s Etcd Peer IP Drift & VOW Operator Bootstrap: Updated maybeHealSingleNodeEtcdPeerIpDrift to detect standalone cluster-init nodes via k3sConfigJoinsRemoteServer (even when HA VRRP uses role: backup with empty peerAddress) with a 12s probe window, and updated ApplyVowConfig to stage daemon-trusted 01-axonwall-vow-operators.yaml (HelmChart installers for ArgoCD/FluxCD) when VOW manifests declare argoproj.io or toolkit.fluxcd.io CRs.",
+      "Unbound 0-Byte root.key Self-Heal & Btrfs @var_lib_rancher Subvolume: Added ensureUnboundRootKeyAt in axonwalld to automatically restore truncated 0-byte /var/lib/unbound/root.key files from /usr/share/dns/root.key before restarting Unbound, and isolated /var/lib/rancher into a dedicated @var_lib_rancher Btrfs subvolume with tighter Snapper retention limits in the Debian and Alpine installers.",
+      "Compiler, Controller, TUI & Packaging Hardening: Added dbus to Debian package dependencies and firstboot/postinst enablement, fixed LXC lxcbr0 bridge/NAT/Kea/Hosted-Edge return routes, decoupled extraWgInstances (wg6) from wireguard.enabled, fixed HAProxy mixed TCP frontends and OpenVPN multi-server DCO/devName collisions, and hardened axonwallctl/TUI/MCP/Web UI parity."
+    ]
+  },
+  {
     "version": "0.17.2",
     "date": "2026-12-05",
     "tag": "Patch Release",
