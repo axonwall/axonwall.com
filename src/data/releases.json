@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.18.0",
+    "date": "2026-12-06",
+    "tag": "Feature Release",
+    "highlights": [
+      "Unified Docs Submodule & Thin-Renderer Architecture: Consolidated all 32 MDX documentation guides into the dedicated axonwall/docs submodule rendered cleanly by axonwall.com, deduplicated redundant monorepo markdown guides, and hardened build-iso.yml to recompute and sign the prebuilt axonwall-docs-bundle SHA-256 checksums before release publishing.",
+      "Permanent lxc-net.service Masking & Kea/Unbound Port Isolation: Added maskAndStopLxcNet() and disableLxcNetBridgeAt() in axonwalld startup and service management, alongside systemctl mask --now lxc-net.service and USE_LXC_BRIDGE=\"false\" across postinst, ISO live hooks, and axonwall-update so lxc.service's Wants=lxc-net.service never starts dnsmasq on UDP :67/:53 across upgrades or reboots.",
+      "Release Tagger Cross-Hash Submodule Support: Updated scripts/release-tagger.sh to safely ignore the nested SHA-256 docs submodule directory when checking/staging axonwall.com while preserving explicit gitlink updates."
+    ]
+  },
+  {
     "version": "0.17.3",
     "date": "2026-12-06",
     "tag": "Patch Release",
