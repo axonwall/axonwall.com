@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.18.2",
+    "date": "2026-12-07",
+    "tag": "Patch Release",
+    "highlights": [
+      "Multi-DC Headscale Mesh VPN UI: Added a Multi-Site Mesh Readiness strip, 1-click Always-On Multi-DC WAN preset, Auto-Close Window safety guard, and a new Site-to-Site & Gateways tab (/vpn/mesh) with 1-click pending route approval, reusable gateways pre-auth key provisioning, and safe subnet-router command generation.",
+      "Multi-DC Headscale & Split Deployment Docs: Published a dedicated Multi-DC Headscale Mesh VPN & HA Coordination guide (/docs/headscale-mesh-vpn), split the 3-tier deployment guides with explicit multi-machine bring-up order, and added a complete Bare-Metal UKI Edge Host preparation runbook (ESP/cidata, diskless iPXE, and BMC Virtual Media).",
+      "CI & Offline Docs Bundle Reliability: Updated scripts/build-docs-bundle.sh to build directly inside axonwall.com with trap-based backup/restore (packaging all 34 guides cleanly) and serialized vigilante_lib node:test execution (--test-concurrency=1) to eliminate Node 22 IPC flakiness."
+    ]
+  },
+  {
     "version": "0.18.1",
     "date": "2026-12-06",
     "tag": "Patch Release",
