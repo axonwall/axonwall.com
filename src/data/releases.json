@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.18.1",
+    "date": "2026-12-06",
+    "tag": "Patch Release",
+    "highlights": [
+      "fix(docs,ui): replace 10.11.5.x with generic 10.0.0.x",
+      "fix(ui): pass ?kind=vm in Hosted Edge console link",
+      "fix(ui): recover gracefully when reverse proxy drops long Hosted Edge apply response",
+      "fix(ui): map theme palette to Tailwind v4 CSS tokens and fix switcher toggle",
+      "feat(ui): add Hosted Edge settings page at /compute/hosted-edge",
+      "feat(libvirt): support Hosted Edge UKI VM 100 on libvirt runtime (phase 4)",
+      "feat(libvirt): add native-to-libvirt runtime migration tool (phase 3)",
+      "feat(libvirt): add opt-in libvirt runtime backend plugin (phase 2)",
+      "feat(virt-manager): add virt-manager-style VM hardware editor plugin (phase 1)",
+      "chore(docs): update axonwall.com submodule to SHA-1 axonwall/docs"
+    ]
+  },
+  {
     "version": "0.18.0",
     "date": "2026-12-06",
     "tag": "Feature Release",
