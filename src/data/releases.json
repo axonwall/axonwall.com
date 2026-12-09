@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.18.3",
+    "date": "2026-12-09",
+    "tag": "Patch Release",
+    "highlights": [
+      "Added dedicated HAProxy & Edge 443 SNI Multiplexer UI (/routing/haproxy) with 1-click Caddy + K3s Ingress routing and TCP SNI hostRules compilation.",
+      "Added multi-connection WireGuard management (wg1-wg99) and direct .conf file/text import with safety validation to /vpn/wireguard.",
+      "Allowed node-label arrays in axonwalld K3s config.yaml bundle validation so K3s + HAProxy/WireGuard applies succeed cleanly."
+    ]
+  },
+  {
     "version": "0.18.2",
     "date": "2026-12-07",
     "tag": "Patch Release",
