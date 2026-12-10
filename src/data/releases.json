@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.18.4",
+    "date": "2026-12-10",
+    "tag": "Patch Release",
+    "highlights": [
+      "fixing preflight",
+      "ci(iso): build only the unified ISO (drop redundant standalone vault ISOs)",
+      "fix(daemon): add decknexus extension definition to plugins.go for manifest parity",
+      "feat(plugins): add bgp-looking-glass plugin and decknexus packaging",
+      "chore(plugins): bump plugins submodule (decknexus groupCreationPolicy=disabled by default)",
+      "feat(plugins): register decknexus as default-enabled builtin plugin",
+      "fix(ci,docker): checkout submodules and copy plugins/ into builder images",
+      "chore(plugins): include decknexus in curated plugin catalog"
+    ]
+  },
+  {
     "version": "0.18.3",
     "date": "2026-12-09",
     "tag": "Patch Release",
