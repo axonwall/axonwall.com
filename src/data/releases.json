@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.19.0",
+    "date": "2026-12-10",
+    "tag": "Feature Release",
+    "highlights": [
+      "Added DeckNexus containerization (Dockerfile.decknexus) and Kubernetes Helm chart (deploy/k8s/helm/decknexus) for K3s Ingress deployment behind ingress-nginx.",
+      "Registered decknexus as a default-enabled builtin plugin with OpenLDAP LDAPS integration and disabled group editing by default to focus on user device enablement.",
+      "Streamlined ISO CI (build-iso.yml) to build only the Unified Hybrid ISO (NGFW, Minimal, Vault S3, K3s Storage) and fixed ci-preflight.test.ts timeout under parallel turbo load."
+    ]
+  },
+  {
     "version": "0.18.4",
     "date": "2026-12-10",
     "tag": "Patch Release",
