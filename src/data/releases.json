@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.19.1",
+    "date": "2026-12-11",
+    "tag": "Patch Release",
+    "highlights": [
+      "docs"
+    ]
+  },
+  {
     "version": "0.19.0",
     "date": "2026-12-10",
     "tag": "Feature Release",
