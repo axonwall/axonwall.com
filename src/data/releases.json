@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.19.2",
+    "date": "2026-12-12",
+    "tag": "Patch Release",
+    "highlights": [
+      "build(deps): bump alpine from 3.23 to 3.25 in /packaging/alpine",
+      "fix(packaging): move Alpine builder pin into a Dockerfile for Dependabot",
+      "build(deps): bump victoriametrics/victoria-metrics to v1.158.0",
+      "build(deps): bump actions/setup-node from 7.1.0 to 7.2.0",
+      "build(deps): bump golang.org/x/sys, x/crypto, and clickhouse-go",
+      "build(deps): bump jose, ws, tailwind-merge, @types/react, fast-xml-parser"
+    ]
+  },
+  {
     "version": "0.19.1",
     "date": "2026-12-11",
     "tag": "Patch Release",
