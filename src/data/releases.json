@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.28.0",
+    "date": "2026-12-24",
+    "tag": "Architecture Split Release",
+    "highlights": [
+      "Axonwall Proper: repository slimmed to the self-contained pure-Go PID 1 firewall binary (CGO_ENABLED=0), Zero-Shell UEFI UKI builder (packaging/edge-uki), standalone @axonwall/uki-sdk (sdk/ts), and terraform-provider-axonwall.",
+      "Standalone UKI API v1: dual-mode TLS 1.3 HTTPS (-api-listen) and Hub WS tunnel serving /openapi.json and /api/v1/* with 60s commit-confirm rollback.",
+      "Ecosystem OS Split to EluvixOS (https://eluvix.com): full appliance OS, Web Console, K3s, OpenZFS, OpenLDAP, plugins, Helm charts, and visual Axonwall Studio now live at https://github.com/Eluvixos/eluvixos."
+    ]
+  },
+  {
     "version": "0.27.0",
     "date": "2026-12-23",
     "tag": "Feature Release",
@@ -548,7 +558,7 @@
     "tag": "Patch Release",
     "highlights": [
       "Signed kexec_file_load Fast Reboots: Added signed kexec_file_load fast reboot support across Edge UKI and full appliances, bypassing firmware POST/BIOS delays while preserving cryptographic boot integrity.",
-      "74-Finding Security Audit Remediation: Completed full-stack security hardening across axonwalld, axonwall-controller, axonwall-console, and the Web UI—enforcing IMDS opt-in and wss-only hub URLs, atomic canonical config writes, hardened login authentication, secret redaction, and strict TypeScript/Go build hygiene.",
+      "74-Finding Security Audit Remediation: Completed full-stack security hardening across axonwalld, axonwall-controller, axonwall-console, and the Web UI\u2014enforcing IMDS opt-in and wss-only hub URLs, atomic canonical config writes, hardened login authentication, secret redaction, and strict TypeScript/Go build hygiene.",
       "Directory, OpenLDAP & Vigilante Sync: Added slapd_bootstrap.go, vigil_sync.go, vigil-sync.js, and the vigil CLI for automated OpenLDAP directory synchronization, HA PKI integration, and LDAP-backed Vigilante authorization.",
       "OPNsense Importer & Compiler Enhancements: Expanded the OPNsense XML importer (HAProxy, virtual IPs, aliases, firewall/NAT rules) with comprehensive unit tests, and enhanced nftables, HAProxy, Vigilante, and virtualization compilers."
     ]
@@ -690,7 +700,7 @@
     "tag": "Feature Release",
     "highlights": [
       "Btrfs + Snapper Root Boot Architecture (installMode: \"btrfs\"): First-class in-kernel Copy-on-Write alternative to ZFSBootMenu across kernel config (CONFIG_BTRFS_FS=y), Debian 13 & Alpine ISOs (btrfs-progs, snapper), axonwall-console --install TUI, unified axonwall-install ([3] Btrfs + Snapper Root), Cloud-Init, axonwall-update --btrfs, axonwalld (/v1/system/btrfs), Kernel Studio pre-kernel snapshots, axonwall-tui (Btrfs Snapper tab), axonwallctl, and Web Console (/system/updates & /system/power). Supports single-disk compress=zstd:1 or automatic multi-disk native Btrfs RAID-1 (-d raid1 -m raid1), flat subvolume isolation (@, @snapshots, @var_log, @var_lib_axonwall or LUKS2 axon_data), GRUB2 Axonwall Btrfs Snapshots submenu (omitting grubenv/save_env sparse-file writes), and atomic flat-subvolume rollback via axonwall-btrfs-grub.",
-      "Minimal Reduced-Attack-Surface Edition (minimal) & On-Demand Role/Plugin Provisioning: Fourth unified edition alongside axonwall, vault, and k3s-storage across GRUB2/ISOLINUX menus, TUI/shell/Debian d-i (preseed-minimal.cfg) installers, Cloud-Init, axonwall-update, and dedicated axonwall-minimal_*.deb packages—with clean on-demand installation of Core Roles & Plugins via /system/plugins, axonwallctl plugin, and /v1/system/plugins/action.",
+      "Minimal Reduced-Attack-Surface Edition (minimal) & On-Demand Role/Plugin Provisioning: Fourth unified edition alongside axonwall, vault, and k3s-storage across GRUB2/ISOLINUX menus, TUI/shell/Debian d-i (preseed-minimal.cfg) installers, Cloud-Init, axonwall-update, and dedicated axonwall-minimal_*.deb packages\u2014with clean on-demand installation of Core Roles & Plugins via /system/plugins, axonwallctl plugin, and /v1/system/plugins/action.",
       "Plugin Bundled Binaries & 23-Plugin Catalog (5 Core Roles + 18 Extension Plugins): SHA-256-verified bundled binary archives extracted fail-closed into per-plugin bin/ directories with automatic interactive-shell PATH snippets (plugin_shell.go). Migrated k3s & k9s into core-k3s and vim & neovim into cli-workstation, and added cli-emacs, cli-emacs-doom, and cli-emacs-spacemacs.",
       "Expanded Ring-0 eBPF Visualizations & Live Kernel BPF Inventory (/reporting/ebpf, /reporting/flows, /v1/ebpf/overview): Added six live telemetry visualizers (EbpfDataplaneCharts, EbpfFlowTopologyMap, EbpfKernelInventoryPanel, EbpfCrossDutyVisualizer, EbpfSecurityVisualizer + ThreatSketchWaveform, FlowsLiveVisualStrip) backed by CollectKernelBpfInventory() enumerating live kernel BPF programs & maps.",
       "Full-Stack Security Hardening (Rounds 3, 4 & v0.12.4 Deep-Dive) & Next.js 16 Stack Rollup: DNS/IP/redirect SSRF guard (ssrf-guard.ts), CSRF X-Forwarded-Host + same-origin proof checks, /api/auth/gateway bypass fix, live .password_changed enforcement, OIDC nonce/proxy fixes, immediate break-glass MFA reset, 8-field secret redaction, honest ClickHouse Data Lake & daemon-down UI states, SSSD shell allowlists, HelmChart/Samba/LIO/MinIO/QEMU/LXC validators, MCP audit secret redaction, pure-Go Netlink over/wildcard/chunked sets in axonwall-satellite, safe POSIX awk symlink validation in axonwall-update, Next.js 16 (--webpack), TypeScript 7, Turbo, Go & Docker updates."
@@ -747,8 +757,8 @@
     ]
   },
   {
-    "version": "v0.11.69 – v0.11.71",
-    "date": "November 13–15, 2026",
+    "version": "v0.11.69 \u2013 v0.11.71",
+    "date": "November 13\u201315, 2026",
     "tag": "Arch Parity, Rootless Dev & Installer Safety",
     "highlights": [
       "Arch / Omarchy Linux Parity & Zero-Config Rootless Dev Sandbox (.axonwall-dev/): Run axonwalld, Web Console, and axonwallctl inside a workspace-local rootless sandbox, with Arch Linux distro detection, pacman upgrades, /proc/config.gz kernel audit fallback, Cloud-Init symlink guards, and dev CSRF/auth hardening.",
@@ -761,13 +771,13 @@
     "date": "2026-11-13",
     "tag": "Latest Stable",
     "highlights": [
-      "Triple-Edition Unified Bootloader Menus: Debian 13 UEFI GRUB & BIOS ISOLINUX and Alpine UEFI GRUB & BIOS Syslinux menus expose all three appliance editions directly at boot—Standard NGFW (axonwall), Immutable Vault S3 (vault), and Barebones K3s + Storage (k3s-storage).",
+      "Triple-Edition Unified Bootloader Menus: Debian 13 UEFI GRUB & BIOS ISOLINUX and Alpine UEFI GRUB & BIOS Syslinux menus expose all three appliance editions directly at boot\u2014Standard NGFW (axonwall), Immutable Vault S3 (vault), and Barebones K3s + Storage (k3s-storage).",
       "CI Preseed & Branding Parity Checks: Enforced automated package and systemd-enable consistency verification across Vault and K3s-Storage Debian installer preseeds in release builds."
     ]
   },
   {
-    "version": "v0.11.66 – v0.11.67",
-    "date": "November 11–12, 2026",
+    "version": "v0.11.66 \u2013 v0.11.67",
+    "date": "November 11\u201312, 2026",
     "tag": "Barebones K3s + Storage Profile",
     "highlights": [
       "Barebones K3s + OpenZFS/OpenEBS Storage Host Profile (k3s-storage): Headless compute + storage edition enabling core-k3s and core-nas cleanly in host mode (core-firewall=false) with pre-staged OpenEBS ZFS-LocalPV CSI manifests, minimal host nftables, and server/agent cluster join.",
@@ -775,11 +785,11 @@
     ]
   },
   {
-    "version": "v0.11.64 – v0.11.65",
-    "date": "November 10–11, 2026",
+    "version": "v0.11.64 \u2013 v0.11.65",
+    "date": "November 10\u201311, 2026",
     "tag": "BPF_TOKEN, Dual XDP & 9x Import",
     "highlights": [
-      "Linux 6.9+ BPF_TOKEN_CREATE Unprivileged UserNS Delegation & 5-Hook CO-RE BPF-LSM Mediator: Added lsm/bpf_token_create and lsm/bpf_token_cmd Ring-0 hooks plus isolated /run/axonwall/bpffs-tokens/<profile> superblocks—empowering rootless K3s (hostUsers: false) pods and unprivileged LXC containers to load safe XDP/TC/Socket networking eBPF while vetoing kprobe/tracepoint/lsm bpf_probe_read_kernel() host memory reads.",
+      "Linux 6.9+ BPF_TOKEN_CREATE Unprivileged UserNS Delegation & 5-Hook CO-RE BPF-LSM Mediator: Added lsm/bpf_token_create and lsm/bpf_token_cmd Ring-0 hooks plus isolated /run/axonwall/bpffs-tokens/<profile> superblocks\u2014empowering rootless K3s (hostUsers: false) pods and unprivileged LXC containers to load safe XDP/TC/Socket networking eBPF while vetoing kprobe/tracepoint/lsm bpf_probe_read_kernel() host memory reads.",
       "Dual-Stack IPv4/IPv6 + 802.1Q/802.1ad QinQ VLAN, LPM CIDR & TCP SYN-Flood XDP Engine: Upgraded Ring-0 XDP with 2-layer VLAN peeling, BPF_MAP_TYPE_LRU_HASH dual-stack flow accounting, BPF_MAP_TYPE_LPM_TRIE CIDR subnet & exact-host TTL XDP_DROP blocklists, per-source Ring-0 TCP SYN-flood PPS rate limiting, and complete axonwallctl ebpf <overview|tokens|xdp-blocks|xdp-drop|xdp-unblock|syn-limit|render-k3s> commands.",
       "Expanded 16-Scope / 16-Resource / 24-Tool MCP Server & 9-Vendor Unified Appliance Importer: Full Model Context Protocol coverage across Firewall, Ring-0 eBPF & BPF_TOKEN_CREATE, KVM/Libvirt/LXC (snapshots, linked clones, live migration, QGA, Libvirt XML), K3s (Cilium eBPF CNI + Etcd S3 snapshots), OpenZFS NAS (Special NVMe VDEVs, AES-256-GCM encryption, Checkpoints/TRIM, Time Machine, Cloud Sync), and non-destructive Proxmox VE 8.x + TrueNAS SCALE migration.",
       "Coroot-Grade eBPF APM & Cross-Duty Kernel Telemetry (coroot-ebpf-apm): Zero-instrumentation L7 HTTP/gRPC/SQL/Redis/Kafka dissection, optional TLS uprobes, 99 Hz continuous FlameGraphs, automated RCA checks, and deep OpenZFS /proc/spl/kstat/zfs ARC/L2ARC/ZIL + KVM vnet/tap telemetry.",
@@ -847,8 +857,8 @@
     ]
   },
   {
-    "version": "v0.11.28 – v0.11.30",
-    "date": "October 14–17, 2026",
+    "version": "v0.11.28 \u2013 v0.11.30",
+    "date": "October 14\u201317, 2026",
     "tag": "Ring-0 Defense & HA PKI",
     "highlights": [
       "Ghost-in-the-Ring & 8-Engine Malware Hunter: rkhunter, chkrootkit, ClamAV, AIDE, YARA, Lynis, unhide, and debsums paired with Ring-0 BPF_LSM lockdown, /proc/kcore prog_idr walks, and Silicon PMU LBR telemetry.",
@@ -857,7 +867,7 @@
     ]
   },
   {
-    "version": "v0.11.24 – v0.11.27",
+    "version": "v0.11.24 \u2013 v0.11.27",
     "date": "October 2026",
     "tag": "Super TUI, VOW & PQ-VPN",
     "highlights": [

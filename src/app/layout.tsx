@@ -3,9 +3,9 @@ import './globals.css';
 import { RELEASE_TAG } from '@/lib/release';
 
 export const metadata: Metadata = {
-  title: 'Axonwall | Sovereign Linux NGFW, OpenZFS NAS, K3s, KVM & Autonomous AI SOC',
+  title: 'Axonwall | Pure-Go Zero-Shell UEFI UKI Firewall & Standalone Dataplane',
   description:
-    `Axonwall ${RELEASE_TAG}: Lean Router/NGFW Core Linux 6.12 LTS Firewall with 60 modular plugins & 5 Curated Starter Packs, multi-core nftables, Custom Hardened Kernels, CO-RE BPF-LSM Ring-0 exploit guard, ZFSBootMenu & Btrfs + Snapper Root, Minimal Edition, 2-Host HA, OpenZFS NAS, K3s + Browser K9s, KVM/LXC, Vigilante Autonomous SOC, On-Demand AI Copilot, Offline Docs & Guardrailed MCP AI.`,
+    `Axonwall ${RELEASE_TAG}: Self-contained pure-Go PID 1 firewall binary, Zero-Shell UEFI Unified Kernel Image (UKI) builder, netlink nftables, WireGuard, VRRP, opt-in eBPF threat harvester, and mTLS OpenAPI v1. Flagship Ecosystem OS & Axonwall Studio: EluvixOS (eluvix.com).`,
   keywords: [
     'Axonwall',
     'Linux firewall',
