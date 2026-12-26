@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.30.0",
+    "date": "2026-12-26",
+    "tag": "Feature Release",
+    "highlights": [
+      "Zero-FS pure-Go AXNVLT01 raw Edge Vault store & HA witness engine (dual A/B superblocks, 4 MiB index slots, torn-superblock recovery)",
+      "IOPRIO_CLASS_IDLE + FADV_DONTNEED background writer with VRRP-aware pacing and bulk vm-deltas pause on MASTER",
+      "Authenticated /api/v1/vault/* API with per-node/per-tier quotas, retention, fail-closed SHA-256 + Ed25519 verification, and LKG policy persistence"
+    ]
+  },
+  {
     "version": "0.29.0",
     "date": "2026-12-24",
     "tag": "Feature Release",
