@@ -282,7 +282,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[var(--theme-bg)]/95 border-b border-[var(--theme-border)]/80">
+    <header className="sticky top-0 z-50 axon-brickwall-subtle border-b border-emerald-500/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between" ref={navRef}>
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 group shrink-0">

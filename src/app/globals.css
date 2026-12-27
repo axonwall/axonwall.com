@@ -82,6 +82,32 @@ body {
     linear-gradient(to bottom, color-mix(in srgb, var(--theme-accent, #10b981) 5%, transparent) 1px, transparent 1px);
 }
 
+/*
+ * Fortified Brickwall masonry background utilities (matching Logo.tsx & og-image.svg).
+ * Running-bond 96×48 SVG tile with alternating emerald (#10b981) & cyan (#06b6d4) mortar.
+ */
+.axon-brickwall {
+  background-color: #060a12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Crect x='1' y='1' width='46' height='22' rx='2' fill='%230b1322' fill-opacity='0.65' stroke='%2310b981' stroke-opacity='0.19' stroke-width='1'/%3E%3Crect x='49' y='1' width='46' height='22' rx='2' fill='%230f172a' fill-opacity='0.6' stroke='%2306b6d4' stroke-opacity='0.15' stroke-width='1'/%3E%3Crect x='-23' y='25' width='46' height='22' rx='2' fill='%230f172a' fill-opacity='0.6' stroke='%2306b6d4' stroke-opacity='0.15' stroke-width='1'/%3E%3Crect x='25' y='25' width='46' height='22' rx='2' fill='%230b1322' fill-opacity='0.65' stroke='%2310b981' stroke-opacity='0.19' stroke-width='1'/%3E%3Crect x='73' y='25' width='46' height='22' rx='2' fill='%230f172a' fill-opacity='0.6' stroke='%2306b6d4' stroke-opacity='0.15' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 96px 48px;
+}
+
+.axon-brickwall-hero {
+  background-color: #060a12;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 50% 15%, rgba(16, 185, 129, 0.20) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 85% 85%, rgba(6, 182, 212, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 15% 80%, rgba(16, 185, 129, 0.10) 0%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Crect x='1' y='1' width='46' height='22' rx='2' fill='%230b1322' fill-opacity='0.62' stroke='%2310b981' stroke-opacity='0.22' stroke-width='1'/%3E%3Crect x='49' y='1' width='46' height='22' rx='2' fill='%230f172a' fill-opacity='0.58' stroke='%2306b6d4' stroke-opacity='0.17' stroke-width='1'/%3E%3Crect x='-23' y='25' width='46' height='22' rx='2' fill='%230f172a' fill-opacity='0.58' stroke='%2306b6d4' stroke-opacity='0.17' stroke-width='1'/%3E%3Crect x='25' y='25' width='46' height='22' rx='2' fill='%230b1322' fill-opacity='0.62' stroke='%2310b981' stroke-opacity='0.22' stroke-width='1'/%3E%3Crect x='73' y='25' width='46' height='22' rx='2' fill='%230f172a' fill-opacity='0.58' stroke='%2306b6d4' stroke-opacity='0.17' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 96px 48px;
+}
+
+.axon-brickwall-subtle {
+  background-color: #060b14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Crect x='1' y='1' width='46' height='22' rx='2' fill='%230b1322' fill-opacity='0.4' stroke='%2310b981' stroke-opacity='0.10' stroke-width='1'/%3E%3Crect x='49' y='1' width='46' height='22' rx='2' fill='%230f172a' fill-opacity='0.35' stroke='%2306b6d4' stroke-opacity='0.08' stroke-width='1'/%3E%3Crect x='-23' y='25' width='46' height='22' rx='2' fill='%230f172a' fill-opacity='0.35' stroke='%2306b6d4' stroke-opacity='0.08' stroke-width='1'/%3E%3Crect x='25' y='25' width='46' height='22' rx='2' fill='%230b1322' fill-opacity='0.4' stroke='%2310b981' stroke-opacity='0.10' stroke-width='1'/%3E%3Crect x='73' y='25' width='46' height='22' rx='2' fill='%230f172a' fill-opacity='0.35' stroke='%2306b6d4' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 96px 48px;
+}
+
 @keyframes pulseGlow {
   0%, 100% {
     box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);

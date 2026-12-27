@@ -20,6 +20,7 @@ import {
   Binary,
 } from 'lucide-react';
 import { Navbar } from '../../components/Navbar';
+import { CrossedAxesMark } from '../../components/AxeMotif';
 import { RELEASE_TAG } from '@/lib/release';
 
 export const metadata = {
@@ -47,22 +48,22 @@ const YAML_DOMAINS = [
 
 export default function StandaloneArchitecturePage() {
   return (
-    <div className="min-h-screen bg-[var(--theme-bg)] text-[var(--theme-text)] selection:bg-[var(--theme-selection-bg)] selection:text-[var(--theme-selection-text)]">
-      {/* Background glow header */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[650px] radial-glow pointer-events-none -z-10" />
-
+    <div className="min-h-screen bg-[#060a12] axon-brickwall text-[var(--theme-text)] selection:bg-[var(--theme-selection-bg)] selection:text-[var(--theme-selection-text)]">
       {/* Navigation */}
       <Navbar />
 
       {/* Main Architecture Content */}
       <main className="max-w-6xl mx-auto px-6 py-16 space-y-16">
         {/* Hero Section */}
-        <div className="text-center space-y-5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/30 text-[var(--theme-accent-hover)] text-xs font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent-hover)] animate-pulse" />
-            System Blueprint &amp; Technical Specification • {RELEASE_TAG}
+        <div className="relative overflow-hidden rounded-2xl border border-emerald-500/25 axon-brickwall-hero px-6 py-12 text-center space-y-5">
+          <div className="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.08]">
+            <CrossedAxesMark size="hero" />
           </div>
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-[var(--theme-text)] tracking-tight max-w-4xl mx-auto leading-tight">
+          <div className="relative z-10 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#060a12]/80 border border-emerald-500/35 text-[var(--theme-accent-hover)] text-xs font-semibold">
+            <CrossedAxesMark size="xs" />
+            <span>System Blueprint &amp; Technical Specification • {RELEASE_TAG}</span>
+          </div>
+          <h1 className="relative z-10 text-4xl sm:text-6xl font-extrabold text-[var(--theme-text)] tracking-tight max-w-4xl mx-auto leading-tight">
             The Linux-Native{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--theme-accent-hover)] via-teal-300 to-sky-400">
               Hyper-Converged Security Engine

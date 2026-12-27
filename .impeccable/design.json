@@ -22,11 +22,20 @@
       "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
     },
     "utilities": [
+      ".axon-brickwall",
+      ".axon-brickwall-hero",
+      ".axon-brickwall-subtle",
       ".radial-glow",
       ".radial-subtle",
       ".cyber-grid",
       ".cyber-grid-dense",
       ".animate-glow"
+    ],
+    "motifs": [
+      "CrossedAxesMark",
+      "SingleAxeBullet",
+      "AxeSectionDivider",
+      "AxeCornerAccent"
     ]
   },
   "brand": {

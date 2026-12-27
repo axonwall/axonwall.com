@@ -61,7 +61,7 @@ export function DocsLayoutShell({
   return (
     <div className="min-h-screen bg-[var(--theme-bg)] text-[var(--theme-text)] flex flex-col selection:bg-[var(--theme-selection-bg)] selection:text-[var(--theme-selection-text)]">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-[var(--theme-bg)]/90 border-b border-[var(--theme-border)]/80 h-16 shrink-0 flex items-center px-4 sm:px-8 justify-between">
+      <header className="sticky top-0 z-40 axon-brickwall-subtle border-b border-emerald-500/25 h-16 shrink-0 flex items-center px-4 sm:px-8 justify-between">
         <div className="flex items-center gap-4">
           <button
             ref={hamburgerRef}

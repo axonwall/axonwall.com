@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Navbar } from '../../components/Navbar';
 import { Logo } from '../../components/Logo';
+import { CrossedAxesMark } from '../../components/AxeMotif';
 import {
   GITHUB_RELEASE_URL,
   RELEASE_CHANGELOG,
@@ -158,18 +159,21 @@ export default function ReleasesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--theme-bg)] text-[var(--theme-text)] selection:bg-[var(--theme-selection-bg)] selection:text-[var(--theme-selection-text)]">
+    <div className="min-h-screen bg-[#060a12] axon-brickwall text-[var(--theme-text)] selection:bg-[var(--theme-selection-bg)] selection:text-[var(--theme-selection-text)]">
       <Navbar />
 
       <main id="main-content" className="max-w-7xl mx-auto px-6 py-16 space-y-20">
         {/* Hero Header */}
-        <section className="text-center max-w-4xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[color-mix(in_srgb,var(--theme-accent)_15%,var(--theme-bg))] border border-[color-mix(in_srgb,var(--theme-accent)_30%,transparent)] text-[var(--theme-accent)] text-xs font-semibold">
-            <span className="w-2 h-2 rounded-full bg-[var(--theme-accent)] motion-safe:animate-pulse" />
-            Latest Official Release: {RELEASE_TAG} ({RELEASE_DATE_LONG}) • Signed with RSA-4096 &amp; SHA-256
+        <section className="relative overflow-hidden rounded-2xl border border-emerald-500/25 axon-brickwall-hero px-6 py-12 text-center max-w-5xl mx-auto space-y-6">
+          <div className="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.08]">
+            <CrossedAxesMark size="hero" />
+          </div>
+          <div className="relative z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#060a12]/80 border border-emerald-500/35 text-[var(--theme-accent)] text-xs font-semibold">
+            <CrossedAxesMark size="xs" />
+            <span>Latest Official Release: {RELEASE_TAG} ({RELEASE_DATE_LONG}) • Signed with RSA-4096 &amp; SHA-256</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-[var(--theme-text)] tracking-tight">
+          <h1 className="relative z-10 text-4xl sm:text-6xl font-extrabold text-[var(--theme-text)] tracking-tight">
             Releases &amp; Installation Media
           </h1>
 

@@ -18,6 +18,12 @@ import {
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Logo } from '../components/Logo';
+import {
+  AxeCornerAccent,
+  AxeSectionDivider,
+  CrossedAxesMark,
+  SingleAxeBullet,
+} from '../components/AxeMotif';
 import { GITHUB_RELEASE_URL, RELEASE_TAG, RELEASE_VERSION } from '@/lib/release';
 
 const AXONWALL_PILLARS = [
@@ -73,7 +79,7 @@ const AXONWALL_PILLARS = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-100">
+    <div className="min-h-screen bg-[#060a12] axon-brickwall text-slate-100">
       <Navbar />
 
       <main>
@@ -97,10 +103,13 @@ export default function HomePage() {
         </div>
 
         {/* Hero */}
-        <section className="relative overflow-hidden border-b border-slate-800/80 py-20 md:py-28">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-mono text-emerald-300 mb-6">
-              <Binary className="w-3.5 h-3.5" />
+        <section className="relative overflow-hidden border-b border-emerald-500/25 axon-brickwall-hero py-20 md:py-28">
+          <div className="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.09]">
+            <CrossedAxesMark size="hero" />
+          </div>
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-[#060a12]/80 px-4 py-1.5 text-xs font-mono text-emerald-300 mb-6 backdrop-blur-xs">
+              <CrossedAxesMark size="xs" />
               <span>Axonwall {RELEASE_TAG} • Pure-Go Zero-Shell UEFI UKI Firewall</span>
             </div>
 
@@ -148,8 +157,10 @@ export default function HomePage() {
           </div>
         </section>
 
+        <AxeSectionDivider className="pt-12" />
+
         {/* 6 Real Pillars */}
-        <section className="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <h2 className="text-3xl font-extrabold text-white mb-3">
               Built for Zero-Surface Edge Security
@@ -165,14 +176,15 @@ export default function HomePage() {
                 <Link
                   key={item.title}
                   href={item.href}
-                  className="group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 hover:border-emerald-500/40 transition flex flex-col justify-between"
+                  className="group relative overflow-hidden rounded-2xl border border-slate-800/90 bg-[#080f1e]/85 backdrop-blur-xs p-6 hover:border-emerald-400/50 transition flex flex-col justify-between"
                 >
-                  <div>
+                  <AxeCornerAccent />
+                  <div className="relative z-10">
                     <div className="flex items-center justify-between mb-4">
                       <div className={`p-2.5 rounded-xl border ${item.accent}`}>
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-slate-700 bg-slate-950 text-slate-300">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-slate-700 bg-slate-950/90 text-slate-300">
                         {item.badge}
                       </span>
                     </div>
@@ -181,7 +193,7 @@ export default function HomePage() {
                     </h3>
                     <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
                   </div>
-                  <div className="mt-4 text-xs font-semibold text-emerald-400 inline-flex items-center gap-1">
+                  <div className="relative z-10 mt-4 text-xs font-semibold text-emerald-400 inline-flex items-center gap-1">
                     Learn more <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </Link>
@@ -190,15 +202,18 @@ export default function HomePage() {
           </div>
         </section>
 
+        <AxeSectionDivider className="pb-4" />
+
         {/* Quickstart */}
-        <section className="py-16 border-t border-slate-800/80 bg-slate-950/60">
+        <section className="py-16 border-y border-emerald-500/20 bg-[#050912]/75">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-              <div className="flex items-center gap-2 text-emerald-300 font-mono text-xs mb-3">
-                <Terminal className="w-4 h-4" />
+            <div className="group relative overflow-hidden rounded-2xl border border-slate-800 bg-[#080f1e]/85 p-6">
+              <AxeCornerAccent />
+              <div className="relative z-10 flex items-center gap-2 text-emerald-300 font-mono text-xs mb-3">
+                <CrossedAxesMark size="xs" />
                 <span>Build &amp; Run Standalone</span>
               </div>
-              <pre className="text-[11px] font-mono text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-4 overflow-x-auto leading-relaxed">
+              <pre className="relative z-10 text-[11px] font-mono text-slate-200 bg-slate-950/95 border border-slate-800 rounded-xl p-4 overflow-x-auto leading-relaxed">
 {`CGO_ENABLED=0 go test ./...
 CGO_ENABLED=0 go test -tags threat_harvester ./...
 CGO_ENABLED=0 go build -trimpath -o axonwall .
@@ -206,12 +221,13 @@ CGO_ENABLED=0 go build -trimpath -o axonwall .
 ./axonwall -standalone -api-listen 127.0.0.1:8443`}
               </pre>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-              <div className="flex items-center gap-2 text-sky-300 font-mono text-xs mb-3">
-                <Lock className="w-4 h-4" />
+            <div className="group relative overflow-hidden rounded-2xl border border-slate-800 bg-[#080f1e]/85 p-6">
+              <AxeCornerAccent />
+              <div className="relative z-10 flex items-center gap-2 text-sky-300 font-mono text-xs mb-3">
+                <CrossedAxesMark size="xs" />
                 <span>Build Custom UEFI UKI</span>
               </div>
-              <pre className="text-[11px] font-mono text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-4 overflow-x-auto leading-relaxed">
+              <pre className="relative z-10 text-[11px] font-mono text-slate-200 bg-slate-950/95 border border-slate-800 rounded-xl p-4 overflow-x-auto leading-relaxed">
 {`./packaging/edge-uki/build-edge-uki.sh \\
   --manifest uki-manifest.json \\
   --with-plugin ebpf-threat-harvester`}
@@ -220,8 +236,10 @@ CGO_ENABLED=0 go build -trimpath -o axonwall .
           </div>
         </section>
 
+        <AxeSectionDivider className="pt-12" />
+
         {/* Axonwall vs EluvixOS */}
-        <section className="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl font-extrabold text-white mb-3">
               Axonwall vs. EluvixOS
@@ -232,18 +250,22 @@ CGO_ENABLED=0 go build -trimpath -o axonwall .
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-emerald-500/40 bg-emerald-950/15 p-7 space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-bold text-white">Axonwall (This Repo)</h3>
+            <div className="group relative overflow-hidden rounded-2xl border border-emerald-500/45 axon-brickwall-subtle p-7 space-y-4">
+              <AxeCornerAccent />
+              <div className="relative z-10 flex items-center justify-between">
+                <h3 className="text-xl font-bold text-white flex items-center gap-2">
+                  <CrossedAxesMark size="sm" />
+                  <span>Axonwall (This Repo)</span>
+                </h3>
                 <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   Edge UKI
                 </span>
               </div>
-              <ul className="space-y-2.5 text-sm text-slate-300">
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />Pure-Go static PID 1 firewall binary (<code>nftables</code>, WireGuard, VRRP)</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />Zero-Shell Secure Boot UEFI UKI builder &amp; A/B <code>kexec</code></li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />OpenAPI 3.1.0 TLS 1.3 API, <code>@axonwall/uki-sdk</code> &amp; Terraform</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />Zero Node.js, Python, shell, or loadable kernel modules</li>
+              <ul className="relative z-10 space-y-2.5 text-sm text-slate-300">
+                <li className="flex gap-2"><SingleAxeBullet tone="emerald" className="mt-0.5" /><span>Pure-Go static PID 1 firewall binary (<code>nftables</code>, WireGuard, VRRP)</span></li>
+                <li className="flex gap-2"><SingleAxeBullet tone="emerald" className="mt-0.5" /><span>Zero-Shell Secure Boot UEFI UKI builder &amp; A/B <code>kexec</code></span></li>
+                <li className="flex gap-2"><SingleAxeBullet tone="emerald" className="mt-0.5" /><span>OpenAPI 3.1.0 TLS 1.3 API, <code>@axonwall/uki-sdk</code> &amp; Terraform</span></li>
+                <li className="flex gap-2"><SingleAxeBullet tone="emerald" className="mt-0.5" /><span>Zero Node.js, Python, shell, or loadable kernel modules</span></li>
               </ul>
             </div>
 
@@ -273,11 +295,12 @@ CGO_ENABLED=0 go build -trimpath -o axonwall .
         </section>
       </main>
 
-      <footer className="border-t border-slate-800/80 py-10 text-xs text-slate-500">
+      <footer className="border-t border-emerald-500/25 axon-brickwall-subtle py-10 text-xs text-slate-400">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <Logo />
-            <span>Axonwall — GPL-2.0-or-later</span>
+          <div className="flex items-center gap-2.5">
+            <Logo variant="icon" size="sm" showSubtext={false} />
+            <span className="text-slate-200 font-semibold">Axonwall</span>
+            <span className="text-slate-500">— GPL-2.0-or-later</span>
           </div>
           <div className="flex flex-wrap gap-5">
             <a href="https://github.com/axonwall/axonwall" className="hover:text-white">GitHub</a>

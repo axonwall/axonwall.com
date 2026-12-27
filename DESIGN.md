@@ -26,11 +26,18 @@ Source of truth: [`src/app/globals.css`](src/app/globals.css). Runtime theme var
 - **Code / monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace`
 - **Headings:** Tight negative tracking (`-0.025em` on `.mdx-content h1`/`h2`).
 
-## Surface & Motion Utilities
+## Surface, Brickwall & Axes Motif System
 
-- `.radial-glow` and `.radial-subtle`: Soft emerald/sky ambient hero glows.
-- `.cyber-grid` (`32px`) and `.cyber-grid-dense` (`16px`): Subtle grid backdrops.
-- `.animate-glow`: 3s `pulseGlow` emerald box-shadow pulse.
+Source of truth: [`src/app/globals.css`](src/app/globals.css) and [`src/components/AxeMotif.tsx`](src/components/AxeMotif.tsx).
+
+- **`.axon-brickwall`:** Full-page running-bond 96×48 SVG masonry over `#060a12` with alternating emerald (`#10b981`, `0.19`) and cyan (`#06b6d4`, `0.15`) mortar lines matching `Logo.tsx` and `og-image.svg`.
+- **`.axon-brickwall-hero`:** Fortified masonry layered under emerald (`rgba(16,185,129,0.20)`) and cyan (`rgba(6,182,212,0.14)`) radial ambient light for hero sections.
+- **`.axon-brickwall-subtle`:** Quieter masonry (`0.10`/`0.08` mortar opacity) for sticky headers, footers, docs chrome, and the Axonwall comparison card.
+- **`CrossedAxesMark` (`xs` | `sm` | `md` | `lg` | `hero`):** Twin crossed battle axes derived from `Logo.tsx` (emerald left blade `#34d399`, cyan right blade `#38bdf8`, forged slate hafts).
+- **`SingleAxeBullet` (`emerald` | `cyan`):** Compact 16×16 battle axe bullet for Axonwall feature lists.
+- **`AxeSectionDivider`:** Emerald→cyan gradient hairline split around a centered `CrossedAxesMark`.
+- **`AxeCornerAccent`:** Top-right crossed-axes card watermark (`opacity-[0.08]`, intensifies to `0.26` on hover).
+- `.radial-glow`, `.radial-subtle`, `.cyber-grid`, `.cyber-grid-dense`, `.animate-glow`: Legacy ambient/grid utilities retained for compatibility.
 - `@media (prefers-reduced-motion: reduce)`: Collapses all animations, transitions, and smooth scrolling.
 
 ## Layout & Brand Rules
