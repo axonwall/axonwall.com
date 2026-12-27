@@ -66,14 +66,14 @@ export function LobbyView({ services, onSelectView }: LobbyViewProps) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => onSelectView('diagnostics')}
-            className="px-3 py-1.5 rounded-lg bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] text-xs font-medium border border-[var(--theme-border)] flex items-center gap-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
+            className="px-3 py-1.5 rounded-lg bg-[var(--theme-card)] hover:bg-[var(--theme-border)] text-[var(--theme-text)] text-xs font-medium border border-[var(--theme-border)] flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
           >
             <Zap className="w-3.5 h-3.5 text-cyan-400" />
             <span>Trace Packet Flow</span>
           </button>
           <button
             onClick={() => onSelectView('firewall')}
-            className="px-3 py-1.5 rounded-lg bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-text)] text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
+            className="px-3 py-1.5 rounded-lg bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[var(--theme-text)] text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-ring)]"
           >
             <Flame className="w-3.5 h-3.5" />
             <span>Manage Rules &rarr;</span>
