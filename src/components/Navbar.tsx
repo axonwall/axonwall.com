@@ -28,7 +28,6 @@ import {
   Binary,
 } from 'lucide-react';
 import { Logo } from './Logo';
-import { ThemeSwitcher } from './ThemeSwitcher';
 import { RELEASE_TAG } from '@/lib/release';
 
 interface DropdownItem {
@@ -286,14 +285,14 @@ export function Navbar() {
     <header className="sticky top-0 z-50 bg-[var(--theme-bg)]/95 border-b border-[var(--theme-border)]/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between" ref={navRef}>
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <Logo variant="badge" size="sm" showSubtext={false} />
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+          <Logo variant="icon" size="sm" showSubtext={false} />
           <div className="flex items-baseline gap-1.5">
             <span className="font-bold text-lg text-[var(--theme-text)] tracking-tight group-hover:text-[var(--theme-accent-hover)] transition-colors">
               Axonwall
             </span>
             <span className="hidden sm:inline text-[10px] text-[var(--theme-accent-hover)] font-mono uppercase px-1.5 py-0.5 rounded bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20 font-semibold">
-              Linux + nftables
+              Pure-Go UKI
             </span>
           </div>
         </Link>
@@ -533,10 +532,8 @@ export function Navbar() {
           </Link>
         </nav>
 
-        {/* Right Actions: Theme Switcher & Order Button at the end */}
+        {/* Right Actions: Order Button at the end */}
         <div className="flex items-center gap-3">
-          <ThemeSwitcher />
-
           {/* Order Button at the end */}
           <Link
             href="/#appliances"

@@ -48,6 +48,28 @@ export function DemoShell() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  // Reset custom demo theme vars when leaving /demo so site pages always
+  // display the canonical Axonwall dark-slate/emerald identity.
+  useEffect(() => {
+    return () => {
+      const root = document.documentElement;
+      const vars = [
+        '--theme-bg', '--theme-text', '--theme-text-muted', '--theme-card',
+        '--theme-card-bg', '--theme-border', '--theme-accent', '--theme-accent-hover',
+        '--theme-ring', '--theme-reader-bg', '--theme-reader-text', '--theme-reader-coord',
+        '--theme-selection-bg', '--theme-selection-text',
+        '--wf-bg', '--wf-text', '--wf-text-muted', '--wf-card-bg',
+        '--wf-border', '--wf-accent', '--wf-accent-hover', '--wf-ring',
+        '--wf-reader-bg', '--wf-reader-text', '--wf-reader-coord',
+        '--wf-selection-bg', '--wf-selection-text',
+      ];
+      for (const v of vars) root.style.removeProperty(v);
+      root.classList.add('dark');
+      root.classList.remove('light');
+      root.setAttribute('data-theme', 'axonwall-emerald');
+    };
+  }, []);
+
   // Synchronize active view with URL without reload
   const handleSelectView = (view: DemoViewKey) => {
     setActiveView(view);

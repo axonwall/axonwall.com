@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Shield, Menu, X, ExternalLink, Github, ArrowLeft } from 'lucide-react';
 import { DocsSidebar } from './DocsSidebar';
 import { Logo } from '../../../components/Logo';
-import { ThemeSwitcher } from '../../../components/ThemeSwitcher';
 import type { NavManifest } from './navTypes';
 
 /**
@@ -76,7 +75,7 @@ export function DocsLayoutShell({
           </button>
 
           <Link href="/" className="flex items-center gap-3 group">
-            <Logo variant="badge" size="sm" showSubtext={false} />
+            <Logo variant="icon" size="sm" showSubtext={false} />
             <div className="flex items-baseline gap-2">
               <span className="font-bold text-lg text-[var(--theme-text)] tracking-tight group-hover:text-[var(--theme-accent-hover)] transition">Axonwall</span>
               <span className="text-xs font-semibold text-[var(--theme-accent-hover)] font-mono uppercase px-1.5 py-0.5 rounded bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20">
@@ -87,7 +86,6 @@ export function DocsLayoutShell({
         </div>
 
         <div className="flex items-center gap-3 text-xs font-medium">
-          <ThemeSwitcher />
           <Link
             href="/"
             className="hidden sm:flex items-center gap-1.5 text-[var(--theme-text-muted)] hover:text-[var(--theme-text)] transition px-2.5 py-1.5 rounded-lg hover:bg-[var(--theme-border)]/50"

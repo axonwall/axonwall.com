@@ -130,7 +130,7 @@ export function DemoSidebar({
       {/* Brand Header */}
       <div className="p-4 border-b border-[var(--theme-border)] flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <Logo className="w-8 h-8" />
+          <Logo variant="icon" size="sm" showSubtext={false} />
           <div>
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-sm tracking-tight text-[var(--theme-text)]">Axonwall</span>

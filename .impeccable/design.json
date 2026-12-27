@@ -1,0 +1,47 @@
+{
+  "name": "Axonwall Dark-Slate Technical HUD",
+  "site": "axonwall.com",
+  "world": "incumbent-dark-slate-emerald-cyan-hud",
+  "seed": "none (pinned)",
+  "sourceOfTruth": "src/app/globals.css",
+  "tokens": {
+    "colors": {
+      "background": "#080c14",
+      "card": "#0e1526",
+      "border": "#1e293b",
+      "text": "#f1f5f9",
+      "textMuted": "#94a3b8",
+      "accent": "#10b981",
+      "accentHover": "#34d399",
+      "focusRing": "#06b6d4",
+      "selectionBg": "#064e3b",
+      "selectionText": "#a7f3d0"
+    },
+    "fontFamily": {
+      "sans": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+      "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "utilities": [
+      ".radial-glow",
+      ".radial-subtle",
+      ".cyber-grid",
+      ".cyber-grid-dense",
+      ".animate-glow"
+    ]
+  },
+  "brand": {
+    "wordmark": "Axonwall",
+    "badge": "Pure-Go UKI",
+    "focus": "Pure-Go (CGO_ENABLED=0) PID 1 firewall binary & Zero-Shell UEFI UKI builder",
+    "ecosystemLinks": {
+      "eluvix": "https://eluvix.com",
+      "eluvixDocs": "https://docs.eluvix.com"
+    }
+  },
+  "rules": {
+    "defaultTheme": "axonwall-emerald",
+    "themeSwitcherScope": "/demo",
+    "focusOutline": "2px solid #06b6d4",
+    "reducedMotionRespected": true
+  }
+}

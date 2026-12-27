@@ -135,8 +135,9 @@ export default function RootLayout({
                   return null;
                 }
                 var tid = null;
-                try { tid = localStorage.getItem('axonwall_theme_id'); } catch (e) {}
-                var found = lookup(tid);
+                var inDemo = typeof location !== 'undefined' && location.pathname.indexOf('/demo') === 0;
+                if (inDemo) { try { tid = localStorage.getItem('axonwall_theme_id'); } catch (e) {} }
+                var found = inDemo ? lookup(tid) : null;
                 var theme = found ? found[1] : THEMES['axonwall-emerald'];
                 var resolvedId = found ? found[0] : 'axonwall-emerald';
                 var root = document.documentElement;
